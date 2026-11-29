@@ -6,3 +6,7 @@ e5a1838a21d6bd6b39379225baab3987fedcfb16:src/lib/registration/register.test.ts:g
 # workflow. Publishable keys are public by design and only grant what Row Level Security allows;
 # the secret key stays in GitHub secrets.
 7155f0a03b807019b600fa059673dea21318073b:.github/workflows/ci.yml:generic-api-key:49
+# Reviewed (29 Nov 2026): the production and staging Supabase publishable keys in the keep-alive
+# workflow. Same reasoning as above: public by design, and anon can only call public.keepalive().
+2c7ad4a2d430c1d404d49a75b36f3d8f97ebf38d:.github/workflows/keepalive.yml:generic-api-key:34
+2c7ad4a2d430c1d404d49a75b36f3d8f97ebf38d:.github/workflows/keepalive.yml:generic-api-key:38
