@@ -274,8 +274,9 @@ Last updated: 2026-11-28
   set `SUPABASE_PUBLISHABLE_KEY` on Vercel. The organizer email must be in
   `private.admin_allowlist`.
 - CSP: the console's QR code is a `data:` image, so `img-src` must allow `data:`.
-- Supabase free projects pause after a week of inactivity: keep `FinForge_2027` active or upgrade
-  before registration opens.
+- Supabase free projects pause after a week of inactivity: the `Keep-alive` GitHub Actions workflow
+  pings both projects and Upstash every two days (since 29 Nov 2026). Upgrade before registration
+  opens if sponsors allow.
 
 - ESLint stays on v9: Next's bundled React, import and jsx-a11y plugins don't support ESLint 10 yet.
 - TypeScript stays on 5.x: typescript-eslint doesn't support TypeScript 7 yet.

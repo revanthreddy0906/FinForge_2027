@@ -103,5 +103,9 @@ deployments built after it, so redeploy afterwards.
 
 - Upgrade to Vercel Pro: Hobby is for non-commercial personal use only, and a sponsored event site
   likely falls outside that.
-- Keep the Supabase production project active (free projects pause after a week idle).
+- Keep the Supabase production project active (free projects pause after a week idle). The
+  `Keep-alive` workflow (`.github/workflows/keepalive.yml`) calls `public.keepalive()` on both
+  Supabase projects and sends a Redis `PING` to Upstash every two days. It needs the
+  `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` repository secrets (a read-only token is
+  enough). A failed run emails the repository owner.
 - Add the final domain to the Turnstile widget and to Vercel, then consider HSTS `preload`.
