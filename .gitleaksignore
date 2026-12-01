@@ -10,3 +10,6 @@ e5a1838a21d6bd6b39379225baab3987fedcfb16:src/lib/registration/register.test.ts:g
 # workflow. Same reasoning as above: public by design, and anon can only call public.keepalive().
 2c7ad4a2d430c1d404d49a75b36f3d8f97ebf38d:.github/workflows/keepalive.yml:generic-api-key:34
 2c7ad4a2d430c1d404d49a75b36f3d8f97ebf38d:.github/workflows/keepalive.yml:generic-api-key:38
+# Reviewed (1 Dec 2026): design token "decor/keyhole": "blackish/950" in tokens.ts, a colour name,
+# not a secret (the word "keyhole" trips the generic-api-key rule).
+2bab15cb5e198d236d4128b57dbaf8c924a4088b:src/design/tokens.ts:generic-api-key:64
