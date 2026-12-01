@@ -6,10 +6,12 @@
  * - Each column holds its digits twice and loops with translateY(-50%), so the motion is one
  *   compositor-only transform per column and no JavaScript runs after load.
  * - Phones get half the columns (CSS), reduced motion gets a still field (globals.css).
+ * - The digits are drawn by ::before from a data attribute, not as text nodes, so the field is
+ *   never picked as the page's Largest Contentful Paint (it would wait on the mono web font).
  */
 
-/** Each copy must be taller than the area it covers (56 lines ≈ 975px at 12px). */
-const DIGITS_PER_COPY = 56;
+/** Each copy must be taller than the area it covers (72 digits × 14.4px ≈ 1,040px). */
+const DIGITS_PER_COPY = 72;
 
 /** Small deterministic PRNG (mulberry32), so every render produces the same field. */
 function prng(seed: number) {
@@ -64,15 +66,13 @@ export function BinaryRain({ className, columns = 28, seed = 2027 }: BinaryRainP
         <span
           key={i}
           className="binary-rain-column"
+          data-digits={c.digits + c.digits}
           style={{
             left: `${c.left.toFixed(2)}%`,
             animationDuration: `${c.duration.toFixed(1)}s`,
             animationDelay: `${c.delay.toFixed(1)}s`,
           }}
-        >
-          {c.digits}
-          {c.digits}
-        </span>
+        />
       ))}
     </div>
   );

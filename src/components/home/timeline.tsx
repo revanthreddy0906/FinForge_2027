@@ -52,7 +52,7 @@ export async function Timeline() {
         <ol className="relative" data-reveal>
           <span
             aria-hidden="true"
-            className="timeline-rail absolute top-2 bottom-xl left-[calc(0.5rem-0.5px)] w-px origin-top bg-border-default"
+            className="timeline-rail absolute top-2 bottom-xl left-[calc(0.5rem-0.5px)] w-px origin-top bg-decor-circuit/60"
           />
           {event.timeline.map((entry, i) => (
             <TimelineItem

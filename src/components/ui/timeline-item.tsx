@@ -10,11 +10,11 @@ interface TimelineItemProps {
 
 const markers = new Map<TimelineStatus, string>([
   ["past", "bg-decor-circuit"],
-  ["current", "bg-bg-accent"],
-  ["upcoming", "border border-border-strong bg-bg-canvas"],
+  ["current", "bg-decor-node node-halo"],
+  ["upcoming", "border-2 border-decor-circuit bg-bg-deep"],
 ]);
 
-/** Figma "Timeline item". The rail line is drawn by the parent list. */
+/** Timeline step: a circuit node on the rail (lit for the current step). The rail is the parent's. */
 export function TimelineItem({
   title,
   description,
@@ -29,16 +29,16 @@ export function TimelineItem({
     >
       <span aria-hidden="true" className="relative flex justify-center pt-1">
         <span
-          className={`timeline-marker block size-[0.6875rem] rotate-45 ${markers.get(status) ?? ""}`}
+          className={`timeline-marker block size-3 rounded-full ${markers.get(status) ?? ""}`}
         />
       </span>
       <div className="flex flex-col gap-xs">
         <p
-          className={`text-eyebrow uppercase ${status === "current" ? "text-text-accent" : "text-text-muted"}`}
+          className={`text-eyebrow uppercase ${status === "current" ? "text-text-signal" : "text-text-muted"}`}
         >
           {dateTime ? <time dateTime={dateTime}>{dateLabel}</time> : dateLabel}
         </p>
-        <h3 className="font-display text-heading-3 text-text-primary">{title}</h3>
+        <h3 className="font-display text-heading-3 text-text-display">{title}</h3>
         <p className="text-body text-text-secondary">{description}</p>
       </div>
     </li>

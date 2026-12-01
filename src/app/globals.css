@@ -76,8 +76,11 @@
   --color-decor-keyhole: var(--blackish-950);
 
   /* Typography: Orbitron (display, buttons), Inter (body), JetBrains Mono (labels, IDs); sizes are mobile, desktop overrides below */
-  /* Orbitron has no ₹ (U+20B9), so Inter is next in the stack and draws the rupee in display text. */
-  --font-display: var(--font-orbitron), var(--font-inter), "Orbitron", system-ui, sans-serif;
+  /*
+   * Orbitron has no ₹ (U+20B9). The system font draws it: Inter's ₹ lives in its latin-ext file
+   * (84 KB), which would otherwise download on every page just for the prize figures.
+   */
+  --font-display: var(--font-orbitron), system-ui, sans-serif;
   --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
   --text-display-xl: 2.5rem;
@@ -279,6 +282,13 @@
   }
 }
 
+/* Travel without a fade: the hero's main paragraph is the page's LCP, so it must paint at once. */
+@keyframes lift {
+  from {
+    transform: translateY(var(--distance-reveal));
+  }
+}
+
 @keyframes wipe {
   from {
     transform: translateY(105%);
@@ -294,27 +304,6 @@
 @keyframes draw-y {
   from {
     transform: scaleY(0);
-  }
-}
-
-@keyframes ring-in {
-  from {
-    opacity: 0;
-    transform: rotate(-12deg);
-  }
-}
-
-@keyframes coin-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-}
-
-@keyframes rupee-settle {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
   }
 }
 
@@ -483,12 +472,9 @@
 
 @layer components {
   .hero-rise,
+  .hero-lift,
   .hero-wipe,
-  .hero-draw,
-  .seal-ring,
-  .seal-coin,
-  .seal-rupee,
-  .seal-diamond {
+  .hero-draw {
     animation-duration: var(--duration-slower);
     animation-timing-function: var(--ease-out-expo);
     animation-fill-mode: both;
@@ -503,34 +489,13 @@
     animation-name: wipe;
   }
 
+  .hero-lift {
+    animation-name: lift;
+  }
+
   .hero-draw {
     animation-name: draw-x;
     transform-origin: left center;
-  }
-
-  .seal-ring {
-    animation-name: ring-in;
-    animation-duration: var(--duration-reveal);
-    animation-delay: calc(200ms + var(--i, 0) * 60ms);
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .seal-coin {
-    animation-name: coin-in;
-    animation-duration: var(--duration-reveal);
-    animation-delay: 200ms;
-  }
-
-  .seal-rupee {
-    animation-name: rupee-settle;
-    animation-duration: var(--duration-reveal);
-    animation-delay: 400ms;
-  }
-
-  .seal-diamond {
-    animation-name: fade;
-    animation-delay: calc(600ms + var(--i, 0) * var(--stagger-base));
   }
 
   .faq-answer:not([hidden]) {
@@ -632,6 +597,26 @@
     animation-delay: calc(150ms + var(--i, 0) * 30ms);
   }
 
+  /* Hero and section backdrops: the logo's emerald glow over deep forest. */
+  .hero-glow {
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 32%, var(--color-bg-raised), transparent 70%),
+      var(--color-bg-canvas);
+  }
+
+  .surface-glow {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, var(--color-bg-raised), transparent 70%),
+      var(--color-bg-surface);
+  }
+
+  /* Static halo on glowing circuit nodes (never animated; pulses animate opacity only). */
+  .node-halo {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--color-decor-node) 22%, transparent),
+      0 0 12px 2px color-mix(in srgb, var(--color-decor-node) 45%, transparent);
+  }
+
   /* Brand pieces (src/components/brand). Transform and opacity only. */
   .binary-rain {
     position: absolute;
@@ -647,14 +632,20 @@
     mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 80%, transparent);
   }
 
+  /* One vertical line of text per column: far cheaper to lay out than a wrapped 1ch column. */
   .binary-rain-column {
     position: absolute;
     top: 0;
-    width: 1ch;
-    word-break: break-all;
-    white-space: pre-wrap;
+    writing-mode: vertical-lr;
+    text-orientation: upright;
+    letter-spacing: 0.2em;
+    white-space: pre;
     animation: rain linear infinite;
     will-change: transform;
+  }
+
+  .binary-rain-column::before {
+    content: attr(data-digits);
   }
 
   /* Phones: every other column, so the field stays light on small screens. */
@@ -696,15 +687,8 @@
   /* Reduced motion: anything that travelled now only fades (no wipe, rotation or scale). */
   @media (prefers-reduced-motion: reduce) {
     .hero-wipe,
-    .hero-draw,
-    .seal-ring,
-    .seal-coin,
-    .seal-rupee {
+    .hero-draw {
       animation-name: fade;
-      animation-delay: 0ms;
-    }
-
-    .seal-diamond {
       animation-delay: 0ms;
     }
 

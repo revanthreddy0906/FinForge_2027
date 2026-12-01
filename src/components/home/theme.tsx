@@ -42,11 +42,11 @@ export function Theme() {
       />
 
       <div className="flex flex-col gap-md">
-        <dl className="grid gap-px overflow-hidden rounded-sm border border-border-subtle bg-border-subtle md:grid-cols-3">
+        <dl className="grid gap-px overflow-hidden rounded-md border border-border-subtle bg-border-subtle md:grid-cols-3">
           {numbers.map(([value, label]) => (
             <div key={value} className="flex flex-col gap-xs bg-bg-canvas p-lg md:p-xl" data-reveal>
               <dt className="order-2 text-body-sm text-text-secondary">{label}</dt>
-              <dd className="order-1 font-display text-heading-2 text-text-primary tabular-nums">
+              <dd className="order-1 font-display text-heading-2 text-text-accent tabular-nums">
                 {value}
               </dd>
             </div>
@@ -58,7 +58,7 @@ export function Theme() {
       </div>
 
       <div className="grid gap-lg lg:grid-cols-[1fr_1.4fr] lg:gap-3xl" data-reveal>
-        <h3 className="font-display text-heading-3 text-text-primary">In the markets today</h3>
+        <h3 className="font-display text-heading-3 text-text-display">In the markets today</h3>
         <p className="text-body text-text-secondary">
           French bank Crédit Mutuel Arkéa confirmed a cyberattack involving fraudulent transfers of
           about €100 million, with attackers reportedly targeting the bank&apos;s own accounts
@@ -71,7 +71,7 @@ export function Theme() {
 
       <div className="flex flex-col gap-lg">
         <div className="flex max-w-[45rem] flex-col gap-sm" data-reveal>
-          <h3 className="font-display text-heading-3 text-text-primary">Come prepared</h3>
+          <h3 className="font-display text-heading-3 text-text-display">Come prepared</h3>
           <p className="text-body text-text-secondary">
             Problem statements are revealed minutes before the timer starts. Arrive fluent in these
             four areas.
@@ -93,11 +93,11 @@ export function Theme() {
 
       <dl className="grid gap-lg border-t border-border-default pt-xl md:grid-cols-2" data-reveal>
         <div className="flex flex-col gap-xs">
-          <dt className="text-eyebrow text-text-accent uppercase">Judged on</dt>
+          <dt className="text-eyebrow text-text-signal uppercase">Judged on</dt>
           <dd className="text-body-lg text-text-primary">{event.judgingCriteria.join(" · ")}</dd>
         </div>
         <div className="flex flex-col gap-xs">
-          <dt className="text-eyebrow text-text-accent uppercase">Judged by</dt>
+          <dt className="text-eyebrow text-text-signal uppercase">Judged by</dt>
           <dd className="text-body-lg text-text-primary">
             A panel of leading minds from finance and technology.
           </dd>

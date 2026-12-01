@@ -57,7 +57,7 @@ export function About() {
           </p>
         </div>
       </div>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-border-subtle bg-border-subtle xl:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border-subtle bg-border-subtle xl:grid-cols-4">
         {stats.map(([value, label]) => (
           <div
             key={label}
@@ -66,21 +66,21 @@ export function About() {
           >
             <dt className="order-2 text-body-sm text-text-muted">{label}</dt>
             {/* 7vw keeps "₹3,00,000" inside a half-width cell on 320px phones. */}
-            <dd className="order-1 font-display text-heading-2 whitespace-nowrap text-text-primary tabular-nums max-md:text-[min(var(--text-heading-2),7vw)]">
+            <dd className="order-1 font-display text-heading-2 whitespace-nowrap text-text-display tabular-nums max-md:text-[min(var(--text-heading-2),7vw)]">
               {value}
             </dd>
           </div>
         ))}
       </dl>
       <div className="flex flex-col gap-lg">
-        <h3 className="font-display text-heading-3 text-text-primary" data-reveal>
+        <h3 className="font-display text-heading-3 text-text-display" data-reveal>
           Why FinForge
         </h3>
         <ul className="grid gap-lg md:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r) => (
             <li
               key={r.title}
-              className="flex flex-col gap-xs border-t border-border-default pt-md"
+              className="flex flex-col gap-xs border-t border-decor-circuit/40 pt-md"
               data-reveal
             >
               <p className="text-label text-text-primary">{r.title}</p>

@@ -10,13 +10,13 @@ const cell = "flex flex-col gap-md bg-bg-canvas p-lg md:p-xl";
 export function ContactCards() {
   return (
     <div className="flex flex-col gap-lg" data-reveal>
-      <h3 className="font-display text-heading-3 text-text-primary">Partner with us</h3>
-      <ul className="grid gap-px overflow-hidden rounded-sm border border-border-frame bg-border-subtle md:grid-cols-3">
+      <h3 className="font-display text-heading-3 text-text-display">Partner with us</h3>
+      <ul className="grid gap-px overflow-hidden rounded-md border border-border-subtle bg-border-subtle md:grid-cols-3">
         {event.contacts.map((c) => (
           <li key={c.phone} className={cell}>
             <div className="flex flex-col gap-2xs">
-              <p className="text-eyebrow text-text-accent uppercase">{c.role}</p>
-              <p className="font-display text-heading-3 text-text-primary">{c.name}</p>
+              <p className="text-eyebrow text-text-signal uppercase">{c.role}</p>
+              <p className="font-display text-heading-3 text-text-display">{c.name}</p>
             </div>
             <a
               href={`tel:${c.phone}`}
@@ -32,8 +32,8 @@ export function ContactCards() {
         ))}
         <li className={cell}>
           <div className="flex flex-col gap-2xs">
-            <p className="text-eyebrow text-text-accent uppercase">Club email</p>
-            <p className="font-display text-heading-3 text-text-primary">{event.organiser}</p>
+            <p className="text-eyebrow text-text-signal uppercase">Club email</p>
+            <p className="font-display text-heading-3 text-text-display">{event.organiser}</p>
           </div>
           <div className="mt-auto">
             <ContactEmail />

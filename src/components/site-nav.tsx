@@ -132,8 +132,8 @@ export function SiteNav() {
                 onClick={close}
                 className="flex items-baseline gap-md text-text-primary"
               >
-                <span className="text-eyebrow text-text-muted">{`0${String(i + 1)}`}</span>
-                <span className="font-display text-heading-2">{l.label}</span>
+                <span className="text-eyebrow text-text-signal">{`0${String(i + 1)}`}</span>
+                <span className="font-display text-heading-2 text-text-display">{l.label}</span>
               </a>
             </li>
           ))}

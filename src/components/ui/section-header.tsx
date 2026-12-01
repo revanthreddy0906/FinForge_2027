@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NodeDot } from "../brand/node-dot";
 
 interface SectionHeaderProps {
   id: string;
@@ -9,7 +10,10 @@ interface SectionHeaderProps {
   align?: "left" | "center";
 }
 
-/** Figma "Section header". The title is the section's h2 (Heading 1 size). */
+/**
+ * Section header: a mono index wired to the eyebrow by a short circuit trace, then the
+ * section's h2 in Orbitron peach.
+ */
 export function SectionHeader({
   id,
   index,
@@ -25,13 +29,16 @@ export function SectionHeader({
       className={`flex max-w-[45rem] flex-col gap-md ${centered ? "mx-auto items-center text-center" : ""}`}
     >
       <p className="flex items-center gap-sm text-eyebrow uppercase" data-reveal>
-        <span className="text-text-muted">{index}</span>
-        <span aria-hidden="true" className="reveal-rule h-px w-8 bg-border-frame" />
+        <span className="text-text-signal">{index}</span>
+        <span aria-hidden="true" className="reveal-rule flex origin-left items-center">
+          <span className="h-px w-8 bg-decor-circuit" />
+          <NodeDot className="-ml-px" />
+        </span>
         <span className="text-text-accent">{eyebrow}</span>
       </p>
       <h2
         id={id}
-        className="font-display text-heading-1 text-balance text-text-primary"
+        className="font-display text-heading-1 text-balance text-text-display"
         data-reveal
       >
         {title}
