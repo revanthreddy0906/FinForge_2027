@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { DEPLOY_HOST } from "@/lib/deploy-target";
 
 const schema = z.object({
   RAZORPAY_KEY_ID: z.string().regex(/^rzp_(test|live)_[A-Za-z0-9]{6,32}$/),
@@ -26,8 +27,10 @@ export function razorpayEnv(): RazorpayEnv {
     RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID,
     RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
     RAZORPAY_WEBHOOK_SECRET: optional(process.env.RAZORPAY_WEBHOOK_SECRET),
-    // Never honoured on Vercel, so a stray setting can't send payment checks somewhere else.
-    RAZORPAY_API_BASE: process.env.VERCEL ? undefined : optional(process.env.RAZORPAY_API_BASE),
+    // Honoured only in local builds (tests), so a stray setting on a host can't send payment
+    // checks somewhere else.
+    RAZORPAY_API_BASE:
+      DEPLOY_HOST === "local" ? optional(process.env.RAZORPAY_API_BASE) : undefined,
   });
   return cached;
 }

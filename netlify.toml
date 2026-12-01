@@ -1,0 +1,9 @@
+# Netlify build settings (trial host; see docs/hosting-netlify.md).
+# Netlify's Next.js runtime (@netlify/plugin-nextjs) is added automatically; src/proxy.ts runs
+# as a Netlify edge function.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

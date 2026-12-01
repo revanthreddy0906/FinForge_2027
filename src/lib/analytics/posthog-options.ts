@@ -1,30 +1,32 @@
 /**
  * PostHog product analytics: settings, the on/off gate and the privacy filter.
  *
- * PostHog only runs in the Vercel production environment, like Sentry, so previews, e2e runs,
+ * PostHog only runs in the production environment, like Sentry, so previews, e2e runs,
  * load tests and ZAP scans never send events. It runs cookieless (no cookies or storage, no
  * consent banner needed), never identifies anyone, never records sessions, and every event
  * passes through `scrubPostHogEvent` so no name, email, phone number or URL token leaves the
  * browser. See docs/analytics.md.
  */
 import type { CaptureResult, PostHogConfig } from "posthog-js";
+import { DEPLOY_ENV, DEPLOY_HOST, type DeployEnv, type DeployHost } from "@/lib/deploy-target";
 import { maskText, maskUrl } from "@/lib/monitoring/scrub";
 import { POSTHOG_KEY, POSTHOG_PROXY_PATH, POSTHOG_UI_HOST } from "./posthog-hosts";
 
 export { POSTHOG_KEY };
 
 /**
- * On in Vercel production only. `NEXT_PUBLIC_POSTHOG_LOCAL_TEST=1` turns it on for a local
- * production build (to check the CSP and payloads), and is ignored on any Vercel deployment.
+ * On in production only (Vercel or Netlify). `NEXT_PUBLIC_POSTHOG_LOCAL_TEST=1` turns it on for
+ * a local production build (to check the CSP and payloads), and is ignored on any hosted deploy.
  */
 export function posthogEnabled(
   key = POSTHOG_KEY,
-  vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV,
+  deployEnv: DeployEnv = DEPLOY_ENV,
   localTest = process.env.NEXT_PUBLIC_POSTHOG_LOCAL_TEST === "1",
+  host: DeployHost = DEPLOY_HOST,
 ): boolean {
   if (key === "") return false;
-  if (vercelEnv === "production") return true;
-  return localTest && vercelEnv === undefined;
+  if (deployEnv === "production") return true;
+  return localTest && host === "local";
 }
 
 /** The organizer console is never tracked. */

@@ -17,18 +17,20 @@ function event(properties: CaptureResult["properties"], name = "$autocapture"): 
 }
 
 describe("posthogEnabled", () => {
-  it("is on only in Vercel production with a key", () => {
-    expect(posthogEnabled("phc_test", "production", false)).toBe(true);
-    expect(posthogEnabled("", "production", false)).toBe(false);
-    expect(posthogEnabled("phc_test", "preview", false)).toBe(false);
-    expect(posthogEnabled("phc_test", "development", false)).toBe(false);
-    expect(posthogEnabled("phc_test", undefined, false)).toBe(false);
+  it("is on only in production with a key, on either host", () => {
+    expect(posthogEnabled("phc_test", "production", false, "vercel")).toBe(true);
+    expect(posthogEnabled("phc_test", "production", false, "netlify")).toBe(true);
+    expect(posthogEnabled("", "production", false, "vercel")).toBe(false);
+    expect(posthogEnabled("phc_test", "preview", false, "vercel")).toBe(false);
+    expect(posthogEnabled("phc_test", "preview", false, "netlify")).toBe(false);
+    expect(posthogEnabled("phc_test", "development", false, "local")).toBe(false);
   });
 
-  it("allows a local production build to opt in, but never a Vercel preview", () => {
-    expect(posthogEnabled("phc_test", undefined, true)).toBe(true);
-    expect(posthogEnabled("phc_test", "preview", true)).toBe(false);
-    expect(posthogEnabled("", undefined, true)).toBe(false);
+  it("allows a local production build to opt in, but never a hosted preview", () => {
+    expect(posthogEnabled("phc_test", "development", true, "local")).toBe(true);
+    expect(posthogEnabled("phc_test", "preview", true, "vercel")).toBe(false);
+    expect(posthogEnabled("phc_test", "preview", true, "netlify")).toBe(false);
+    expect(posthogEnabled("", "development", true, "local")).toBe(false);
   });
 });
 

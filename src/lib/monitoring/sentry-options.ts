@@ -1,18 +1,18 @@
 /**
  * Shared Sentry settings for the server and the browser.
  *
- * Sentry only runs in the Vercel production environment, so previews, e2e runs, load tests and
+ * Sentry only runs in the production environment (Vercel or Netlify), so previews, e2e runs, load tests and
  * ZAP scans never send events or trigger alerts. Errors only: no tracing, replays or feedback
  * widgets, which keeps the browser bundle small and collects no browsing data.
  */
+import { DEPLOY_ENV } from "@/lib/deploy-target";
 import { scrubBreadcrumb, scrubEvent } from "./scrub";
 
 /** The DSN is public by design: it can only send events, never read them. */
 export const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN ?? "";
 
-/** "production" | "preview" | "development". Vercel exposes the NEXT_PUBLIC_ copy to the browser. */
-export const SENTRY_ENVIRONMENT =
-  process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV ?? "development";
+/** "production" | "preview" | "development", on whichever host built this (deploy-target.ts). */
+export const SENTRY_ENVIRONMENT: string = DEPLOY_ENV;
 
 export function sentryEnabled(dsn = SENTRY_DSN, environment = SENTRY_ENVIRONMENT): boolean {
   return dsn !== "" && environment === "production";

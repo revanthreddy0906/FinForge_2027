@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { DEPLOY_HOST } from "@/lib/deploy-target";
 import { bodoni, bodoniItalic, inter } from "./fonts";
 import "./globals.css";
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
  * Vercel serves the Web Analytics and Speed Insights scripts from /_vercel/* only on its own
  * platform, so local and CI builds (where those paths 404) leave them out.
  */
-const onVercel = process.env.VERCEL === "1";
+const onVercel = DEPLOY_HOST === "vercel";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   await connection();

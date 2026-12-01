@@ -1,6 +1,7 @@
 "use server";
 
 import { event } from "@/config/event";
+import { DEPLOY_ENV, DEPLOY_HOST } from "@/lib/deploy-target";
 import { formDataToInput, turnstileTokenFrom } from "@/lib/registration/form-data";
 import { registerTeam, type RegisterResult } from "@/lib/registration/register";
 import { headers } from "next/headers";
@@ -26,7 +27,8 @@ export async function registerAction(
   const ip = await clientIp();
   const h = await headers();
   const limitKey = rateLimitKey(ip, {
-    vercelEnv: process.env.VERCEL_ENV,
+    // The load-test key only ever works on a Vercel preview (see load-test.ts).
+    vercelEnv: DEPLOY_HOST === "vercel" ? DEPLOY_ENV : undefined,
     secret: process.env.FINFORGE_LOAD_TEST_SECRET,
     header: h.get(LOAD_TEST_HEADER),
     client: h.get(LOAD_TEST_CLIENT_HEADER),

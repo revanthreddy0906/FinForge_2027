@@ -5,12 +5,20 @@ import {
   POSTHOG_KEY,
   POSTHOG_PROXY_PATH,
 } from "./src/lib/analytics/posthog-hosts";
+import { detectDeployTarget } from "./src/lib/deploy-target";
 import { securityHeaders } from "./src/lib/security/headers";
+
+/** Vercel, Netlify or local, and production/preview/development: see src/lib/deploy-target.ts. */
+const deployTarget = detectDeployTarget(process.env);
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_DEPLOY_HOST: deployTarget.host,
+    NEXT_PUBLIC_DEPLOY_ENV: deployTarget.env,
+  },
   // PostHog's ingest paths end in a slash (/e/, /i/v0/e/), which Next would otherwise redirect
   // before the /ingest rewrite runs. src/proxy.ts keeps the slash redirect for every page.
   skipTrailingSlashRedirect: true,
