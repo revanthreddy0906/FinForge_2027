@@ -10,7 +10,16 @@ import { formatINR } from "@/lib/format-inr";
  * the layout. Screen readers only ever get the final amount. Motion is loaded
  * lazily when the number scrolls into view.
  */
-export function CountUp({ value, className }: { value: number; className?: string }) {
+export function CountUp({
+  value,
+  className,
+  textClassName,
+}: {
+  value: number;
+  className?: string;
+  /** Classes for the visible digits (e.g. a gradient fill, which must sit on the text itself). */
+  textClassName?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -56,7 +65,7 @@ export function CountUp({ value, className }: { value: number; className?: strin
       <span className="invisible" aria-hidden="true">
         {final}
       </span>
-      <span ref={ref} className="absolute inset-0" aria-hidden="true">
+      <span ref={ref} className={`absolute inset-0 ${textClassName ?? ""}`} aria-hidden="true">
         {final}
       </span>
       <span className="sr-only">{final}</span>

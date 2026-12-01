@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import { event, teamSizeLabel, venueLabel } from "@/config/event";
 import { BinaryRain } from "../brand/binary-rain";
+import { LockIcon } from "../brand/lock-icon";
 import { BrandTagline, LogoLockup } from "../brand/logo";
+import { NodeDot } from "../brand/node-dot";
 import { Badge } from "../ui/badge";
 import { ButtonLink } from "../ui/button";
 
@@ -49,14 +51,24 @@ export function Hero() {
           detection and cybersecurity. Only {String(event.teamCount)} teams. Build the systems that
           keep money safe.
         </p>
+        {/*
+          The facts as three chips on one circuit bus: a trace runs through every chip (across on
+          wide screens, down the left on phones) and each label starts at a lit node.
+        */}
         <dl
-          className="hero-rise grid w-full max-w-[44rem] gap-md rounded-md border border-border-subtle bg-bg-deep/70 p-md sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-xl sm:p-lg"
+          className="hero-rise fact-bus relative grid w-full max-w-[46rem] gap-md sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-md"
           style={i(4)}
         >
           {facts.map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-2xs">
-              <dt className="text-eyebrow text-text-signal uppercase">{k}</dt>
-              <dd className="text-label text-text-primary">{v}</dd>
+            <div
+              key={k}
+              className="fact-chip relative flex flex-col gap-2xs rounded-md border border-border-default bg-bg-deep/85 py-md pr-lg pl-xl text-left sm:items-center sm:px-lg sm:text-center"
+            >
+              <dt className="flex items-center gap-xs text-eyebrow text-text-signal uppercase">
+                <NodeDot className="circuit-node-pulse" />
+                {k}
+              </dt>
+              <dd className="text-label text-text-display">{v}</dd>
             </div>
           ))}
         </dl>
@@ -65,16 +77,23 @@ export function Hero() {
           style={i(5)}
         >
           {event.registration !== "closed" ? (
-            <ButtonLink href={event.registrationPath} className="whitespace-nowrap">
-              Register your team
+            <ButtonLink
+              href={event.registrationPath}
+              arrow={false}
+              className="hero-cta whitespace-nowrap"
+            >
+              <span className="flex items-center gap-sm">
+                <LockIcon />
+                Register your team
+              </span>
             </ButtonLink>
           ) : (
             <ButtonLink href="#timeline" className="whitespace-nowrap">
               Get the timeline
             </ButtonLink>
           )}
-          <ButtonLink href="#faq" variant="secondary" className="whitespace-nowrap">
-            Read the FAQ
+          <ButtonLink href="#faq" variant="ghost" className="whitespace-nowrap">
+            <span className="text-eyebrow uppercase">Read the FAQ</span>
           </ButtonLink>
         </div>
       </div>

@@ -612,6 +612,108 @@
       var(--color-bg-surface);
   }
 
+  /*
+   * Hero facts: three chips on one circuit bus. The bus is a trace behind the chips (down the
+   * left on phones, across the middle from sm), visible in the gaps between them; each chip has
+   * IC-style pins along its top and bottom edges.
+   */
+  .fact-bus {
+    isolation: isolate;
+  }
+
+  .fact-bus::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -0.75rem;
+    bottom: -0.75rem;
+    left: calc(2rem + 3.5px);
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-decor-circuit) 15%,
+      var(--color-decor-circuit) 85%,
+      transparent
+    );
+  }
+
+  @media (width >= 40rem) {
+    .fact-bus::before {
+      top: 50%;
+      bottom: auto;
+      left: -2.5rem;
+      right: -2.5rem;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-decor-circuit) 12%,
+        var(--color-decor-circuit) 88%,
+        transparent
+      );
+    }
+  }
+
+  .fact-chip::before,
+  .fact-chip::after {
+    content: "";
+    position: absolute;
+    inset-inline: 1.25rem;
+    height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-border-default) 0 2px,
+      transparent 2px 10px
+    );
+  }
+
+  .fact-chip::before {
+    top: -6px;
+  }
+
+  .fact-chip::after {
+    bottom: -6px;
+  }
+
+  /* Faint circuit-board dot grid, strongest behind the padlock (right) and fading to the left. */
+  .pcb-dots {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-decor-circuit) 22%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 1.5rem 1.5rem;
+    background-position: center;
+  }
+
+  .pcb-dots > * {
+    position: relative;
+  }
+
+  .pcb-dots::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--color-bg-deep) 30%, transparent);
+  }
+
+  /* Prize figure in the padlock's lime gradient (light at the top, shade at the base). */
+  .prize-figure {
+    background: linear-gradient(to bottom, var(--lime-300), var(--lime-400) 55%, var(--lime-600));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .prize-figure {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
   /* Static halo on glowing circuit nodes (never animated; pulses animate opacity only). */
   .node-halo {
     box-shadow:
