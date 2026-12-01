@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 
 const base =
-  "group inline-flex min-h-12 items-center justify-center gap-xs rounded-xs px-lg font-body text-label " +
+  "group inline-flex min-h-12 items-center justify-center gap-xs rounded-xs px-lg font-display text-button " +
   "transition-[background-color,color,transform] duration-(--duration-fast) ease-standard " +
   "motion-safe:active:scale-[0.98] motion-safe:active:duration-(--duration-instant) " +
   "disabled:pointer-events-none disabled:opacity-40";

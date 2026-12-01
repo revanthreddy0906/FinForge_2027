@@ -9,7 +9,7 @@ interface TimelineItemProps {
 }
 
 const markers = new Map<TimelineStatus, string>([
-  ["past", "bg-decor-diamond"],
+  ["past", "bg-decor-circuit"],
   ["current", "bg-bg-accent"],
   ["upcoming", "border border-border-strong bg-bg-canvas"],
 ]);

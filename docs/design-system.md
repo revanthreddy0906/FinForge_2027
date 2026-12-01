@@ -1,15 +1,77 @@
 # Design system
 
-Figma is the source of truth: **FinForge 2027 Design System**
-(https://www.figma.com/design/ieB9dqNMT0Pa3OJ1aTKMKe). Pages: Foundations, Components, Home.
+**Code is the source of truth** (`src/design/tokens.ts` + `src/app/globals.css`). The Figma file
+**FinForge 2027 Design System** (https://www.figma.com/design/ieB9dqNMT0Pa3OJ1aTKMKe) still shows
+the earlier Secure Ledger palette and Bodoni type; its spacing, radius and motion values still match.
 
-## Direction: Secure Ledger
+## Direction: Forge (from the final logo, Dec 2026)
 
-Private-bank and banknote feel. Cream Bodoni Moda headlines on deep teal, thin FinFoundry-yellow
-hairline frames, diamond accents from the logo. Motion is slow, weighted and precise: mask-wipe
-reveals, expo ease-out, no bounce. One dark theme, done well.
+Deep forest green canvas with a dark emerald glow, an open lime padlock wired into teal circuit
+traces with neon-mint nodes, and binary rain behind. Orbitron for headings, buttons and the
+wordmark; Inter for body copy; JetBrains Mono for labels, timers and registration IDs. One dark
+theme. Replaces the Secure Ledger look (teal, FinFoundry yellow, Bodoni Moda, guilloché).
 
-## Tokens: Figma ↔ code
+### Palette (sampled from the logo artwork)
+
+| Logo colour        | Role in the artwork             | Primitive      | Hex       | Sampled   |
+| ------------------ | ------------------------------- | -------------- | --------- | --------- |
+| Deep Forest Green  | Main background                 | `forest/950`   | `#012b25` | `#002b24` |
+| Dark Emerald Green | Background gradients            | `emerald/800`  | `#0e4d3c` | `#0d4b3c` |
+| Teal Green         | Circuit patterns, digital bits  | `teal/400`     | `#5ac0a0` | `#5ac0a0` |
+| Neon Mint Green    | Glowing circuit lines and nodes | `mint/300`     | `#5ef5d0` | `#58f3ce` |
+| Lime Green         | Lock and ₹                      | `lime/400`     | `#86bf78` | `#85bc78` |
+| Sage Green         | Year and accents                | `sage/300`     | `#aed4a6` | `#a7daa2` |
+| Pale Peach         | FinForge lettering              | `peach/100`    | `#fee0c6` | `#fee0c6` |
+| Warm Cream         | Tagline lettering               | `cream/50`     | `#f9ecd6` | `#fbe6cb` |
+| Blackish Green     | Keyhole, darker details         | `blackish/950` | `#011a16` | inferred  |
+
+Lime vs sage and peach vs cream are almost the same colour in the JPEG, so sage was pushed greyer
+and cream lighter to keep each pair distinct. The keyhole in the artwork is a see-through cut-out,
+so Blackish Green is inferred (darker than the canvas). The lock gradient keeps both ends
+(`lime/300` → `lime/600`). `forest/900`, `emerald/700` and `sage/400` are derived in-between steps.
+
+### Semantic roles
+
+- Surfaces: `bg/deep` (blackish) < `bg/canvas` (forest) < `bg/surface` < `bg/raised` (emerald).
+- Text: `text/display` (peach) for headings and the wordmark, `text/primary` (cream) for body,
+  `text/secondary` / `text/muted` (sage), `text/accent` (lime), `text/signal` (mint) for mono
+  details, `text/on-accent` (forest) on lime buttons.
+- Lines: `border/frame` (sage hairlines), `border/focus` (neon mint), `border/strong` (sage/400).
+- Decor (never text): `decor/circuit` (teal), `decor/node` (mint), `decor/rupee` (lime),
+  `decor/keyhole` (blackish).
+- The yellow accent is gone: `bg/accent` and `text/accent` are now lime.
+
+### Type
+
+| Token                                 | Font           | Use                              |
+| ------------------------------------- | -------------- | -------------------------------- |
+| `display-xl` … `heading-3`, `numeral` | Orbitron       | headings, big numbers            |
+| `button`                              | Orbitron 600   | buttons (`ui/button.tsx`)        |
+| `heading-4`, `body*`, `label`         | Inter          | body copy, form labels           |
+| `eyebrow`, `mono`                     | JetBrains Mono | labels, timers, registration IDs |
+
+Orbitron is wide, so the scale is smaller than the Bodoni one (display-xl 40 → 88px). Orbitron has
+no ₹ glyph: `--font-display` falls back to Inter for it. `.text-eyebrow` and `.text-mono` set the
+mono family themselves (Tailwind `text-*` tokens cannot carry a family).
+
+## Brand components (`src/components/brand`)
+
+| Component        | What it is                                                                |
+| ---------------- | ------------------------------------------------------------------------- |
+| `LogoLockup`     | Full stacked logo (lock, traces, wordmark, year); `animated` for the hero |
+| `LogoHorizontal` | Nav/footer logo (also `Logo` in `ui/logo.tsx`)                            |
+| `BrandTagline`   | The tagline as live text                                                  |
+| `PadlockMark`    | Compact mark; `motion="unlock"` lifts the shackle once                    |
+| `CircuitTraces`  | Decorative trace band with pulsing nodes                                  |
+| `BinaryRain`     | Seeded binary-rain background, absolutely positioned                      |
+
+All lettering is outlined paths (`logo-paths.ts`, generated from Orbitron; the ₹ is hand-drawn), so
+the logo needs no web font. Accessible name: "FinForge 2027". Motion is transform/opacity only; with
+reduced motion the lock shows open, traces sit still and the rain stops. Icons: `app/icon.svg`
+(favicon), `app/apple-icon.png`, `public/icon-*.png` via `app/manifest.ts`. `/brand` is a
+development-only preview sheet (404 in production builds).
+
+## Token naming: Figma ↔ code
 
 | Figma variable        | CSS variable                                                                | Tailwind utility             | JS (`@/design/tokens`)         |
 | --------------------- | --------------------------------------------------------------------------- | ---------------------------- | ------------------------------ |
@@ -52,11 +114,17 @@ distance 0, durations capped at 200ms, no stagger.
 
 ## Contrast rules (WCAG 2.1 AA)
 
-- `text/primary`, `text/secondary`, `text/muted`, `text/accent`, `text/success`, `text/danger` pass
-  4.5:1 on `bg/canvas`, `bg/surface` and `bg/raised`.
-- On `bg/brand` only `text/primary` and `text/accent` pass. Never put secondary or muted text there.
-- `decor/*` colors are decorative only, never text.
-- Yellow is for the primary CTA, focus rings and hairline frames, not large fills.
+Checked by `src/design/tokens.test.ts`:
+
+- Every `text/*` for dark backgrounds passes 4.5:1 on `bg/deep`, `bg/canvas`, `bg/surface` and
+  `bg/raised` (the emerald gradient stop).
+- On `bg/brand` only `text/display`, `text/primary` and `text/signal` pass. Never put secondary,
+  muted or accent text there.
+- `text/on-accent` passes on all three lime button states; paper text passes on `bg/paper`.
+- Borders, focus ring and the lime button pass 3:1 on every dark surface; circuit, node and rupee
+  decor pass 3:1 on the canvas.
+- Display, primary and secondary text pass 4.5:1 over the brightest binary-rain digit at
+  `--rain-opacity` (0.12), even over the emerald glow. Never put `text/muted` over the rain.
 
 ## Components (Figma)
 

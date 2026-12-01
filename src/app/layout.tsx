@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { bodoni, bodoniItalic, inter } from "./fonts";
+import { inter, jetbrainsMono, orbitron } from "./fonts";
 import "./globals.css";
 
 /**
@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${bodoniItalic.variable} ${inter.variable} h-full antialiased`}
+      className={`${orbitron.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}

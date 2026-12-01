@@ -1,134 +1,137 @@
 /**
- * FinForge 2027 design tokens, mirrored 1:1 from the Figma file
- * "FinForge 2027 Design System". Values are in px / ms unless noted.
+ * FinForge 2027 design tokens. Colours come from the final logo (Dec 2026); the old Figma file
+ * "FinForge 2027 Design System" still holds the earlier Secure Ledger palette, so code is now the
+ * source of truth for colour and type. Values are in px / ms unless noted.
  *
  * globals.css exposes the same tokens as CSS variables (and Tailwind utilities);
  * tokens.test.ts fails if the two drift apart. Use CSS variables for styling and
  * this module only where JavaScript needs a number (Motion transitions, count-up).
  */
 export const tokens = {
+  /*
+   * Primitives sampled from the final FinForge 2027 logo (Dec 2026) and named after the designer's
+   * nine-colour sheet. "(derived)" steps are not in the logo; they fill gaps the UI needs.
+   */
   primitives: {
-    "teal/950": "#012724",
-    "teal/900": "#003a36",
-    "teal/800": "#004c47",
-    "teal/700": "#00665f",
-    "teal/600": "#0b7d74",
-    "teal/500": "#1e8c86",
-    "teal/400": "#4c9c96",
-    "teal/300": "#86bab2",
-    "teal/200": "#b4d6d0",
-    "teal/100": "#dceeeb",
-    "cream/50": "#fcfaf3",
-    "cream/100": "#f7f3e6",
-    "cream/200": "#e9e2cc",
-    "cream/300": "#d6cba9",
-    "green/600": "#2f7d4a",
-    "green/500": "#3e9a5c",
-    "green/400": "#6bc48a",
-    "yellow/600": "#d9bf00",
-    "yellow/500": "#f5d90a",
-    "yellow/400": "#f8e54f",
+    "forest/950": "#012b25", // Deep Forest Green: main background
+    "forest/900": "#05362d", // (derived) raised surface between forest and emerald
+    "emerald/800": "#0e4d3c", // Dark Emerald Green: background gradients
+    "emerald/700": "#17604a", // (derived) brand fill, borders
+    "teal/400": "#5ac0a0", // Teal Green: circuit patterns and digital elements
+    "mint/300": "#5ef5d0", // Neon Mint Green: glowing circuit lines and nodes
+    "lime/300": "#a5ce82", // Lime Green highlight (top of the lock gradient)
+    "lime/400": "#86bf78", // Lime Green: lock and rupee symbol
+    "lime/600": "#4c9c67", // Lime Green shade (bottom of the lock gradient)
+    "sage/300": "#aed4a6", // Sage Green: year typography and accents
+    "sage/400": "#93bf98", // (derived) quieter sage for muted text and strong borders
+    "peach/100": "#fee0c6", // Pale Peach: FinForge lettering
+    "cream/50": "#f9ecd6", // Warm Cream: tagline lettering, body text
+    "blackish/950": "#011a16", // Blackish Green: keyhole and darker details (inferred)
     "coral/400": "#ff9b8f",
     "red/700": "#b42318",
-    "ink/900": "#0b2a27",
   },
   color: {
-    "bg/canvas": "teal/950",
-    "bg/surface": "teal/900",
-    "bg/raised": "teal/800",
-    "bg/brand": "teal/700",
-    "bg/paper": "cream/100",
-    "bg/accent": "yellow/500",
-    "bg/accent-hover": "yellow/400",
-    "bg/accent-pressed": "yellow/600",
-    "text/primary": "cream/100",
-    "text/secondary": "teal/200",
-    "text/muted": "teal/300",
-    "text/accent": "yellow/500",
-    "text/on-accent": "teal/950",
-    "text/on-paper": "ink/900",
-    "text/link-on-paper": "teal/700",
-    "text/success": "green/400",
+    "bg/canvas": "forest/950",
+    "bg/surface": "forest/900",
+    "bg/raised": "emerald/800",
+    "bg/brand": "emerald/700",
+    "bg/paper": "cream/50",
+    "bg/accent": "lime/400",
+    "bg/accent-hover": "lime/300",
+    "bg/accent-pressed": "lime/600",
+    "bg/deep": "blackish/950",
+    "text/display": "peach/100",
+    "text/primary": "cream/50",
+    "text/secondary": "sage/300",
+    "text/muted": "sage/400",
+    "text/accent": "lime/400",
+    "text/signal": "mint/300",
+    "text/on-accent": "forest/950",
+    "text/on-paper": "blackish/950",
+    "text/link-on-paper": "emerald/700",
+    "text/success": "mint/300",
     "text/danger": "coral/400",
     "text/danger-on-paper": "red/700",
-    "border/subtle": "teal/800",
-    "border/default": "teal/700",
-    "border/strong": "teal/300",
-    "border/frame": "yellow/500",
-    "border/focus": "yellow/400",
+    "border/subtle": "emerald/800",
+    "border/default": "emerald/700",
+    "border/strong": "sage/400",
+    "border/frame": "sage/300",
+    "border/focus": "mint/300",
     "border/danger": "coral/400",
-    "decor/diamond": "green/500",
-    "decor/rupee": "teal/400",
+    "decor/circuit": "teal/400",
+    "decor/node": "mint/300",
+    "decor/rupee": "lime/400",
+    "decor/keyhole": "blackish/950",
   },
   type: {
     "display-xl": {
       font: "display",
-      weight: 500,
+      weight: 700,
       mobile: {
-        size: 52,
-        lineHeight: 52,
-        trackingPercent: -1,
+        size: 40,
+        lineHeight: 46,
+        trackingPercent: 0,
       },
       desktop: {
-        size: 104,
+        size: 88,
         lineHeight: 96,
-        trackingPercent: -2,
+        trackingPercent: 0,
       },
     },
     "display-lg": {
       font: "display",
-      weight: 500,
+      weight: 700,
       mobile: {
-        size: 44,
-        lineHeight: 46,
-        trackingPercent: -1,
+        size: 34,
+        lineHeight: 40,
+        trackingPercent: 0,
       },
       desktop: {
-        size: 80,
-        lineHeight: 80,
-        trackingPercent: -1.5,
+        size: 64,
+        lineHeight: 72,
+        trackingPercent: 0,
       },
     },
     "heading-1": {
       font: "display",
-      weight: 500,
+      weight: 600,
       mobile: {
-        size: 36,
-        lineHeight: 40,
-        trackingPercent: -0.5,
+        size: 30,
+        lineHeight: 36,
+        trackingPercent: 0,
       },
       desktop: {
-        size: 56,
-        lineHeight: 60,
-        trackingPercent: -1,
+        size: 48,
+        lineHeight: 56,
+        trackingPercent: 0,
       },
     },
     "heading-2": {
       font: "display",
-      weight: 500,
+      weight: 600,
       mobile: {
-        size: 30,
-        lineHeight: 36,
-        trackingPercent: -0.25,
+        size: 24,
+        lineHeight: 32,
+        trackingPercent: 0,
       },
       desktop: {
-        size: 44,
-        lineHeight: 50,
-        trackingPercent: -0.5,
+        size: 36,
+        lineHeight: 44,
+        trackingPercent: 0,
       },
     },
     "heading-3": {
       font: "display",
-      weight: 500,
+      weight: 600,
       mobile: {
-        size: 24,
-        lineHeight: 30,
-        trackingPercent: 0,
+        size: 20,
+        lineHeight: 28,
+        trackingPercent: 1,
       },
       desktop: {
-        size: 30,
-        lineHeight: 36,
-        trackingPercent: 0,
+        size: 26,
+        lineHeight: 34,
+        trackingPercent: 1,
       },
     },
     "heading-4": {
@@ -202,31 +205,59 @@ export const tokens = {
       },
     },
     eyebrow: {
-      font: "body",
-      weight: 600,
+      font: "mono",
+      weight: 500,
       mobile: {
         size: 12,
         lineHeight: 16,
-        trackingPercent: 16,
+        trackingPercent: 12,
       },
       desktop: {
         size: 12,
         lineHeight: 16,
-        trackingPercent: 16,
+        trackingPercent: 12,
+      },
+    },
+    button: {
+      font: "display",
+      weight: 600,
+      mobile: {
+        size: 14,
+        lineHeight: 20,
+        trackingPercent: 6,
+      },
+      desktop: {
+        size: 14,
+        lineHeight: 20,
+        trackingPercent: 6,
+      },
+    },
+    mono: {
+      font: "mono",
+      weight: 400,
+      mobile: {
+        size: 14,
+        lineHeight: 20,
+        trackingPercent: 0,
+      },
+      desktop: {
+        size: 14,
+        lineHeight: 20,
+        trackingPercent: 0,
       },
     },
     numeral: {
       font: "display",
-      weight: 600,
+      weight: 700,
       mobile: {
-        size: 56,
-        lineHeight: 56,
-        trackingPercent: -1,
+        size: 40,
+        lineHeight: 44,
+        trackingPercent: 0,
       },
       desktop: {
-        size: 96,
-        lineHeight: 96,
-        trackingPercent: -2,
+        size: 80,
+        lineHeight: 84,
+        trackingPercent: 0,
       },
     },
   },

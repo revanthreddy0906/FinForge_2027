@@ -50,7 +50,7 @@ function HouseRules({ className }: { className: string }) {
     <div
       className={`absolute w-52 bg-bg-accent px-md pt-md pb-lg text-text-on-accent shadow-none ${className}`}
     >
-      <div className="absolute inset-x-0 top-0 h-2 bg-[var(--yellow-600)]" />
+      <div className="absolute inset-x-0 top-0 h-2 bg-[var(--lime-600)]" />
       <p className="hand-note text-heading-4">House rules</p>
       <ol className="mt-xs flex flex-col gap-2xs text-body-sm">
         <li>1. No brute force</li>

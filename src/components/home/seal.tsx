@@ -43,7 +43,7 @@ export function Seal() {
         (pos, i) => (
           <span
             key={pos}
-            className={`seal-diamond absolute size-2 -translate-1/2 rotate-45 bg-decor-diamond md:size-2.5 ${pos}`}
+            className={`seal-diamond absolute size-2 -translate-1/2 rotate-45 bg-decor-circuit md:size-2.5 ${pos}`}
             style={{ "--i": i } as CSSProperties}
           />
         ),

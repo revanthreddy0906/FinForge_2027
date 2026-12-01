@@ -16,7 +16,7 @@ const ACCENT = "var(--color-bg-accent)";
 const FILL = "var(--color-bg-raised)";
 const FILL_DEEP = "var(--color-bg-canvas)";
 const MUTED = "var(--color-text-muted)";
-const GREEN = "var(--color-decor-diamond)";
+const GREEN = "var(--color-decor-circuit)";
 const GREEN_LIGHT = "var(--color-text-success)";
 const CORAL = "var(--color-text-danger)";
 

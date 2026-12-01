@@ -1,6 +1,17 @@
 # Project status
 
-Last updated: 2026-11-28
+Last updated: 2026-12-01
+
+## In progress: rebrand to the final logo (branch `redesign/brand`, not on main yet)
+
+- **Step 1 of 3, brand foundation** (1 Dec 2026): palette sampled from the final logo and mapped to
+  tokens (yellow accent replaced by lime), WCAG AA matrix in `tokens.test.ts`, fonts Orbitron +
+  Inter + JetBrains Mono, SVG logo (lockup, horizontal, padlock mark), favicon, apple icon,
+  manifest icons, circuit traces, binary rain and padlock-unlock motion, `/brand` dev preview.
+  See `docs/design-system.md`. Waiting for Revanth's OK on screenshots before merging.
+- Steps 2 and 3 (public pages, app screens) restyle on top of this. Known leftovers for them: the
+  hero still shows the old ₹ seal, headings use `text-primary` not `text-display`, heist-board
+  `eye-tracker.tsx` still sets an unused `data-italic`, Figma still shows the old palette.
 
 ## Done
 

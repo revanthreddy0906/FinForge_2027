@@ -22,7 +22,7 @@ export function Card({ eyebrow, title, children, highlight = false }: CardProps)
     >
       <span
         aria-hidden="true"
-        className={`size-2.5 rotate-45 ${highlight ? "bg-text-accent" : "bg-decor-diamond"}`}
+        className={`size-2.5 rotate-45 ${highlight ? "bg-text-accent" : "bg-decor-circuit"}`}
       />
       <p className={`text-eyebrow uppercase ${highlight ? "text-text-accent" : "text-text-muted"}`}>
         {eyebrow}

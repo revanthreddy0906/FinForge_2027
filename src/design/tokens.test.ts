@@ -95,46 +95,71 @@ describe("design tokens: CSS mirrors the Figma variables", () => {
 });
 
 describe("design tokens: WCAG 2.1 AA contrast", () => {
-  const canvasPairs = [
+  /** Every text colour meant for the dark surfaces, including the emerald gradient stop. */
+  const darkText = [
+    "text/display",
     "text/primary",
     "text/secondary",
     "text/muted",
     "text/accent",
+    "text/signal",
     "text/success",
     "text/danger",
   ] as const;
+  const darkSurfaces = ["bg/deep", "bg/canvas", "bg/surface", "bg/raised"] as const;
 
-  it.each(["bg/canvas", "bg/surface", "bg/raised"] as const)(
-    "body text passes 4.5:1 on %s",
-    (bg) => {
-      for (const fg of canvasPairs) {
-        expect(contrast(resolve(fg), resolve(bg)), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
-      }
-    },
-  );
+  it.each(darkSurfaces)("all text passes 4.5:1 on %s", (bg) => {
+    for (const fg of darkText) {
+      expect(contrast(resolve(fg), resolve(bg)), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 
-  it("primary and accent text pass on bg/brand (secondary and muted do not, so never use them there)", () => {
-    for (const fg of ["text/primary", "text/accent"] as const) {
-      expect(contrast(resolve(fg), resolve("bg/brand"))).toBeGreaterThanOrEqual(4.5);
+  it("display, primary and signal text pass on bg/brand (secondary, muted and accent do not, so never use them there)", () => {
+    for (const fg of ["text/display", "text/primary", "text/signal"] as const) {
+      expect(contrast(resolve(fg), resolve("bg/brand")), fg).toBeGreaterThanOrEqual(4.5);
     }
   });
 
   it("text on accent and on paper passes 4.5:1", () => {
-    expect(contrast(resolve("text/on-accent"), resolve("bg/accent"))).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(resolve("text/on-accent"), resolve("bg/accent-hover"))).toBeGreaterThanOrEqual(
-      4.5,
-    );
-    expect(
-      contrast(resolve("text/on-accent"), resolve("bg/accent-pressed")),
-    ).toBeGreaterThanOrEqual(4.5);
+    for (const bg of ["bg/accent", "bg/accent-hover", "bg/accent-pressed"] as const) {
+      expect(contrast(resolve("text/on-accent"), resolve(bg)), bg).toBeGreaterThanOrEqual(4.5);
+    }
     for (const fg of ["text/on-paper", "text/link-on-paper", "text/danger-on-paper"] as const) {
       expect(contrast(resolve(fg), resolve("bg/paper")), fg).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it("input borders and focus ring pass 3:1 on surfaces", () => {
-    for (const border of ["border/strong", "border/focus", "border/danger"] as const) {
-      expect(contrast(resolve(border), resolve("bg/surface")), border).toBeGreaterThanOrEqual(3);
+  it("borders, focus ring and the accent button pass 3:1 against the surfaces they sit on", () => {
+    for (const bg of darkSurfaces) {
+      for (const ui of ["border/strong", "border/focus", "border/danger", "bg/accent"] as const) {
+        expect(contrast(resolve(ui), resolve(bg)), `${ui} on ${bg}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("circuit traces and nodes stay visible (3:1) on the canvas", () => {
+    for (const decor of ["decor/circuit", "decor/node", "decor/rupee"] as const) {
+      expect(contrast(resolve(decor), resolve("bg/canvas")), decor).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  /*
+   * Binary rain sits behind body copy. Its brightest digit is decor/circuit at the opacity in
+   * globals.css (.binary-rain), composited over the brightest surface it may sit on (bg/raised,
+   * the emerald glow); primary and secondary text must still pass on that colour. Muted text
+   * does not, so never place text/muted over the rain.
+   */
+  it("primary and secondary text pass 4.5:1 over the brightest binary-rain digit", () => {
+    const opacity = Number.parseFloat(/--rain-opacity:\s*([\d.]+)/.exec(css)?.[1] ?? "1");
+    const [fr, fg, fb] = hex(resolve("decor/circuit"));
+    const [br, bgc, bb] = hex(resolve("bg/raised"));
+    const mix = (f: number, b: number) =>
+      Math.round((f * opacity + b * (1 - opacity)) * 255)
+        .toString(16)
+        .padStart(2, "0");
+    const blended = `#${mix(fr, br)}${mix(fg, bgc)}${mix(fb, bb)}`;
+    for (const fgToken of ["text/display", "text/primary", "text/secondary"] as const) {
+      expect(contrast(resolve(fgToken), blended), fgToken).toBeGreaterThanOrEqual(4.5);
     }
   });
 });
