@@ -51,18 +51,15 @@ export function Hero() {
           detection and cybersecurity. Only {String(event.teamCount)} teams. Build the systems that
           keep money safe.
         </p>
-        {/*
-          The facts as three chips on one circuit bus: a trace runs through every chip (across on
-          wide screens, down the left on phones) and each label starts at a lit node.
-        */}
+        {/* The facts as three chips; each label starts at a lit node. */}
         <dl
-          className="hero-rise fact-bus relative grid w-full max-w-[46rem] gap-md sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-md"
+          className="hero-rise relative grid w-full max-w-[46rem] gap-md sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-md"
           style={i(4)}
         >
           {facts.map(([k, v]) => (
             <div
               key={k}
-              className="fact-chip relative flex flex-col gap-2xs rounded-md border border-border-default bg-bg-deep/85 py-md pr-lg pl-xl text-left sm:items-center sm:px-lg sm:text-center"
+              className="fact-chip relative flex flex-col gap-2xs rounded-md border border-border-default bg-bg-deep py-md pr-lg pl-xl text-left sm:items-center sm:px-lg sm:text-center"
             >
               <dt className="flex items-center gap-xs text-eyebrow text-text-signal uppercase">
                 <NodeDot className="circuit-node-pulse" />
