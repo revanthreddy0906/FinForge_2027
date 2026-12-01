@@ -612,9 +612,13 @@
       var(--color-bg-surface);
   }
 
-  /* Hero facts: three chips with IC-style pins along their top and bottom edges. */
+  /*
+   * Hero facts: three chips with IC-style pins along their top and bottom edges, from sm up
+   * (stacked on phones the pins crowd the gaps between chips).
+   */
   .fact-chip::before,
   .fact-chip::after {
+    display: none;
     content: "";
     position: absolute;
     inset-inline: 1.25rem;
@@ -632,6 +636,13 @@
 
   .fact-chip::after {
     bottom: -6px;
+  }
+
+  @media (width >= 40rem) {
+    .fact-chip::before,
+    .fact-chip::after {
+      display: block;
+    }
   }
 
   /* Faint circuit-board dot grid, strongest behind the padlock (right) and fading to the left. */
