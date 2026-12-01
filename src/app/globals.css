@@ -630,6 +630,7 @@
     color: var(--color-decor-circuit);
     opacity: var(--rain-opacity);
     mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 80%, transparent);
+    animation: fade var(--duration-reveal) var(--ease-out-expo) both;
   }
 
   /* One vertical line of text per column: far cheaper to lay out than a wrapped 1ch column. */

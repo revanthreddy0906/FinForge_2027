@@ -1,12 +1,21 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { wordmarkSvg } from "./wordmark-svg";
+import { padlockSvg, wordmarkSvg } from "./wordmark-svg";
 
-const FILE = "public/brand/wordmark.svg";
+/*
+ * Static brand files must match their source. Regenerate them with
+ * UPDATE_BRAND_SVGS=1 npx vitest run wordmark-svg
+ */
+const update = process.env.UPDATE_BRAND_SVGS === "1";
 
-describe(FILE, () => {
-  it("matches the logo source (regenerate with UPDATE_BRAND_SVGS=1 npx vitest run wordmark-svg)", () => {
-    if (process.env.UPDATE_BRAND_SVGS === "1") writeFileSync(FILE, wordmarkSvg());
-    expect(readFileSync(FILE, "utf8")).toBe(wordmarkSvg());
+describe("static brand SVGs", () => {
+  it("public/brand/wordmark.svg matches the logo source", () => {
+    if (update) writeFileSync("public/brand/wordmark.svg", wordmarkSvg());
+    expect(readFileSync("public/brand/wordmark.svg", "utf8")).toBe(wordmarkSvg());
+  });
+
+  it("public/brand/padlock.svg matches the logo source", () => {
+    if (update) writeFileSync("public/brand/padlock.svg", padlockSvg());
+    expect(readFileSync("public/brand/padlock.svg", "utf8")).toBe(padlockSvg());
   });
 });

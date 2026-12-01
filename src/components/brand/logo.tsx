@@ -1,5 +1,5 @@
 import { CircuitShapes } from "./circuit-traces";
-import { PadlockMark, PadlockShapes } from "./padlock";
+import { PadlockShapes } from "./padlock";
 import { WORDMARK_BOX } from "./wordmark-box";
 
 /*
@@ -56,7 +56,14 @@ export function LogoLockup({ className, animated = false }: LogoProps) {
 export function LogoHorizontal({ className }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-xs ${className ?? ""}`}>
-      <PadlockMark className="h-10 w-auto shrink-0" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static SVG; next/image adds nothing */}
+      <img
+        src="/brand/padlock.svg"
+        alt=""
+        width={36}
+        height={40}
+        className="h-10 w-auto shrink-0"
+      />
       {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static SVG; next/image adds nothing */}
       <img src={WORDMARK_SRC} alt="FinForge 2027" width={136} height={36} className="h-9 w-auto" />
     </span>

@@ -1,7 +1,15 @@
+"use client";
+
+import { useMemo, useSyncExternalStore } from "react";
+
+const noSubscribe = () => () => undefined;
+
 /*
  * Binary rain background from the logo: columns of 0s and 1s drifting down.
  *
- * - Server-rendered from a fixed seed, so server and client markup match (no hydration work).
+ * - Built in the browser after hydration, so the columns add nothing to the HTML or the React
+ *   payload and never compete with the hero text for first paint. A fixed seed keeps the field
+ *   the same on every visit; the container is in the HTML from the start, so nothing shifts.
  * - Absolutely positioned and aria-hidden: no layout shift, invisible to assistive tech.
  * - Each column holds its digits twice and loops with translateY(-50%), so the motion is one
  *   compositor-only transform per column and no JavaScript runs after load.
@@ -59,7 +67,16 @@ interface BinaryRainProps {
 }
 
 export function BinaryRain({ className, columns = 28, seed = 2027 }: BinaryRainProps) {
-  const field = buildColumns(columns, seed);
+  // false during SSR and hydration, true once mounted: the columns exist only in the browser.
+  const mounted = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
+  const field = useMemo(
+    () => (mounted ? buildColumns(columns, seed) : []),
+    [mounted, columns, seed],
+  );
   return (
     <div aria-hidden="true" className={`binary-rain ${className ?? ""}`}>
       {field.map((c, i) => (

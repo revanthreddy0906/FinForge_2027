@@ -1,13 +1,11 @@
 import { useId } from "react";
+import { BODY_D, KEYHOLE_D, PADLOCK_VIEWBOX, SHACKLE_D } from "./padlock-geometry";
 
 /*
  * The open padlock from the FinForge 2027 logo, drawn in the logo's own coordinate space
  * (1600 × 1193 artboard, lock centred on x = 800). Every brand SVG shares these coordinates, so
  * the padlock, circuit traces and lettering line up without per-piece offsets.
  */
-
-/** Lock-only viewBox with room above the shackle and a little padding around the body. */
-export const PADLOCK_VIEWBOX = "640 160 320 360";
 
 /**
  * How far the shackle drops to close the lock (user units). The right leg's open end sits this
@@ -72,7 +70,7 @@ export function PadlockShapes({ motion = "none" }: PadlockShapesProps) {
 
       {/* Shackle sits behind the body, so its legs vanish into the body when it is lowered. */}
       <path
-        d="M712 342V258Q712 203 767 203H837Q892 203 892 258V282"
+        d={SHACKLE_D}
         fill="none"
         stroke={`url(#${shackle})`}
         strokeWidth="30"
@@ -85,16 +83,10 @@ export function PadlockShapes({ motion = "none" }: PadlockShapesProps) {
       />
 
       {/* Body: rounded rectangle with the logo's clipped top-right corner. */}
-      <path
-        d="M689 340H893L939 386V472Q939 500 911 500H689Q661 500 661 472V368Q661 340 689 340Z"
-        fill={`url(#${body})`}
-      />
+      <path d={BODY_D} fill={`url(#${body})`} />
 
       {/* Keyhole cut from Blackish Green. */}
-      <path
-        d="M798 370A27 27 0 0 1 812 420L824 490H772L784 420A27 27 0 0 1 798 370Z"
-        fill="var(--color-decor-keyhole)"
-      />
+      <path d={KEYHOLE_D} fill="var(--color-decor-keyhole)" />
     </g>
   );
 }

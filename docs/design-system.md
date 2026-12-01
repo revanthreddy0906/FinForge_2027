@@ -51,7 +51,8 @@ so Blackish Green is inferred (darker than the canvas). The lock gradient keeps 
 | `eyebrow`, `mono`                     | JetBrains Mono | labels, timers, registration IDs |
 
 Orbitron is wide, so the scale is smaller than the Bodoni one (display-xl 40 → 88px). Orbitron has
-no ₹ glyph: `--font-display` falls back to Inter for it. `.text-eyebrow` and `.text-mono` set the
+no ₹ glyph: `--font-display` falls back to the system font for it (Inter's ₹ is in its 84 KB
+latin-ext file). `.text-eyebrow` and `.text-mono` set the
 mono family themselves (Tailwind `text-*` tokens cannot carry a family).
 
 ## Brand components (`src/components/brand`)
@@ -66,7 +67,10 @@ mono family themselves (Tailwind `text-*` tokens cannot carry a family).
 | `BinaryRain`     | Seeded binary-rain background, absolutely positioned                      |
 
 All lettering is outlined paths (`logo-paths.ts`, generated from Orbitron; the ₹ is hand-drawn), so
-the logo needs no web font. Accessible name: "FinForge 2027". Motion is transform/opacity only; with
+the logo needs no web font. To keep pages light, the lettering and the nav/footer padlock are served
+as cached static files (`public/brand/wordmark.svg`, `public/brand/padlock.svg`, built from the same
+source and checked by `wordmark-svg.test.ts`); only the hero's animated padlock and traces are inline.
+The binary rain is built in the browser after hydration, so it adds nothing to the HTML. Accessible name: "FinForge 2027". Motion is transform/opacity only; with
 reduced motion the lock shows open, traces sit still and the rain stops. Icons: `app/icon.svg`
 (favicon), `app/apple-icon.png`, `public/icon-*.png` via `app/manifest.ts`. `/brand` is a
 development-only preview sheet (404 in production builds).
