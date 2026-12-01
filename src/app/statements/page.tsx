@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 function Notice({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex flex-col items-start gap-md border border-border-frame p-lg md:p-2xl">
-      <h2 className="font-display text-heading-2 text-text-primary">{title}</h2>
+    <div className="flex flex-col items-start gap-md rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl">
+      <h2 className="font-display text-heading-2 text-text-display">{title}</h2>
       <p className="max-w-[40rem] text-body-lg text-text-secondary">{body}</p>
     </div>
   );
@@ -82,12 +82,15 @@ async function Selection() {
       {status.state === "open" && (
         <>
           <section aria-labelledby="statements-title" className="flex flex-col gap-lg">
-            <h2 id="statements-title" className="font-display text-heading-3 text-text-primary">
+            <h2 id="statements-title" className="font-display text-heading-3 text-text-display">
               The four problem statements
             </h2>
             <ol className="flex flex-col gap-md">
               {problemStatements.map((s) => (
-                <li key={s.id} className="flex flex-col gap-xs border-l border-border-frame pl-md">
+                <li
+                  key={s.id}
+                  className="flex flex-col gap-xs border-l-2 border-decor-circuit pl-md"
+                >
                   <h3 className="text-label text-text-accent">{s.title}</h3>
                   <p className="text-body text-text-secondary">{s.summary}</p>
                 </li>
@@ -125,7 +128,7 @@ export default function StatementsPage() {
       <main id="main" className="flex-1 px-gutter py-2xl md:py-4xl">
         <div className="mx-auto flex max-w-[48rem] flex-col gap-2xl">
           <header className="flex flex-col gap-md">
-            <h1 className="font-display text-heading-1 text-text-primary">
+            <h1 className="font-display text-heading-1 text-text-display">
               Choose your problem statement
             </h1>
             <p className="text-body-lg text-text-secondary">

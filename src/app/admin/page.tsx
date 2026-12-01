@@ -27,7 +27,7 @@ async function Console() {
         role="alert"
         className="flex flex-col items-start gap-md border border-border-danger p-lg"
       >
-        <h2 className="font-display text-heading-3 text-text-primary">
+        <h2 className="font-display text-heading-3 text-text-display">
           Registrations couldn&apos;t load
         </h2>
         <p className="text-body text-text-secondary">
@@ -40,8 +40,8 @@ async function Console() {
 
   if (!data.organizer) {
     return (
-      <div className="flex flex-col items-start gap-md border border-border-frame p-lg">
-        <h2 className="font-display text-heading-3 text-text-primary">No organizer access</h2>
+      <div className="flex flex-col items-start gap-md rounded-md border border-border-strong bg-bg-surface p-lg">
+        <h2 className="font-display text-heading-3 text-text-display">No organizer access</h2>
         <p className="text-body text-text-secondary">
           {email} isn&apos;t on the organizer list. Ask the FinForge team to add it.
         </p>
@@ -59,23 +59,23 @@ async function Console() {
         <dl className="flex gap-xl">
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Teams</dt>
-            <dd className="font-display text-heading-1 text-text-primary" data-testid="team-count">
+            <dd className="font-display text-heading-1 text-text-display" data-testid="team-count">
               {data.teams.length}
             </dd>
           </div>
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Participants</dt>
-            <dd className="font-display text-heading-1 text-text-primary">{memberCount}</dd>
+            <dd className="font-display text-heading-1 text-text-display">{memberCount}</dd>
           </div>
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Paid teams</dt>
-            <dd className="font-display text-heading-1 text-text-primary" data-testid="paid-count">
+            <dd className="font-display text-heading-1 text-text-display" data-testid="paid-count">
               {paidTeams.length}
             </dd>
           </div>
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Collected</dt>
-            <dd className="font-display text-heading-1 text-text-primary">
+            <dd className="font-display text-heading-1 text-text-display">
               {formatRupees(collected)}
             </dd>
           </div>
@@ -97,7 +97,7 @@ async function Console() {
           aria-labelledby="refunds-title"
           className="flex flex-col gap-sm border border-border-danger p-lg"
         >
-          <h2 id="refunds-title" className="font-display text-heading-3 text-text-primary">
+          <h2 id="refunds-title" className="font-display text-heading-3 text-text-display">
             Payments to refund ({data.refunds.length})
           </h2>
           <p className="text-body-sm text-text-secondary">
@@ -122,7 +122,7 @@ async function Console() {
 export default function AdminPage() {
   return (
     <div className="mx-auto flex max-w-[80rem] flex-col gap-xl">
-      <h1 className="font-display text-heading-1 text-text-primary">Registered teams</h1>
+      <h1 className="font-display text-heading-1 text-text-display">Registered teams</h1>
       <Suspense fallback={<p className="text-body text-text-secondary">Loading registrations…</p>}>
         <Console />
       </Suspense>

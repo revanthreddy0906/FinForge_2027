@@ -85,7 +85,7 @@ export function LoginForm() {
           <h2
             ref={focusHeading}
             tabIndex={-1}
-            className="font-display text-heading-3 text-text-primary outline-none"
+            className="font-display text-heading-3 text-text-display outline-none"
           >
             Set up your authenticator app
           </h2>
@@ -118,7 +118,7 @@ export function LoginForm() {
           <h2
             ref={focusHeading}
             tabIndex={-1}
-            className="font-display text-heading-3 text-text-primary outline-none"
+            className="font-display text-heading-3 text-text-display outline-none"
           >
             Enter your authenticator code
           </h2>

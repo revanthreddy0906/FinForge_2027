@@ -112,7 +112,7 @@ export function TeamsTable({ teams, now }: { teams: TeamSummary[]; now: number }
           <tbody>
             {shown.map((team) => (
               <tr key={team.reference} className="border-t border-border-subtle align-top">
-                <td className="px-md py-sm whitespace-nowrap text-text-accent tabular-nums">
+                <td className="px-md py-sm font-mono whitespace-nowrap text-text-accent tabular-nums">
                   {team.reference}
                 </td>
                 <th scope="row" className="px-md py-sm font-medium text-text-primary">

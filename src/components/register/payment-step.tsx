@@ -154,15 +154,15 @@ export function PaymentStep({
   return (
     <section
       aria-labelledby="payment-title"
-      className="ph-no-capture flex flex-col gap-lg border border-border-frame p-lg md:p-2xl"
+      className="ph-no-capture flex flex-col gap-lg rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl"
       data-testid="payment-step"
     >
-      <p className="text-eyebrow text-text-accent uppercase">Step 2 of 2 · Payment</p>
+      <p className="text-eyebrow text-text-signal uppercase">Step 2 of 2 · Payment</p>
       <h2
         id="payment-title"
         ref={focusOnMount}
         tabIndex={-1}
-        className="font-display text-heading-2 text-text-primary"
+        className="font-display text-heading-2 text-text-display"
       >
         Pay {amount} to confirm {payment.teamName}
       </h2>
@@ -177,7 +177,7 @@ export function PaymentStep({
           {amount}
         </dd>
         <dt>Team reference</dt>
-        <dd className="text-right tabular-nums">{payment.reference}</dd>
+        <dd className="text-right font-mono tabular-nums">{payment.reference}</dd>
       </dl>
       <p className="max-w-[40rem] text-body text-text-secondary">
         Your team is saved but not confirmed until you pay. We hold your team name and emails for{" "}

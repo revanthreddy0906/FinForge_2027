@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/" aria-label="FinForge 2027 home" className="rounded-xs">
             <Logo />
           </Link>
-          <p className="text-eyebrow text-text-accent uppercase">Organizer console</p>
+          <p className="text-eyebrow text-text-signal uppercase">Organizer console</p>
         </div>
       </header>
       <main id="main" className="flex-1 px-gutter py-2xl md:py-3xl">

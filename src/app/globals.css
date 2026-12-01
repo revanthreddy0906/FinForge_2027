@@ -233,6 +233,8 @@
 @layer base {
   html {
     color-scheme: dark;
+    /* Native checkboxes, radios and progress bars pick up the lime accent. */
+    accent-color: var(--color-bg-accent);
     background-color: var(--color-bg-canvas);
     color: var(--color-text-primary);
     font-family: var(--font-body);

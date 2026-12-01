@@ -34,7 +34,7 @@ function DoneView({
   return (
     <section
       aria-labelledby="done-title"
-      className="flex flex-col gap-lg border border-border-frame p-lg md:p-2xl"
+      className="flex flex-col gap-lg rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl"
     >
       <p className={`text-eyebrow uppercase ${fresh ? "text-text-success" : "text-text-accent"}`}>
         {fresh ? "Choices received" : "Already submitted"}
@@ -43,21 +43,24 @@ function DoneView({
         id="done-title"
         ref={focusOnMount}
         tabIndex={-1}
-        className="font-display text-heading-2 text-text-primary"
+        className="font-display text-heading-2 text-text-display"
       >
         {fresh ? "Your team's choices are in." : "Your team already has an entry."}
       </h2>
       <dl className="flex flex-col gap-sm">
         <div>
           <dt className="text-body text-text-secondary">Team reference</dt>
-          <dd className="font-display text-heading-3 text-text-accent" data-testid="done-reference">
+          <dd className="font-mono text-heading-3 text-text-accent" data-testid="done-reference">
             {result.reference}
           </dd>
         </div>
         {result.submittedAt && (
           <div>
             <dt className="text-body text-text-secondary">Received at</dt>
-            <dd className="text-body-lg text-text-primary tabular-nums" data-testid="done-time">
+            <dd
+              className="font-mono text-body-lg text-text-primary tabular-nums"
+              data-testid="done-time"
+            >
               {formatSubmittedAt(result.submittedAt)}
             </dd>
           </div>
@@ -192,7 +195,7 @@ export function SelectionForm({ statements }: { statements: readonly StatementOp
           className="flex flex-col gap-2xl"
         >
           <fieldset className="flex flex-col gap-lg">
-            <legend className="mb-lg font-display text-heading-3 text-text-primary">
+            <legend className="mb-lg font-display text-heading-3 text-text-display">
               Your team
             </legend>
             <Field
@@ -214,7 +217,7 @@ export function SelectionForm({ statements }: { statements: readonly StatementOp
           </fieldset>
 
           <fieldset className="flex flex-col gap-md" aria-describedby="ranking-hint">
-            <legend className="mb-xs font-display text-heading-3 text-text-primary">
+            <legend className="mb-xs font-display text-heading-3 text-text-display">
               Your order
             </legend>
             <p id="ranking-hint" className="text-body text-text-secondary">
@@ -275,20 +278,20 @@ export function SelectionForm({ statements }: { statements: readonly StatementOp
       ) : (
         <section
           aria-labelledby="review-title"
-          className="flex flex-col gap-lg border border-border-frame p-lg md:p-2xl"
+          className="flex flex-col gap-lg rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl"
         >
           <h2
             id="review-title"
             ref={focusReview}
             tabIndex={-1}
-            className="font-display text-heading-2 text-text-primary"
+            className="font-display text-heading-2 text-text-display"
           >
             Check your choices
           </h2>
           <div className="flex flex-col gap-2xs">
             <p className="text-body text-text-secondary">Submitting for team</p>
             <p
-              className="font-display text-heading-3 text-text-accent tabular-nums"
+              className="font-mono text-heading-3 text-text-accent tabular-nums"
               data-testid="review-reference"
             >
               {reference}

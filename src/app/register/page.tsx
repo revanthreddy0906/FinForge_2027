@@ -24,8 +24,8 @@ function turnstileSiteKey(): string | null {
 
 function Closed({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex flex-col items-start gap-lg border border-border-frame p-lg md:p-2xl">
-      <h2 className="font-display text-heading-2 text-text-primary">{title}</h2>
+    <div className="flex flex-col items-start gap-lg rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl">
+      <h2 className="font-display text-heading-2 text-text-display">{title}</h2>
       <p className="max-w-[40rem] text-body-lg text-text-secondary">{body}</p>
       <ButtonLink href="/#timeline">See the timeline</ButtonLink>
     </div>
@@ -58,7 +58,7 @@ export default function RegisterPage() {
                   {state === "open" ? "Registrations open" : "Registrations closed"}
                 </Badge>
               </div>
-              <h1 className="font-display text-heading-1 text-text-primary">Register your team</h1>
+              <h1 className="font-display text-heading-1 text-text-display">Register your team</h1>
               <p className="text-body-lg text-text-secondary">
                 {event.name}, {event.dateLabel} at {venueLabel}. Teams of {teamSizeLabel}. The team
                 leader fills this in once for the whole team.

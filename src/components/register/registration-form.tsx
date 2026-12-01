@@ -60,20 +60,23 @@ function ConfirmedView({ reference, teamName }: { reference: string; teamName: s
   return (
     <section
       aria-labelledby="success-title"
-      className="flex flex-col gap-lg border border-border-frame p-lg md:p-2xl"
+      className="flex flex-col gap-lg rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl"
     >
       <p className="text-eyebrow text-text-success uppercase">Registration confirmed</p>
       <h2
         id="success-title"
         ref={focusOnMount}
         tabIndex={-1}
-        className="font-display text-heading-2 text-text-primary"
+        className="font-display text-heading-2 text-text-display"
       >
         {teamName} is in.
       </h2>
       <div className="flex flex-col gap-xs">
         <p className="text-body text-text-secondary">Your team reference</p>
-        <p className="font-display text-numeral text-text-accent" data-testid="team-reference">
+        <p
+          className="font-mono text-heading-1 font-semibold text-text-accent"
+          data-testid="team-reference"
+        >
           {reference}
         </p>
       </div>
@@ -352,7 +355,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
       </div>
 
       <fieldset className="flex flex-col gap-lg">
-        <legend className="mb-lg font-display text-heading-3 text-text-primary">Your team</legend>
+        <legend className="mb-lg font-display text-heading-3 text-text-display">Your team</legend>
         <Field
           id={inputId("teamName")}
           name={fieldName.teamName}
@@ -389,7 +392,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
       </fieldset>
 
       <fieldset className="flex flex-col gap-lg">
-        <legend className="mb-xs font-display text-heading-3 text-text-primary">Members</legend>
+        <legend className="mb-xs font-display text-heading-3 text-text-display">Members</legend>
         <p className="text-body text-text-secondary">
           {limits.members.min} to {limits.members.max} people, including you. Each person can be in
           one team only.
@@ -401,7 +404,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
             const emailKey = `members.${String(i)}.email`;
             return (
               <li key={m.key}>
-                <fieldset className="flex flex-col gap-md border-l border-border-frame pl-md md:pl-lg">
+                <fieldset className="flex flex-col gap-md border-l-2 border-decor-circuit pl-md md:pl-lg">
                   <legend className="mb-md flex w-full items-center justify-between gap-md text-label text-text-accent">
                     <span>{label}</span>
                   </legend>
@@ -493,7 +496,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
       </fieldset>
 
       <fieldset className="flex flex-col gap-lg">
-        <legend className="mb-lg font-display text-heading-3 text-text-primary">
+        <legend className="mb-lg font-display text-heading-3 text-text-display">
           Privacy and security
         </legend>
         <div

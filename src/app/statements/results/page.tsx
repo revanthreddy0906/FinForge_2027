@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 function Notice({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex flex-col items-start gap-md border border-border-frame p-lg md:p-2xl">
-      <h2 className="font-display text-heading-2 text-text-primary">{title}</h2>
+    <div className="flex flex-col items-start gap-md rounded-md border border-border-strong bg-bg-surface p-lg md:p-2xl">
+      <h2 className="font-display text-heading-2 text-text-display">{title}</h2>
       <p className="max-w-[40rem] text-body-lg text-text-secondary">{body}</p>
     </div>
   );
@@ -59,7 +59,7 @@ async function Results() {
           >
             <h2
               id={`statement-${String(s.id)}`}
-              className="font-display text-heading-3 text-text-primary"
+              className="font-display text-heading-3 text-text-display"
             >
               {s.title}
             </h2>
@@ -98,7 +98,7 @@ export default function ResultsPage() {
       <main id="main" className="flex-1 px-gutter py-2xl md:py-4xl">
         <div className="mx-auto flex max-w-[48rem] flex-col gap-2xl">
           <header className="flex flex-col gap-md">
-            <h1 className="font-display text-heading-1 text-text-primary">
+            <h1 className="font-display text-heading-1 text-text-display">
               Problem statement results
             </h1>
             <p className="text-body-lg text-text-secondary">

@@ -67,7 +67,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
   if (!data.ok) {
     return (
       <div role="alert" className="border border-border-danger p-lg">
-        <h2 className="font-display text-heading-3 text-text-primary">
+        <h2 className="font-display text-heading-3 text-text-display">
           Selection couldn&apos;t load
         </h2>
         <p className="text-body text-text-secondary">
@@ -78,8 +78,8 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
   }
   if (!data.organizer) {
     return (
-      <div className="border border-border-frame p-lg">
-        <h2 className="font-display text-heading-3 text-text-primary">No organizer access</h2>
+      <div className="rounded-md border border-border-strong bg-bg-surface p-lg">
+        <h2 className="font-display text-heading-3 text-text-display">No organizer access</h2>
       </div>
     );
   }
@@ -95,7 +95,10 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
   return (
     <div className="flex flex-col gap-2xl">
       {notice && (
-        <p role="status" className="border border-border-frame p-md text-body text-text-primary">
+        <p
+          role="status"
+          className="rounded-md border border-border-strong bg-bg-surface p-md text-body text-text-primary"
+        >
           {notice}
         </p>
       )}
@@ -107,7 +110,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
 
       <section aria-labelledby="window-title" className="flex flex-col gap-lg">
         <div className="flex flex-wrap items-center gap-md">
-          <h2 id="window-title" className="font-display text-heading-3 text-text-primary">
+          <h2 id="window-title" className="font-display text-heading-3 text-text-display">
             Selection window
           </h2>
           <Badge tone={state === "open" ? "accent" : state === "closed" ? "danger" : "neutral"}>
@@ -120,12 +123,12 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
         <dl className="flex flex-wrap gap-xl">
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Paid teams</dt>
-            <dd className="font-display text-heading-1 text-text-primary">{teams.length}</dd>
+            <dd className="font-display text-heading-1 text-text-display">{teams.length}</dd>
           </div>
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Submitted</dt>
             <dd
-              className="font-display text-heading-1 text-text-primary"
+              className="font-display text-heading-1 text-text-display"
               data-testid="submitted-count"
             >
               {submitted}
@@ -133,7 +136,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
           </div>
           <div>
             <dt className="text-eyebrow text-text-secondary uppercase">Need a statement</dt>
-            <dd className="font-display text-heading-1 text-text-primary">{needing.length}</dd>
+            <dd className="font-display text-heading-1 text-text-display">{needing.length}</dd>
           </div>
         </dl>
 
@@ -225,7 +228,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
       </section>
 
       <section aria-labelledby="slots-title" className="flex flex-col gap-md">
-        <h2 id="slots-title" className="font-display text-heading-3 text-text-primary">
+        <h2 id="slots-title" className="font-display text-heading-3 text-text-display">
           Slots
         </h2>
         {/* Focusable so keyboard users can scroll it on narrow screens. */}
@@ -265,7 +268,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
 
       {needing.length > 0 && (
         <section aria-labelledby="needing-title" className="flex flex-col gap-md">
-          <h2 id="needing-title" className="font-display text-heading-3 text-text-primary">
+          <h2 id="needing-title" className="font-display text-heading-3 text-text-display">
             Teams that need a statement ({needing.length})
           </h2>
           <p className="text-body-sm text-text-secondary">
@@ -282,7 +285,9 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
                 className="flex flex-col gap-sm py-md md:flex-row md:items-center md:justify-between"
               >
                 <span className="text-body text-text-primary">
-                  <span className="text-label text-text-accent tabular-nums">{t.reference}</span>{" "}
+                  <span className="font-mono text-label text-text-accent tabular-nums">
+                    {t.reference}
+                  </span>{" "}
                   {t.teamName} · {assignmentLabel(t)}
                   {t.ranking && ` · ranked ${rankingLabel(t.ranking)}`}
                 </span>
@@ -322,7 +327,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
       )}
 
       <section aria-labelledby="teams-title" className="flex flex-col gap-md">
-        <h2 id="teams-title" className="font-display text-heading-3 text-text-primary">
+        <h2 id="teams-title" className="font-display text-heading-3 text-text-display">
           All paid teams
         </h2>
         <p className="text-body-sm text-text-secondary">
@@ -386,7 +391,7 @@ export default function StatementsConsolePage({ searchParams }: PageProps<"/admi
           ← Registered teams
         </Link>
       </p>
-      <h1 className="font-display text-heading-1 text-text-primary">Problem statements</h1>
+      <h1 className="font-display text-heading-1 text-text-display">Problem statements</h1>
       <Suspense fallback={<p className="text-body text-text-secondary">Loading selection…</p>}>
         <Panel searchParams={searchParams} />
       </Suspense>

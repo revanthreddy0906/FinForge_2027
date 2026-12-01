@@ -15,7 +15,7 @@ import {
 } from "./vault-quips";
 
 /**
- * The "coming soon" vault game on /register. A guilloché combination dial ticks round
+ * The "coming soon" vault game on /register. A circuit-etched combination dial ticks round
  * (CSS steps, transform only). Each press jiggles it, shows the next quip and counts the try
  * on this device. Every tenth try the door swings open for a moment and ₹ coins spill out.
  * Reduced motion: nothing moves; the text and counter still change.
@@ -46,7 +46,7 @@ const COINS = Array.from({ length: 12 }, (_, i) => {
   };
 });
 
-/** Fixed outer bezel with the yellow index mark at 12 o'clock. */
+/** Fixed outer bezel with the lime index mark at 12 o'clock. */
 function Bezel() {
   return (
     <svg viewBox="0 0 320 320" className="absolute inset-0 size-full" fill="none">
@@ -80,7 +80,7 @@ function Treasure() {
   );
 }
 
-/** The turning part: tick ring, numerals and guilloché rosette. */
+/** The turning part: tick ring, numerals and a circuit-teal rosette. */
 function Dial() {
   return (
     <svg viewBox="0 0 320 320" className="size-full" fill="none">
@@ -130,7 +130,7 @@ function Dial() {
             rx={r}
             ry={r * 0.62}
             transform={`rotate(${String(i * (180 / RINGS.length))} ${String(C)} ${String(C)})`}
-            stroke="var(--color-border-strong)"
+            stroke="var(--color-decor-circuit)"
             strokeWidth="0.6"
             opacity={0.55 - i * 0.04}
           />
@@ -144,11 +144,12 @@ function Dial() {
 function Hub() {
   return (
     <svg viewBox="0 0 320 320" className="absolute inset-0 size-full" fill="none">
-      <circle cx={C} cy={C} r="46" fill="var(--color-bg-brand)" />
-      <circle cx={C} cy={C} r="46" stroke="var(--color-border-frame)" strokeWidth="1" />
-      <circle cx={C} cy={C} r="38" stroke="var(--color-border-strong)" strokeWidth="0.6" />
-      <circle cx={C} cy="152" r="9" fill="var(--color-bg-paper)" />
-      <path d="M155 156 L165 156 L168 178 L152 178 Z" fill="var(--color-bg-paper)" />
+      {/* Lime hub with the logo's blackish keyhole, as on the padlock. */}
+      <circle cx={C} cy={C} r="46" fill="var(--lime-400)" />
+      <circle cx={C} cy={C} r="46" stroke="var(--lime-300)" strokeWidth="1.5" />
+      <circle cx={C} cy={C} r="38" stroke="var(--lime-600)" strokeWidth="0.75" />
+      <circle cx={C} cy="152" r="9" fill="var(--color-decor-keyhole)" />
+      <path d="M155 156 L165 156 L168 178 L152 178 Z" fill="var(--color-decor-keyhole)" />
     </svg>
   );
 }

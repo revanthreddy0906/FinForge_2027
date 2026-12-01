@@ -10,12 +10,6 @@ const REACH = 3.5;
  * One passive listener, at most one update per frame, transform only. Off with reduced motion.
  */
 export function EyeTracker() {
-  // Slant the notes only after hydration, so the italic font files are never fetched before
-  // first paint (they cost ~0.4s of FCP on a slow phone). See .hand-note in globals.css.
-  useEffect(() => {
-    document.querySelector<HTMLElement>("[data-heist]")?.setAttribute("data-italic", "");
-  }, []);
-
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) return;

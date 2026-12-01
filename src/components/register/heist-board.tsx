@@ -1,3 +1,4 @@
+import { BinaryRain } from "../brand/binary-rain";
 import type { CSSProperties, ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
@@ -92,7 +93,7 @@ function WideDoodles() {
         </Note>
         <ArrowArt className="absolute top-[29.5rem] left-[66%] w-40" />
 
-        <p className="absolute top-[38rem] left-[84%] font-body text-body-sm tracking-[0.3em] text-decor-rupee">
+        <p className="absolute top-[38rem] left-[84%] font-mono text-body-sm tracking-[0.3em] text-decor-circuit">
           01100110 01101001
           <br />
           01101110
@@ -151,9 +152,10 @@ export function HeistBoard() {
     <section
       data-heist
       aria-labelledby="heist-heading"
-      className="heist relative isolate overflow-hidden"
+      className="heist hero-glow relative isolate overflow-hidden"
     >
       <RoughFilter />
+      <BinaryRain className="-z-10" />
       <div aria-hidden="true" className="heist-grid absolute inset-0 -z-10" />
       <div aria-hidden="true" className="heist-lasers absolute -inset-x-[5%] inset-y-0 -z-10">
         <LasersArt className="size-full" />
@@ -166,7 +168,7 @@ export function HeistBoard() {
         <Badge>Registration opens soon</Badge>
         <h1
           id="heist-heading"
-          className="mt-lg font-display text-display-lg text-text-primary md:text-[4.5rem] md:leading-[4.75rem]"
+          className="mt-lg font-display text-display-lg text-text-display md:text-[4.5rem] md:leading-[4.75rem]"
         >
           The vault opens <span className="hand-note text-text-accent">soon.</span>
         </h1>
