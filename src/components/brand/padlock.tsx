@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { CircuitShapes } from "./circuit-traces";
 import { BODY_D, KEYHOLE_D, PADLOCK_VIEWBOX, SHACKLE_D } from "./padlock-geometry";
 
 /*
@@ -96,6 +97,19 @@ type PadlockMarkProps = PadlockShapesProps & {
   /** Accessible name. Leave empty when the mark sits next to visible "FinForge" text. */
   label?: string;
 };
+
+/**
+ * The padlock with the logo's left circuit fan wired into it, as one decorative SVG. Used where
+ * something on the left (such as the prize figure) should read as feeding into the lock.
+ */
+export function WiredPadlock({ className }: { className?: string }) {
+  return (
+    <svg viewBox="-124 160 1084 360" className={className} aria-hidden="true" focusable="false">
+      <CircuitShapes motion="pulse" sides="left" reach={420} />
+      <PadlockShapes />
+    </svg>
+  );
+}
 
 /** Compact brand mark: the padlock on its own. */
 export function PadlockMark({ className, label = "", motion }: PadlockMarkProps) {

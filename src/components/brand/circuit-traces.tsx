@@ -20,60 +20,77 @@ export const CIRCUIT_VIEWBOX = "290 330 1020 165";
 interface CircuitShapesProps {
   /** "reveal" slides the traces out from the lock once, then keeps the nodes pulsing. */
   motion?: "reveal" | "pulse" | "none";
+  /** Extra length (user units) added to each trace's straight outer run; nodes move out with it. */
+  reach?: number;
 }
 
 function Side({
   motion,
   glowId,
   mirror,
+  reach = 0,
 }: CircuitShapesProps & { glowId: string; mirror: boolean }) {
   const reveal = motion === "reveal";
   const pulse = motion === "reveal" || motion === "pulse";
   return (
     <g transform={mirror ? "matrix(-1 0 0 1 1600 0)" : undefined}>
-      {TRACES.map((t, i) => (
-        <g
-          key={t.d}
-          className={reveal ? "circuit-trace" : undefined}
-          style={reveal ? ({ "--i": i } as React.CSSProperties) : undefined}
-        >
-          <path
-            d={t.d}
-            fill="none"
-            stroke="var(--color-decor-circuit)"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-          {t.node.kind === "glow" ? (
-            <>
+      {TRACES.map((base, i) => {
+        const t = reach
+          ? {
+              d: `${base.d}H${String(base.node.x - reach + 5)}`,
+              node: { ...base.node, x: base.node.x - reach },
+            }
+          : base;
+        return (
+          <g
+            key={t.d}
+            className={reveal ? "circuit-trace" : undefined}
+            style={reveal ? ({ "--i": i } as React.CSSProperties) : undefined}
+          >
+            <path
+              d={t.d}
+              fill="none"
+              stroke="var(--color-decor-circuit)"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            {t.node.kind === "glow" ? (
+              <>
+                <circle
+                  cx={t.node.x}
+                  cy={t.node.y}
+                  r="22"
+                  fill={`url(#${glowId})`}
+                  className={pulse ? "circuit-node-pulse" : undefined}
+                  style={
+                    pulse ? ({ "--i": i + (mirror ? 2 : 0) } as React.CSSProperties) : undefined
+                  }
+                />
+                <circle cx={t.node.x} cy={t.node.y} r="7" fill="var(--color-decor-node)" />
+              </>
+            ) : (
               <circle
                 cx={t.node.x}
                 cy={t.node.y}
-                r="22"
-                fill={`url(#${glowId})`}
-                className={pulse ? "circuit-node-pulse" : undefined}
-                style={pulse ? ({ "--i": i + (mirror ? 2 : 0) } as React.CSSProperties) : undefined}
+                r="7"
+                fill="var(--color-bg-deep)"
+                stroke="var(--color-decor-circuit)"
+                strokeWidth="3"
               />
-              <circle cx={t.node.x} cy={t.node.y} r="7" fill="var(--color-decor-node)" />
-            </>
-          ) : (
-            <circle
-              cx={t.node.x}
-              cy={t.node.y}
-              r="7"
-              fill="var(--color-bg-deep)"
-              stroke="var(--color-decor-circuit)"
-              strokeWidth="3"
-            />
-          )}
-        </g>
-      ))}
+            )}
+          </g>
+        );
+      })}
     </g>
   );
 }
 
 /** Both trace fans as SVG shapes, to compose inside a larger brand SVG. */
-export function CircuitShapes({ motion = "none" }: CircuitShapesProps) {
+export function CircuitShapes({
+  motion = "none",
+  sides = "both",
+  reach = 0,
+}: CircuitShapesProps & { sides?: "both" | "left" }) {
   const glowId = `${useId()}-node-glow`;
   return (
     <g>
@@ -84,8 +101,8 @@ export function CircuitShapes({ motion = "none" }: CircuitShapesProps) {
           <stop offset="1" stopColor="var(--mint-300)" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <Side motion={motion} glowId={glowId} mirror={false} />
-      <Side motion={motion} glowId={glowId} mirror />
+      <Side motion={motion} glowId={glowId} mirror={false} reach={reach} />
+      {sides === "both" && <Side motion={motion} glowId={glowId} mirror />}
     </g>
   );
 }
