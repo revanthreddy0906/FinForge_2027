@@ -4,14 +4,20 @@ Last updated: 2026-12-01
 
 ## In progress: rebrand to the final logo (branch `redesign/brand`, not on main yet)
 
-- **Step 1 of 3, brand foundation** (1 Dec 2026): palette sampled from the final logo and mapped to
-  tokens (yellow accent replaced by lime), WCAG AA matrix in `tokens.test.ts`, fonts Orbitron +
-  Inter + JetBrains Mono, SVG logo (lockup, horizontal, padlock mark), favicon, apple icon,
-  manifest icons, circuit traces, binary rain and padlock-unlock motion, `/brand` dev preview.
-  See `docs/design-system.md`. Waiting for Revanth's OK on screenshots before merging.
-- Steps 2 and 3 (public pages, app screens) restyle on top of this. Known leftovers for them: the
-  hero still shows the old ₹ seal, headings use `text-primary` not `text-display`, heist-board
-  `eye-tracker.tsx` still sets an unused `data-italic`, Figma still shows the old palette.
+- **Step 1, brand foundation** (approved 1 Dec 2026): palette sampled from the logo (lime replaces
+  yellow), WCAG AA matrix in `tokens.test.ts`, Orbitron + Inter + JetBrains Mono, SVG logo,
+  icons, circuit traces, binary rain, padlock unlock, `/brand` dev preview. See
+  `docs/design-system.md`.
+- **Step 2, home page** (approved 1 Dec 2026): logo hero over binary rain, peach headings, circuit
+  node markers, share images. Lighthouse mobile: accessibility, best practices, SEO 100;
+  performance median 92 locally (main measured 95–98 the same day). The 40 KB mono font loads at
+  first paint; recheck on the preview deploy, and if still under 95, offer Inter for the section
+  labels.
+- **Step 3, app screens** (1 Dec 2026, waiting for Revanth's OK): vault board, registration form,
+  payment, selection and results, admin, error and 404 restyled. 50/50 e2e pass; axe clean except a
+  pre-existing label-content-name-mismatch on the vault dial button (also on main).
+- Before merging: Revanth's OK on step 3, a preview deploy, Lighthouse there, then one merge to
+  main. Figma still shows the old palette.
 
 ## Done
 
