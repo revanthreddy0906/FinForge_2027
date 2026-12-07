@@ -105,7 +105,9 @@ deployments built after it, so redeploy afterwards.
   likely falls outside that.
 - Keep the Supabase production project active (free projects pause after a week idle). The
   `Keep-alive` workflow (`.github/workflows/keepalive.yml`) calls `public.keepalive()` on both
-  Supabase projects and sends a Redis `PING` to Upstash every two days. It needs the
+  Supabase projects and sends a Redis `PING` to Upstash twice a day. `keepalive()` writes one
+  timestamp to `keepalive.heartbeat` so the ping counts as real database activity (a read-only
+  `select true` did not stop a pause warning on staging, 7 Dec 2026). It needs the
   `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` repository secrets (a read-only token is
   enough). A failed run emails the repository owner.
 - Add the final domain to the Turnstile widget and to Vercel, then consider HSTS `preload`.

@@ -1,14 +1,17 @@
 name: Keep-alive
 
-# Free tiers go idle without traffic: Supabase pauses a project after 7 days without activity and
-# Upstash archives idle free databases. Every two days this pings both Supabase projects and the
-# Upstash Redis database with one read-only call each. Nothing is written and no data is returned.
-# Run it by hand from the Actions tab with "Run workflow".
+# Free tiers go idle without traffic: Supabase pauses a project after 7 days with too little database
+# activity and Upstash archives idle free databases. Twice a day this pings both Supabase projects and
+# the Upstash Redis database. The Supabase call writes one timestamp to a single-row heartbeat table
+# (a read-only `select true` was not enough: staging got a pause warning on 7 Dec 2026). No data is
+# returned. Run it by hand from the Actions tab with "Run workflow".
 
 on:
   schedule:
-    # 03:00 UTC (08:30 IST) on every odd day of the month, so never more than 2 days apart.
-    - cron: "0 3 */2 * *"
+    # 03:17 and 15:17 UTC (08:47 and 20:47 IST). GitHub delays scheduled runs by hours at busy
+    # times and sometimes drops them, so twice a day keeps a wide margin under Supabase's 7 days.
+    # The odd minute avoids the top-of-the-hour queue.
+    - cron: "17 3,15 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -27,7 +30,7 @@ jobs:
       matrix:
         target:
           # Publishable keys are public by design: they only reach what RLS and grants allow,
-          # and anon may only execute public.keepalive(), which returns a constant.
+          # and anon may only execute public.keepalive(), which stamps a heartbeat and returns true.
           - name: Supabase production
             kind: supabase
             url: https://nsfzmtlfspcghuyurwkz.supabase.co
