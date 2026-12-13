@@ -74,13 +74,14 @@ export const teamHeads: readonly TeamMember[] = [
     role: "Head of Media and Publicity",
     profile: {
       photo: rahulPathlavath,
-      teaser: "I’m always up for new ideas, good conversations and meeting interesting people.",
+      teaser: "I enjoy being around people, exchanging perspectives and discovering new ideas.",
       intro: [
-        "Hi! :)",
-        "I’m Rahul, a third-year Civil Engineering undergraduate at CBIT. While my academic interests lie in construction, I aspire to build a career in the construction business someday. Being part of FinFoundry as the Head of Media and Publicity gives me the opportunity to explore my creative side, especially through social media, promotions and connecting with people.",
-        "I’m an outgoing person who enjoys meeting new people, exchanging ideas and being part of new experiences. Outside college, I’m passionate about acting and hope to pursue it professionally someday. I’m also a movie enthusiast, particularly when it comes to comedy and thrillers, and you’ll probably find me at the gym when I’m not doing either of those things.",
-        "I believe the best teams are built when everyone feels included and gets the chance to bring something to the table. I’m always up for new ideas, good conversations and meeting interesting people. Looking forward to making great memories and an exciting journey together at FinFoundry!",
-        "I’m Rahul,\nHead of Media and Publicity, CBIT FinFoundry.",
+        "Hey, I’m Rahul!",
+        "I’m a third-year Civil Engineering undergraduate at CBIT, with a keen interest in the construction industry and a long-term ambition of building something of my own in the construction business.",
+        "As the Head of Media and Publicity at CBIT FinFoundry, I get to bring together creativity, communication and people. From shaping our social media presence to driving promotions and building connections, I enjoy being part of the process that gives an initiative its identity and brings people together.",
+        "Beyond academics and college, I have a strong inclination towards acting and hope to explore it professionally someday. I’m also someone who can never quite say no to a good comedy or thriller. And when I’m not watching movies or exploring my creative side, there’s a good chance you’ll find me at the gym.",
+        "I enjoy being around people, exchanging perspectives and discovering new ideas. I believe every individual brings something unique to a team, and the best experiences come from creating an environment where everyone has the freedom to contribute, collaborate and grow.",
+        "Here’s to fresh ideas, great conversations, new experiences and an incredible journey ahead with FinFoundry",
       ],
     },
   },
@@ -217,9 +218,9 @@ export const teamMembers: readonly TeamMember[] = [
     profile: {
       photo: harshaMathi,
       teaser:
-        "I enjoy working in teams, participating in college activities, and taking responsibility for tasks.",
+        "I enjoy collaborating with people, taking initiative, and being actively involved in campus activities.",
       intro: [
-        "My name is Harsha Mathi. I am pursuing a B.Tech in Mechanical Engineering (3rd year) in CBIT. I enjoy working in teams, participating in college activities, and taking responsibility for tasks.",
+        "I'm Harsha Mathi, a third-year B.Tech student pursuing Mechanical Engineering at CBIT. I enjoy collaborating with people, taking initiative, and being actively involved in campus activities. I thrive in team-oriented environments, value taking ownership of responsibilities, and see every opportunity as a chance to learn, contribute, and grow.",
       ],
     },
   },
