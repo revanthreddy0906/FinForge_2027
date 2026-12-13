@@ -3,12 +3,19 @@ import { Card } from "../ui/card";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
 
-/** "The problem in numbers", from the official event document. */
+/** "The problem in numbers", from the official event document and brochure. */
 const numbers = [
   ["2,000%+", "rise in deepfake fraud attempts against financial services since 2022"],
   ["92%", "of financial institutions report fraudsters using generative AI"],
-  ["€100M", "in fraudulent transfers in the reported Crédit Mutuel Arkéa cyberattack"],
+  ["₹22,931 Cr", "involved in digital payment frauds reported in India in 2025"],
 ] as const;
+
+/** Reported digital payment fraud cases in India, in lakh (RBI discussion paper, 9 April 2026). */
+const indiaCases = [
+  { year: "2021", lakh: 2.6, label: "2.6 lakh", bar: "bg-decor-circuit" },
+  { year: "2025", lakh: 28, label: "28 lakh", bar: "bg-bg-accent" },
+] as const;
+const mostCases = Math.max(...indiaCases.map((c) => c.lakh));
 
 /** "Come prepared": the four areas teams should know before the problem statements are revealed. */
 const areas = [
@@ -53,37 +60,51 @@ export function Theme() {
           ))}
         </dl>
         <p className="text-body-sm text-text-muted" data-reveal>
-          Sources: Backbase (2026), Feedzai (2025), Science Times (Nov 2026).
+          Sources: Backbase (2026), Feedzai (2025), RBI discussion paper (April 2026).
         </p>
       </div>
 
-      <div className="grid gap-lg lg:grid-cols-[1fr_1.4fr] lg:gap-3xl" data-reveal>
-        <h3 className="font-display text-heading-3 text-text-display">In the markets today</h3>
-        <p className="text-body text-text-secondary">
-          French bank Crédit Mutuel Arkéa confirmed a cyberattack involving fraudulent transfers of
-          about €100 million, with attackers reportedly targeting the bank&apos;s own accounts
-          rather than its customers. Fraud and cybersecurity are now balance-sheet risks, not just
-          IT problems. Banks are responding with behavioral monitoring, anomaly detection and
-          millisecond sanctions screening. The race between attackers and defenders is the arena you
-          will compete in.
-        </p>
-      </div>
-
-      <div className="grid gap-lg lg:grid-cols-[1fr_1.4fr] lg:gap-3xl" data-reveal>
-        <h3 className="font-display text-heading-3 text-text-display">
-          Why it&apos;s urgent in India
-        </h3>
-        <div className="flex flex-col gap-md text-body text-text-secondary">
-          <p>
-            Reported digital payment frauds rose from 2.6 lakh cases in 2021 to about 28 lakh in
-            2025, with the amount involved reaching ₹22,931 crore, according to the RBI&apos;s April
-            2026 discussion paper.
+      <div
+        className="grid items-center gap-xl rounded-md border border-border-strong bg-bg-deep p-lg sm:p-xl lg:grid-cols-2 lg:gap-3xl lg:p-2xl"
+        data-reveal
+      >
+        <div className="flex flex-col gap-md">
+          <h3 className="font-display text-heading-3 text-text-display">
+            Why it&apos;s urgent in India
+          </h3>
+          <p className="text-body text-text-secondary">
+            Reported digital payment frauds grew more than tenfold in four years. Rule-based
+            security that only knows past fraud patterns struggles against attacks on digital
+            identities, human trust and real-time payments.
           </p>
-          <p>
-            Rule-based security that only knows past fraud patterns struggles against attacks on
-            digital identities, human trust and real-time payments. This is the era of defending
-            smart AI by building smarter AI.
+          <p className="text-body-lg text-text-primary">
+            We&apos;re in the era of defending smart AI by building smarter AI.
           </p>
+        </div>
+        <div className="flex flex-col gap-lg">
+          <p className="text-eyebrow text-text-signal uppercase">Fraud cases reported a year</p>
+          <dl className="flex flex-col gap-lg">
+            {indiaCases.map((c) => (
+              <div
+                key={c.year}
+                className="relative flex items-baseline justify-between gap-md pb-lg"
+              >
+                <dt className="text-label text-text-secondary">{c.year}</dt>
+                <dd className="font-display text-heading-3 text-text-display">
+                  {c.label}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-3 rounded-xs bg-bg-surface"
+                  >
+                    <span
+                      className={`block h-full rounded-xs ${c.bar}`}
+                      style={{ width: `${String((c.lakh / mostCases) * 100)}%` }}
+                    />
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 

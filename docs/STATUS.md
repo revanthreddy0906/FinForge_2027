@@ -235,7 +235,7 @@ Last updated: 2026-12-13
   awarded within its group, sponsors, official logo SVG
 - Event brochure content (Revanth, 13 Dec 2026): "biggest" instead of "first" festival, 50
   Telangana colleges instead of 25, ₹75,000 for each of 4 judging panels, About CBIT FinFoundry,
-  RBI fraud figures, full venue address. Left out: participant numbers, the Minister session
+  RBI fraud figures, full venue address. The India fraud panel replaces the Crédit Mutuel Arkéa story. Left out: participant numbers, the Minister session
   (not confirmed) and everything about sponsorship tiers
 - Event document decisions (Revanth, 27 Nov 2026): dates 20–21 March 2027 confirmed; the public
   contact is the club address (click to reveal) plus organizers Pranathi Vemuri and Revanth

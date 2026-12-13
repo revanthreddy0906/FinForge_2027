@@ -89,11 +89,11 @@ export function About() {
           ))}
         </ul>
       </div>
-      <div className="grid gap-lg lg:grid-cols-[1fr_1.4fr] lg:gap-3xl" data-reveal>
+      <div className="flex flex-col gap-lg" data-reveal>
         <h3 className="font-display text-heading-3 text-text-display">
           The club behind it: {event.organiser}
         </h3>
-        <div className="flex flex-col gap-md text-body text-text-secondary">
+        <div className="grid gap-md text-body text-text-secondary lg:grid-cols-2 lg:gap-3xl">
           <p>
             Founded in 2025, FinFoundry is a student-led financial literacy and innovation club at
             Chaitanya Bharathi Institute of Technology (CBIT), bringing together finance, technology
