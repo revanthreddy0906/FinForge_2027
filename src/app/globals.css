@@ -631,7 +631,7 @@
 
   /* The backdrop inside the team photos, for cards that only have initials so far. */
   .portrait-backdrop {
-    background: radial-gradient(78% 78% at 50% 34%, #8fcfae, #5aa584 50%, #2f7a5f);
+    background: radial-gradient(78% 78% at 50% 34%, #fffdf7, #f6e7c1 50%, #dcbd7c);
   }
 
   /*
