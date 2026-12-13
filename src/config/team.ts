@@ -39,7 +39,7 @@ export interface TeamMember {
 }
 
 /*
- * The three groups only keep this file easy to order. Visitors see one plain list (`team`, below),
+ * The groups only keep this file easy to order. Visitors see one plain list (`team`, below),
  * with no headings or levels.
  */
 export const officeHolders: readonly TeamMember[] = [
@@ -154,7 +154,7 @@ export const teamHeads: readonly TeamMember[] = [
   },
 ];
 
-/** Department members and the OC, together. */
+/** Department members. */
 export const teamMembers: readonly TeamMember[] = [
   {
     name: "Mohit Ango",
@@ -239,6 +239,10 @@ export const teamMembers: readonly TeamMember[] = [
       ],
     },
   },
+];
+
+/** Hidden for now. To show them again, add `...organisingCommittee` to the end of `team` below. */
+export const organisingCommittee: readonly TeamMember[] = [
   { name: "Chiranmai", role: "OC" },
   { name: "Aleti Uday", role: "OC" },
   { name: "Sriram", role: "OC" },

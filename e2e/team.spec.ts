@@ -35,7 +35,7 @@ test.describe("team page", () => {
       "Krisha Bukka",
       "Rahul Pathlavath",
     ]);
-    await expect(main.getByRole("article")).toHaveCount(19);
+    await expect(main.getByRole("article")).toHaveCount(16);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { initials, officeHolders, team as everyone, teamHeads, teamMembers } from "./team";
+import {
+  initials,
+  officeHolders,
+  organisingCommittee,
+  team as everyone,
+  teamHeads,
+  teamMembers,
+} from "./team";
 
 describe("team config", () => {
   it("lists each person once, with a role", () => {
@@ -18,6 +25,11 @@ describe("team config", () => {
     expect(everyone).toEqual([...officeHolders, ...teamHeads, ...teamMembers]);
     for (const m of teamHeads) expect(m.role, m.name).toMatch(/\bHead\b/);
     for (const m of teamMembers) expect(m.role, m.name).not.toMatch(/\bHead\b/);
+  });
+
+  it("keeps the organising committee off the page for now", () => {
+    const shown = new Set(everyone.map((m) => m.name));
+    for (const m of organisingCommittee) expect(shown.has(m.name), m.name).toBe(false);
   });
 
   it("takes every teaser word for word from that person's intro", () => {

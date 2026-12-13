@@ -2,13 +2,15 @@
 
 Last updated: 2026-12-13
 
-## In progress: team page (`/team`, waiting for Revanth's OK)
+## Live: team page (`/team`, on main since 13 Dec 2026)
 
 - Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
   `scripts/team-photo.mjs`. Cards open the full intro in a native dialog, with no server call.
-- Still to come from the team: photo and intro from Pranathi, Mayank, Krisha, Rithvik, Chiranmai,
-  Aleti Uday and Sriram; sharper originals from Rahul, Sai Priya and Monika; the final order once
+- Still to come from the team: photo and intro from Pranathi, Mayank, Krisha and Rithvik (and
+  the OC); sharper originals from Rahul, Sai Priya and Monika; the final order once
   everyone has replied.
+- The OC (Chiranmai, Aleti Uday, Sriram) is hidden for now at Revanth's request; their entries stay in
+  `organisingCommittee` in the config.
 - One plain grid on purpose: the order is for the organizers, so no headings, levels or lines.
 - Checks (13 Dec 2026, local build): 62/62 e2e, axe clean. Lighthouse mobile performance 89–90
   (home measured 92 earlier that day, target 95), accessibility and best practices 100, SEO 92.
