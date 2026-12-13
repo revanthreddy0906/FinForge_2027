@@ -629,6 +629,11 @@
       var(--color-bg-surface);
   }
 
+  /* The backdrop inside the team photos, for cards that only have initials so far. */
+  .portrait-backdrop {
+    background: radial-gradient(78% 78% at 50% 34%, #8fcfae, #5aa584 50%, #2f7a5f);
+  }
+
   /*
    * Hero facts: three chips with IC-style pins along their top and bottom edges, from sm up
    * (stacked on phones the pins crowd the gaps between chips).

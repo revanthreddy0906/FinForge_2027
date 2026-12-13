@@ -6,6 +6,8 @@ Last updated: 2026-12-13
 
 - Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
   `scripts/team-photo.mjs`. Cards open the full intro in a native dialog, with no server call.
+- Every photo has the same light green backdrop (the person is cut out first). Cards without a photo use
+  the matching `.portrait-backdrop` style.
 - Still to come from the team: photo and intro from Mayank and Rithvik (and
   the OC); sharper originals from Rahul, Sai Priya and Monika; the final order once
   everyone has replied.

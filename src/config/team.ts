@@ -17,7 +17,8 @@ import shrenikOphir from "@/assets/team/shrenik-ophir.webp";
 /*
  * Everyone on /team, in display order. The order and departments follow the FinFoundry roster.
  *
- * To add someone's details: run `node scripts/team-photo.mjs` for the photo, import it above, then
+ * To add someone's details: run `node scripts/team-photo.mjs` for the photo (put the
+ * person on the same green backdrop as the others first), import it above, then
  * fill in `photo`, `teaser` and `intro`. Until all three are there the card shows initials and
  * "Intro coming soon". Intros are each person's own words; the teaser is a sentence from the intro.
  * A title ("Production Head") is only set when the person holds it, never guessed.

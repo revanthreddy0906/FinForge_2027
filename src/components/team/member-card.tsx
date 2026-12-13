@@ -25,7 +25,7 @@ function Portrait({ member, className = "" }: PortraitProps) {
   ) : (
     <span
       aria-hidden="true"
-      className={`surface-glow grid w-full place-items-center font-display text-heading-1 text-text-muted ${className}`}
+      className={`portrait-backdrop grid w-full place-items-center font-display text-heading-1 text-text-on-accent ${className}`}
     >
       {initials(member.name)}
     </span>
