@@ -9,6 +9,10 @@ const baseEnv = {
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
   TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA",
   FINFORGE_ALLOW_MEMORY_RATE_LIMIT: "1",
+  // Blank = unset, even when .env.local has them. Upstash's sliding window is approximate and can
+  // allow one extra try as the minute turns over, and tests shouldn't use the shared database.
+  UPSTASH_REDIS_REST_URL: "",
+  UPSTASH_REDIS_REST_TOKEN: "",
 };
 
 /** Fake Razorpay keys for the local stand-in (e2e/razorpay-stub.mjs). Not real credentials. */
