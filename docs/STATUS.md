@@ -237,7 +237,7 @@ Last updated: 2026-12-13
   ₹25,000 runner-up). Registration does not check eligibility
 - Team size (Revanth, 13 Dec 2026): exactly 5, so every team pays ₹3,495. Enforced in the form, Zod
   and the database. Migration `20261213110000_team_size_exactly_five.sql` is on
-  staging (13 Dec 2026); production follows once no team of another size exists there
+  staging and production (13 Dec 2026)
 - Event brochure content (Revanth, 13 Dec 2026): "biggest" instead of "first" festival, 50
   Telangana colleges instead of 25, 4 judging panels, About CBIT FinFoundry,
   RBI fraud figures, full venue address. The India fraud panel replaces the Crédit Mutuel Arkéa story. Left out: participant numbers, the Minister session
