@@ -33,12 +33,7 @@ function Portrait({ member, className = "" }: PortraitProps) {
 }
 
 function Role({ member }: { member: TeamMember }) {
-  return (
-    <p className="text-body-sm text-text-signal">
-      {member.role}
-      {member.department && <span className="block text-text-muted">{member.department}</span>}
-    </p>
-  );
+  return <p className="text-body-sm text-text-signal">{member.role}</p>;
 }
 
 function Intro({ member }: { member: TeamMember }) {

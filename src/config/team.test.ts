@@ -18,13 +18,13 @@ describe("team config", () => {
   it("keeps the agreed order of ranks", () => {
     expect(officeHolders.map((m) => m.role)).toEqual([
       "President",
-      "Vice President",
-      "Vice President",
+      "Vice President (Operations)",
+      "Vice President (Productions)",
       "General Secretary",
     ]);
     expect(everyone).toEqual([...officeHolders, ...teamHeads, ...teamMembers]);
-    for (const m of teamHeads) expect(m.role, m.name).toMatch(/\bHead\b/);
-    for (const m of teamMembers) expect(m.role, m.name).not.toMatch(/\bHead\b/);
+    for (const m of teamHeads) expect(m.role, m.name).toMatch(/^Head of /);
+    for (const m of teamMembers) expect(m.role, m.name).toMatch(/^Incharge of /);
   });
 
   it("keeps the organising committee off the page for now", () => {

@@ -15,13 +15,13 @@ import saiPriya from "@/assets/team/sai-priya.webp";
 import shrenikOphir from "@/assets/team/shrenik-ophir.webp";
 
 /*
- * Everyone on /team, in display order. The order and departments follow the FinFoundry roster.
+ * Everyone on /team, in display order. The order and titles follow the FinFoundry roster.
  *
  * To add someone's details: run `node scripts/team-photo.mjs` for the photo (put the
  * person on the same gold backdrop as the others first), import it above, then
  * fill in `photo`, `teaser` and `intro`. Until all three are there the card shows initials and
  * "Intro coming soon". Intros are each person's own words; the teaser is a sentence from the intro.
- * A title ("Production Head") is only set when the person holds it, never guessed.
+ * Titles are written exactly as the club gave them, never guessed.
  */
 
 export interface TeamProfile {
@@ -34,10 +34,7 @@ export interface TeamProfile {
 
 export interface TeamMember {
   name: string;
-  /** Title for office holders and heads, department for everyone else. */
   role: string;
-  /** Shown next to a head's title when the title alone does not name the department. */
-  department?: string;
   profile?: TeamProfile;
 }
 
@@ -64,24 +61,22 @@ export const officeHolders: readonly TeamMember[] = [
       ],
     },
   },
-  { name: "Mayank Raaj Naidu", role: "Vice President" },
+  { name: "Mayank Raaj Naidu", role: "Vice President (Operations)" },
   {
     name: "Partheev Kouda",
-    role: "Vice President",
+    role: "Vice President (Productions)",
     profile: {
       photo: partheevKouda,
       teaser:
-        "I enjoy getting things started, working on ideas and seeing them turn into something real.",
+        "I love getting things started, throwing ideas around and staying with them until they turn into something real.",
       intro: [
-        "Hi!",
-        "I’m Partheev Kouda, a third-year undergraduate at Chaitanya Bharathi Institute of Technology (CBIT). My college journey has been about much more than academics. I've always felt that college is just as much about the experiences you have, the people you meet and the things you do along the way as it is about what you learn in a classroom.",
-        "Being involved in different student clubs and communities, and taking up responsibilities such as Joint Secretary, has given me the chance to work with different people, take on challenges and try things outside my comfort zone. Every experience has taught me something new, but one thing I've always believed in is taking ownership of whatever I choose to be a part of. I enjoy getting things started, working on ideas and seeing them turn into something real.",
-        "As the Vice President of CBIT FinFoundry, I'm looking forward to bringing the same enthusiasm and commitment to the club. I believe leadership isn't just about holding a position or being the person in charge. It's about taking initiative, working with people, recognising what they bring to the table and making sure everyone's efforts count. For me, being part of something is also about contributing to it and leaving it a little better than I found it.",
-        "Outside college and all the responsibilities that come with it, I enjoy meeting new people, exploring different interests, exchanging ideas and taking up experiences that challenge me. I'm always curious to try something new, and I think some of the best memories come from the most unexpected experiences, conversations and plans.",
-        "If there's one thing I believe in, it's that simply being present isn't enough. Whatever I choose to be a part of, I want to give it my best and make my time there count.",
-        "Anyway, that a little about me!",
-        "I'm Partheev Kouda, Vice President of CBIT FinFoundry, and I'm excited to be part of this journey and welcome you all to FinForge 2027!",
-        "Looking forward to a great experience together.",
+        "Hey everyone! I'm Partheev Kouda, a third-year student at CBIT and Vice President of CBIT FinFoundry.",
+        "For me, college has never been only about classrooms, lectures and exams. It's just as much about the experiences you collect, the people you meet and the things you do along the way. Being part of different clubs and communities, and taking on roles like Joint Secretary, has pushed me to work with all kinds of people, face new challenges and step well outside my comfort zone. Some things went to plan, plenty didn't, and every bit of it taught me something.",
+        "The biggest lesson? Own whatever you choose to be a part of. I love getting things started, throwing ideas around and staying with them until they turn into something real. There's a special kind of satisfaction in seeing a rough thought from a random conversation become something people can actually experience.",
+        "As Vice President, I want to bring that same energy to FinFoundry. To me, leadership isn't about a title or being the one in charge. It's about taking initiative, listening, recognising what each person brings to the table, making sure their effort counts and leaving things a little better than you found them.",
+        "Outside all the responsibilities, you'll find me meeting new people, exploring new interests, swapping ideas and saying yes to plans I didn't see coming. Some of my best memories started exactly that way.",
+        "That's what I hope FinForge gives you too. So don't just show up. Jump in, share your ideas, talk to someone you don't know yet, ask questions and try the thing you're unsure about. You might walk away with a new skill, a new friend or an idea worth chasing.",
+        "I'm excited to welcome you all to FinForge 2027, and I can't wait to see what we create together!",
       ],
     },
   },
@@ -90,16 +85,12 @@ export const officeHolders: readonly TeamMember[] = [
     role: "General Secretary",
     profile: {
       photo: krishaBukka,
-      teaser: "I believe that learning goes far beyond classrooms and textbooks.",
+      teaser:
+        "I believe every great idea starts somewhere, and sometimes all it takes is the right people, the right conversation and the courage to take that first step.",
       intro: [
-        "Hey!",
-        "I’m Krisha Bukka, a third-year undergraduate student pursuing Civil Engineering at Chaitanya Bharathi Institute of Technology (CBIT), Hyderabad. My college journey has been a constant process of exploring new interests, meeting different people, taking up responsibilities and discovering opportunities beyond academics.",
-        "I believe that learning goes far beyond classrooms and textbooks. My internship experience at Sunshine Developers, Nanakramguda, gave me practical exposure to construction planning, design, site supervision and coordination. It also helped me develop a deeper interest in the construction and real estate industry.",
-        "As the General Secretary of CBIT FinFoundry, I look forward to being part of a community that encourages innovation, entrepreneurship, financial awareness and new perspectives. I’m excited about the opportunity to contribute, collaborate with like-minded individuals and learn more about the world of business, startups and finance.",
-        "I would describe myself as someone who enjoys taking initiative, meeting new people, exploring ideas and stepping outside my comfort zone. I love a good conversation, believe in making the most of opportunities and am always eager to learn something new.",
-        "I believe that every great idea starts somewhere, and sometimes all it takes is the right people, the right conversations and the willingness to take that first step.",
-        "So,",
-        "I’m Krisha Bukka, the General Secretary of CBIT FinFoundry, and I’m excited to be part of this journey!",
+        "Hey everyone! I'm Krisha Bukka, a third-year Civil Engineering student at CBIT, Hyderabad, and General Secretary of CBIT FinFoundry. College for me has been one long round of trying new things: picking up interests I didn't expect, meeting all kinds of people, taking on responsibilities and finding opportunities well beyond academics.",
+        "Some of my best lessons have come from outside the classroom. During my internship at Sunshine Developers, Nanakramguda, I saw up close how construction planning, design, site supervision and coordination come together. It made me genuinely curious about the construction and real estate industry. I'm someone who likes to take initiative, loves a good conversation and doesn't mind stepping out of my comfort zone, especially when there's something new to learn.",
+        "That's what draws me to FinFoundry, a community that makes room for innovation, entrepreneurship, financial awareness and fresh perspectives. I'm looking forward to contributing, working with like-minded people and learning more about business, startups and finance. I believe every great idea starts somewhere, and sometimes all it takes is the right people, the right conversation and the courage to take that first step. I'm so excited to be part of this journey and to take that step with all of you!",
       ],
     },
   },
@@ -124,7 +115,7 @@ export const teamHeads: readonly TeamMember[] = [
   },
   {
     name: "Mohd Anas",
-    role: "Operations Head",
+    role: "Head of Operations",
     profile: {
       photo: mohdAnas,
       teaser: "I thrive in environments where creativity meets execution.",
@@ -138,7 +129,7 @@ export const teamHeads: readonly TeamMember[] = [
   },
   {
     name: "Revanth Reddy Lingala",
-    role: "Production Head",
+    role: "Head of Productions",
     profile: {
       photo: revanthReddy,
       teaser: "Finance pulls me in because it's where numbers meet human behaviour.",
@@ -157,24 +148,20 @@ export const teamHeads: readonly TeamMember[] = [
   },
   {
     name: "Shrenik Ophir",
-    role: "Design Head",
-    department: "Design/Videography",
+    role: "Head of Design",
     profile: {
       photo: shrenikOphir,
-      teaser: "Creativity has never really been limited to one medium for me.",
+      teaser: "Here's to good ideas, bold experiments and creating things worth remembering!",
       intro: [
-        "Creativity has never really been limited to one medium for me. I'm Kathi Shrenik Ophir, a second-year Artificial Intelligence and Data Science undergraduate at CBIT, a freelancer, and an enthusiast of pretty much anything that involves creating, experimenting or building something new.",
-        "My journey with art started long before I considered it a professional pursuit. Over time, that passion evolved into two years of freelance experience, taking me through paintings, illustrations, digital design, photo and video editing, and even interior design. I also explore cinematography and content creation independently, constantly experimenting with perspectives, visuals and storytelling. For me, creativity isn't restricted to what happens on a canvas or a screen; it's about seeing possibilities in things that others might overlook.",
-        "Then there's business. I've always been drawn to the idea of entrepreneurship, the process of taking an idea, giving it direction and turning it into something meaningful. The prospect of building ventures of my own is an ambition I genuinely look forward to pursuing. This interest, alongside my inclination towards technology and creativity, made FinFoundry a natural space for me to be part of. As the Design Head, I get to contribute to the club's identity through visual communication, creative direction and design.",
-        "Outside the design desk and academics, there's quite a lot going on. I'm equally happy spending time with a paintbrush, a camera, a piano or exploring anything related to automobiles. I enjoy sports, biking, driving, photography, music and fitness. I'm also a follower of Christ, and my faith is an important part of my life. Give me a conversation about Christianity, business or an interesting idea, and there's a good chance I'll have far more to say than initially intended.",
-        "I'm naturally someone who enjoys people, conversations and new experiences. I like taking initiative, exploring unfamiliar territory and learning things beyond what I'm expected to. I don't particularly believe in having to choose between being technical, artistic or business-minded; there's room to be all three.",
-        "I'm Kathi Shrenik Ophir, Design Head at CBIT FinFoundry. Here's to good ideas, bold experiments and creating things worth remembering.",
+        "Hey everyone! I'm Kathi Shrenik Ophir, a second-year AI and Data Science student at CBIT, a freelancer and someone who simply loves making things. Art was part of my life long before I thought of it as work, and it has since grown into two years of freelancing across paintings, illustrations, digital design, photo and video editing and even interiors. I also experiment with cinematography and content, because for me creativity is about spotting possibilities others might walk past, on a canvas, a screen or anywhere else.",
+        "Business is the other thing that gets me excited. I love the idea of taking a spark, giving it direction and building something meaningful out of it, and I really look forward to starting ventures of my own someday. That, along with my love for technology and design, made FinFoundry feel like a natural home. As Design Head, I get to shape how the club looks and feels through visuals and creative direction. I don't think you have to pick between being technical, artistic or business-minded. There's room to be all three!",
+        "Away from the design desk, you'll probably find me with a paintbrush, a camera or a piano, or deep into anything on wheels. I enjoy sports, biking, driving, music and fitness, and I'm a follower of Christ, with faith at the heart of my life. Start a conversation with me about Christianity, business or an interesting idea, and I'll likely have far more to say than either of us expected. Here's to good ideas, bold experiments and creating things worth remembering!",
       ],
     },
   },
   {
     name: "Y.V Meghashyam",
-    role: "Cinematography Head",
+    role: "Head of Cinematography",
     profile: {
       photo: meghashyam,
       teaser: "So if you have a story that needs capturing, come say hi. I’ll bring the camera.",
@@ -190,13 +177,52 @@ export const teamHeads: readonly TeamMember[] = [
       ],
     },
   },
+  {
+    name: "Sai Priya Reddy",
+    role: "Head of Operations",
+    profile: {
+      photo: saiPriya,
+      teaser:
+        "I consider myself proactive, adaptable, and enthusiastic about taking on new challenges.",
+      intro: [
+        "I’m Sai Priya, a Mechanical Engineering student at CBIT, currently serving as the External Affairs Head of CBIT NSS and Joint Secretary of Design and Documentation. I have strong communication, leadership, and event management skills, with experience in sponsor coordination, networking, and team management. I consider myself proactive, adaptable, and enthusiastic about taking on new challenges. Outside academics and leadership roles, I enjoy travelling, hitting the gym, exploring new places, and trying new experiences that help me grow and broaden my perspective.",
+      ],
+    },
+  },
+  {
+    name: "Harsha Mathi",
+    role: "Head of Production",
+    profile: {
+      photo: harshaMathi,
+      teaser:
+        "I enjoy collaborating with people, taking initiative, and being actively involved in campus activities.",
+      intro: [
+        "I'm Harsha Mathi, a third-year B.Tech student pursuing Mechanical Engineering at CBIT. I enjoy collaborating with people, taking initiative, and being actively involved in campus activities. I thrive in team-oriented environments, value taking ownership of responsibilities, and see every opportunity as a chance to learn, contribute, and grow.",
+      ],
+    },
+  },
+  {
+    name: "Koushik Talla",
+    role: "Head of Design",
+    profile: {
+      photo: koushikTalla,
+      teaser: "I'm always looking for something new to learn or build.",
+      intro: [
+        "Hey! I'm Koushik, an AI & Data Science student with a curious mind and probably more interests than I know what to do with.",
+        "I'm fascinated by the intersection of technology, finance, and creativity. I love exploring new ideas, figuring out how things work, and occasionally going down rabbit holes that I didn't intend to spend three hours in. Whether it's experimenting with AI, working on a creative project, or exploring the world of finance, I'm always looking for something new to learn or build.",
+        "Outside academics, you'll probably find me playing basketball, exploring new interests, or volunteering at events organised by CBIT NSS as my way of giving back to the community.",
+        "I'm someone who believes in trying things before knowing everything about them, asking questions that don't always have straightforward answers, and making the most of every opportunity.",
+        "Basically, I'm here to learn, create, experiment, and hopefully leave things a little better than I found them.",
+      ],
+    },
+  },
 ];
 
-/** Department members. */
+/** In-charges. */
 export const teamMembers: readonly TeamMember[] = [
   {
     name: "Mohit Ango",
-    role: "Media and Publicity",
+    role: "Incharge of Media and Publicity",
     profile: {
       photo: mohitAngo,
       teaser: "A little curiosity, a little chaos, and a rather ambitious appetite for life.",
@@ -210,7 +236,7 @@ export const teamMembers: readonly TeamMember[] = [
   },
   {
     name: "Monika Thatavarthi",
-    role: "Media and Publicity",
+    role: "Incharge of Media and Publicity",
     profile: {
       photo: monikaThatavarthi,
       teaser:
@@ -224,20 +250,8 @@ export const teamMembers: readonly TeamMember[] = [
     },
   },
   {
-    name: "Sai Priya Reddy",
-    role: "Operations",
-    profile: {
-      photo: saiPriya,
-      teaser:
-        "I consider myself proactive, adaptable, and enthusiastic about taking on new challenges.",
-      intro: [
-        "I’m Sai Priya, a Mechanical Engineering student at CBIT, currently serving as the External Affairs Head of CBIT NSS and Joint Secretary of Design and Documentation. I have strong communication, leadership, and event management skills, with experience in sponsor coordination, networking, and team management. I consider myself proactive, adaptable, and enthusiastic about taking on new challenges. Outside academics and leadership roles, I enjoy travelling, hitting the gym, exploring new places, and trying new experiences that help me grow and broaden my perspective.",
-      ],
-    },
-  },
-  {
     name: "Manaswini Katragadda",
-    role: "Operations",
+    role: "Incharge of Operations",
     profile: {
       photo: manaswiniKatragadda,
       teaser:
@@ -249,34 +263,7 @@ export const teamMembers: readonly TeamMember[] = [
       ],
     },
   },
-  {
-    name: "Harsha Mathi",
-    role: "Production",
-    profile: {
-      photo: harshaMathi,
-      teaser:
-        "I enjoy collaborating with people, taking initiative, and being actively involved in campus activities.",
-      intro: [
-        "I'm Harsha Mathi, a third-year B.Tech student pursuing Mechanical Engineering at CBIT. I enjoy collaborating with people, taking initiative, and being actively involved in campus activities. I thrive in team-oriented environments, value taking ownership of responsibilities, and see every opportunity as a chance to learn, contribute, and grow.",
-      ],
-    },
-  },
-  { name: "Rithvik Karthikeyan", role: "Production" },
-  {
-    name: "Koushik Talla",
-    role: "Design/Videography",
-    profile: {
-      photo: koushikTalla,
-      teaser: "I'm always looking for something new to learn or build.",
-      intro: [
-        "Hey! I'm Koushik, an AI & Data Science student with a curious mind and probably more interests than I know what to do with.",
-        "I'm fascinated by the intersection of technology, finance, and creativity. I love exploring new ideas, figuring out how things work, and occasionally going down rabbit holes that I didn't intend to spend three hours in. Whether it's experimenting with AI, working on a creative project, or exploring the world of finance, I'm always looking for something new to learn or build.",
-        "Outside academics, you'll probably find me playing basketball, exploring new interests, or volunteering at events organised by CBIT NSS as my way of giving back to the community.",
-        "I'm someone who believes in trying things before knowing everything about them, asking questions that don't always have straightforward answers, and making the most of every opportunity.",
-        "Basically, I'm here to learn, create, experiment, and hopefully leave things a little better than I found them.",
-      ],
-    },
-  },
+  { name: "Rithvik Karthikeyan", role: "Incharge of Production" },
 ];
 
 /** Hidden for now. To show them again, add `...organisingCommittee` to the end of `team` below. */
