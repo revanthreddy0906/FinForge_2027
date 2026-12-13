@@ -30,21 +30,15 @@ export function Prizes() {
             <CountUp value={event.prizePool} textClassName="prize-figure" />
           </p>
 
-          {event.prizeBreakdown ? (
-            <ul className="flex flex-col gap-xs text-body text-text-secondary lg:col-span-2 lg:row-start-3">
-              {event.prizeBreakdown.map((p) => (
-                <li key={p.label}>
-                  {p.label}: {formatINR(p.amount)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            // TODO: prize breakdown by position and track.
-            <div className="flex flex-col gap-sm border-t border-border-subtle pt-lg text-body text-text-secondary lg:col-span-2 lg:row-start-3 [&>p]:max-w-[36rem]">
-              <p>Plus {event.prizeExtras}. The split by position is announced soon.</p>
-              <p>With only {String(event.teamCount)} teams competing, every seat counts.</p>
-            </div>
-          )}
+          {/* TODO: how each panel's share is awarded within its group. */}
+          <div className="flex flex-col gap-sm border-t border-border-subtle pt-lg text-body text-text-secondary lg:col-span-2 lg:row-start-3 [&>p]:max-w-[36rem]">
+            <p className="text-body-lg text-text-primary">
+              {formatINR(event.judgingPanels.prizeRupees)} per judging panel, across{" "}
+              {event.judgingPanels.count} panels.
+            </p>
+            <p>Plus {event.prizeExtras}.</p>
+            <p>With only {String(event.teamCount)} teams competing, every place matters.</p>
+          </div>
         </div>
       </div>
     </Section>

@@ -34,7 +34,7 @@ export const event = {
   theme: "Fraud detection and cybersecurity",
   headline: "Where the future of finance gets built",
   /** How the event describes itself: a two-day festival around a 24-hour hackathon. */
-  format: "Hyderabad's first AI x FinTech innovation festival",
+  format: "Hyderabad's biggest AI x FinTech innovation festival",
   durationDays: 2,
   hackathonHours: 24,
   /**
@@ -42,8 +42,8 @@ export const event = {
    * private.event_settings.max_teams in the database. TODO: confirm whether to set that cap to 75.
    */
   teamCount: 75,
-  /** Engineering colleges the participants come from. */
-  collegeCount: 25,
+  /** Engineering colleges across Telangana the participants come from (event brochure, Dec 2026). */
+  collegeCount: 50,
 
   /** ISO dates (YYYY-MM-DD) from the official event document. */
   startDate: "2027-03-20" as string | null,
@@ -54,6 +54,7 @@ export const event = {
   venue: {
     name: "Jubilee Hills Convention Centre",
     city: "Hyderabad",
+    address: "1031, Rd No. 51, Silent Valley Hills, Jubilee Hills, Hyderabad, Telangana 500033",
   },
 
   team: { minSize: 2, maxSize: 5 },
@@ -69,8 +70,11 @@ export const event = {
   /** Rupees. */
   prizePool: 300_000,
   prizeExtras: "API credits and curated prizes from our partners",
-  // TODO: prize breakdown by position and track.
-  prizeBreakdown: null as null | readonly { label: string; amount: number }[],
+  /**
+   * Teams are judged in this many groups, each with its own expert panel, and the prize pool is
+   * split equally between the panels. TODO: how each panel's share is awarded within its group.
+   */
+  judgingPanels: { count: 4, prizeRupees: 75_000 },
 
   // TODO: registration open/close dates. Flip this to "open" when registration starts.
   registration: registrationState("coming-soon"),

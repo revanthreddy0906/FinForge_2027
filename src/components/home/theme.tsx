@@ -69,6 +69,24 @@ export function Theme() {
         </p>
       </div>
 
+      <div className="grid gap-lg lg:grid-cols-[1fr_1.4fr] lg:gap-3xl" data-reveal>
+        <h3 className="font-display text-heading-3 text-text-display">
+          Why it&apos;s urgent in India
+        </h3>
+        <div className="flex flex-col gap-md text-body text-text-secondary">
+          <p>
+            Reported digital payment frauds rose from 2.6 lakh cases in 2021 to about 28 lakh in
+            2025, with the amount involved reaching ₹22,931 crore, according to the RBI&apos;s April
+            2026 discussion paper.
+          </p>
+          <p>
+            Rule-based security that only knows past fraud patterns struggles against attacks on
+            digital identities, human trust and real-time payments. This is the era of defending
+            smart AI by building smarter AI.
+          </p>
+        </div>
+      </div>
+
       <div className="flex flex-col gap-lg">
         <div className="flex max-w-[45rem] flex-col gap-sm" data-reveal>
           <h3 className="font-display text-heading-3 text-text-display">Come prepared</h3>
@@ -99,7 +117,9 @@ export function Theme() {
         <div className="flex flex-col gap-xs">
           <dt className="text-eyebrow text-text-signal uppercase">Judged by</dt>
           <dd className="text-body-lg text-text-primary">
-            A panel of leading minds from finance and technology.
+            Teams are split into {event.judgingPanels.count} groups, each with its own panel of
+            experts in AI, financial technology and related industries. Practical relevance and
+            real-world potential count as much as a sophisticated idea.
           </dd>
         </div>
       </dl>

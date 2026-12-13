@@ -6,8 +6,14 @@ describe("event config", () => {
     expect(event.prizePool).toBe(300_000);
     expect(event.team).toEqual({ minSize: 2, maxSize: 5 });
     expect(event.teamCount).toBe(75);
+    expect(event.collegeCount).toBe(50);
     expect(venueLabel).toBe("Jubilee Hills Convention Centre, Hyderabad");
     expect(teamSizeLabel).toBe("2 to 5 members");
+  });
+
+  it("splits the whole prize pool across the judging panels", () => {
+    const { count, prizeRupees } = event.judgingPanels;
+    expect(count * prizeRupees).toBe(event.prizePool);
   });
 
   it("carries the dates from the official event document", () => {

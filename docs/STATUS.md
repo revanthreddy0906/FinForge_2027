@@ -231,8 +231,12 @@ Last updated: 2026-12-13
   Staging e2e flow passes in CI; k6 burst of 75 submits from one IP and 1,000 users on the results
   page passed (see `docs/load-testing.md`). Make the QR code once the production domain is final.
 - Content TODOs: registration window, results date, tracks and problem statements (the document
-  says they are revealed minutes before the timer starts), prize breakdown, sponsors, About
-  CBIT FinFoundry and club vision (empty in the document), official logo SVG
+  says they are revealed minutes before the timer starts), how each judging panel's ₹75,000 is
+  awarded within its group, sponsors, official logo SVG
+- Event brochure content (Revanth, 13 Dec 2026): "biggest" instead of "first" festival, 50
+  Telangana colleges instead of 25, ₹75,000 for each of 4 judging panels, About CBIT FinFoundry,
+  RBI fraud figures, full venue address. Left out: participant numbers, the Minister session
+  (not confirmed) and everything about sponsorship tiers
 - Event document decisions (Revanth, 27 Nov 2026): dates 20–21 March 2027 confirmed; the public
   contact is the club address (click to reveal) plus organizers Pranathi Vemuri and Revanth
   Reddy by phone; no database team cap for now (`max_teams` stays null); the 450–500

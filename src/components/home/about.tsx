@@ -3,19 +3,19 @@ import { formatINR } from "@/lib/format-inr";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
 
-/** "Why FinForge", from the official event document. */
+/** "Why FinForge", from the official event document and brochure. */
 const reasons = [
   {
-    title: "The first of its kind",
-    body: "Hyderabad's first festival to bring AI, FinTech and a competitive hackathon together at this scale.",
+    title: "Built at a new scale",
+    body: "One of Telangana's first large-scale events to bring AI, FinTech and competitive innovation together.",
   },
   {
-    title: "The city's best builders, in one room",
-    body: `Top engineers from ${String(event.collegeCount)} leading institutions, working on real problems in finance.`,
+    title: "The state's best builders, in one room",
+    body: `Aspiring engineers from ${String(event.collegeCount)} leading engineering colleges, working on real problems in finance.`,
   },
   {
-    title: "Industry leaders, up close",
-    body: "Leaders from finance and technology share their expertise through talks, mentorship and judging, with direct access for those hungry to learn.",
+    title: "Founders and policymakers, up close",
+    body: "Interactive sessions with leading founders and policymakers, plus talks, mentorship and judging by leaders from finance and technology. Question them, learn from them and engage.",
   },
   {
     title: "A founder's story, first-hand",
@@ -27,7 +27,7 @@ const reasons = [
   },
   {
     title: "Connections that last",
-    body: "Ambitious young minds from across Hyderabad meet and build relationships that shape careers and companies.",
+    body: "Ambitious young minds from across Telangana meet and build relationships that shape careers and companies.",
   },
 ] as const;
 
@@ -47,7 +47,7 @@ export function About() {
           index="01"
           eyebrow="About"
           title={event.headline}
-          description={`${event.name}, the flagship event of ${event.organiser}, is a two-day innovation festival at ${event.venue.name}, built around a ${String(event.hackathonHours)}-hour AI FinTech hackathon. Student engineers from ${String(event.collegeCount)} of the city's top engineering colleges come together to compete, build and connect.`}
+          description={`${event.name}, the flagship event of ${event.organiser}, is a two-day innovation festival at ${event.venue.name}, built around a ${String(event.hackathonHours)}-hour AI FinTech hackathon. Student engineers from ${String(event.collegeCount)} of Telangana's leading engineering colleges come together to compete, build and connect.`}
         />
         <div className="flex flex-col justify-end gap-lg">
           <p className="text-body text-text-secondary" data-reveal>
@@ -88,6 +88,23 @@ export function About() {
             </li>
           ))}
         </ul>
+      </div>
+      <div className="grid gap-lg lg:grid-cols-[1fr_1.4fr] lg:gap-3xl" data-reveal>
+        <h3 className="font-display text-heading-3 text-text-display">
+          The club behind it: {event.organiser}
+        </h3>
+        <div className="flex flex-col gap-md text-body text-text-secondary">
+          <p>
+            Founded in 2025, FinFoundry is a student-led financial literacy and innovation club at
+            Chaitanya Bharathi Institute of Technology (CBIT), bringing together finance, technology
+            and entrepreneurship.
+          </p>
+          <p>
+            Through industry collaborations, expert engagements, research and hands-on initiatives,
+            we work to turn curiosity into competence and ideas into impact. Our international
+            finance lecture featured Magdalena Partac of Anglia Ruskin University, UK.
+          </p>
+        </div>
       </div>
     </Section>
   );
