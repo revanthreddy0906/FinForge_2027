@@ -6,7 +6,7 @@
 
 ## Context
 
-Teams pay a registration fee of ₹699 per member (a team of 2 to 5 pays ₹1,398 to ₹3,495).
+Teams pay a registration fee of ₹699 per member (₹3,495 for a team of 5).
 Revanth chose Razorpay Standard Web Checkout, the pop-up modal, after comparing Cashfree,
 Razorpay and Stripe (research page linked in project memory). The money must only be trusted
 when Razorpay says so, a double click or retry must never charge twice, and a team that never

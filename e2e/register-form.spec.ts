@@ -1,14 +1,17 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, fillTeam, test } from "./fixtures";
+import { expect, fillTeam, fiveMembers, test } from "./fixtures";
 
 const team = {
   teamName: "Ledger Hawks",
   college: "CBIT",
   phone: "98765 43210",
-  members: [
-    { name: "Asha Rao", email: "asha@example.com" },
-    { name: "Vik Reddy", email: "vik@example.com" },
-  ],
+  members: fiveMembers(
+    [
+      { name: "Asha Rao", email: "asha@example.com" },
+      { name: "Vik Reddy", email: "vik@example.com" },
+    ],
+    "form",
+  ),
 };
 
 test.describe("registration page", () => {
@@ -41,7 +44,7 @@ test.describe("registration page", () => {
     await page.getByRole("button", { name: "Register team" }).click();
     const alert = page.locator("#form-errors");
     await expect(alert).toContainText("Some details need fixing");
-    await expect(alert.getByRole("link")).toHaveCount(8);
+    await expect(alert.getByRole("link")).toHaveCount(14);
     await expect(page.getByLabel("Team name")).toBeFocused();
     await expect(page.getByLabel("Team name")).toHaveAttribute("aria-invalid", "true");
 
@@ -67,22 +70,11 @@ test.describe("registration page", () => {
     await expect(page.getByText(/already used for the team leader/)).toBeVisible();
   });
 
-  test("allows 2 to 5 members", async ({ page }) => {
+  test("asks for exactly 5 members", async ({ page }) => {
     await page.goto("/register");
-    await expect(page.getByRole("button", { name: /Remove member/ })).toHaveCount(0);
-    const add = page.getByRole("button", { name: /Add a member/ });
-    // Each new member's name field takes focus; wait for it before the next click.
-    for (const i of [2, 3, 4]) {
-      await add.click();
-      await expect(page.locator(`#f-members-${String(i)}-fullName`)).toBeFocused();
-    }
-    await expect(page.getByRole("button", { name: /Add a member/ })).toHaveCount(0);
-    await expect(page.getByText("maximum of 5 members")).toBeVisible();
-    await page.getByRole("button", { name: "Remove member 5" }).click();
-    await page.getByRole("button", { name: "Remove member 4" }).click();
-    await page.getByRole("button", { name: "Remove member 3" }).click();
-    await expect(page.locator("#f-members-2-fullName")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /Remove member/ })).toHaveCount(0);
+    await expect(page.getByText("Exactly 5 people, including you")).toBeVisible();
+    await expect(page.locator("[id^=f-members-][id$=-fullName]")).toHaveCount(5);
+    await expect(page.getByRole("button", { name: /(Add a|Remove) member/ })).toHaveCount(0);
   });
 
   test("keeps everything typed when the server can't save, and rate limits repeats", async ({

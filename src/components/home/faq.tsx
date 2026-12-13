@@ -1,4 +1,4 @@
-import { event, teamSizeLabel } from "@/config/event";
+import { event, prizePerStatement, teamSizeLabel } from "@/config/event";
 import { formatINR } from "@/lib/format-inr";
 import { FaqItem } from "../ui/faq-item";
 import { SectionHeader } from "../ui/section-header";
@@ -7,11 +7,15 @@ import { Section } from "./section";
 const faqs = [
   {
     q: "Who can take part?",
-    a: `College students, in teams of ${teamSizeLabel}. One person registers the whole team. Only ${String(event.teamCount)} teams compete.`,
+    a: `Engineering college students and graduates only: you must be studying at an engineering college now, or have graduated from one in ${String(event.eligibility.earliestGraduationYear)} or later. Students of degree and other colleges are not eligible.`,
+  },
+  {
+    q: "How do teams register?",
+    a: `One person registers the whole team of ${teamSizeLabel} in one go. Only ${String(event.teamCount)} teams compete.`,
   },
   {
     q: "How big can a team be?",
-    a: `At least ${String(event.team.minSize)} and at most ${String(event.team.maxSize)} members, including the team leader.`,
+    a: `Exactly ${String(event.team.size)} members, including the team leader.`,
   },
   {
     q: "Where and when is it?",
@@ -23,11 +27,11 @@ const faqs = [
   },
   {
     q: "How are projects judged?",
-    a: `On ${event.judgingCriteria.join(", ").toLowerCase().replace(" ai", " AI")}, with a focus on practical relevance and real-world potential. Teams are split into ${String(event.judgingPanels.count)} groups, each judged by its own panel of experts.`,
+    a: `On ${event.judgingCriteria.join(", ").toLowerCase().replace(" ai", " AI")}, with a focus on practical relevance and real-world potential. Teams are split into ${String(event.judgingPanelCount)} groups, each judged by its own panel of experts.`,
   },
   {
     q: "How is the prize pool split?",
-    a: `The ${formatINR(event.prizePool)} pool is shared equally across the ${String(event.judgingPanels.count)} judging panels: ${formatINR(event.judgingPanels.prizeRupees)} per panel.`,
+    a: `The ${formatINR(event.prizePool)} pool is shared equally across ${String(event.statementPrizes.statements)} problem statements, ${formatINR(prizePerStatement)} each: ${formatINR(event.statementPrizes.winnerRupees)} for the winner and ${formatINR(event.statementPrizes.runnerUpRupees)} for the runner-up.`,
   },
   {
     q: "When does registration open?",

@@ -1,4 +1,4 @@
-import { expect, fillTeam, setCheckoutMode, test } from "./fixtures";
+import { expect, fillTeam, fiveMembers, setCheckoutMode, test } from "./fixtures";
 
 /**
  * Full flow against the staging database (projects "*-staging-db" in playwright.config.ts,
@@ -13,22 +13,25 @@ const team = {
   teamName: `E2E Hawks ${run}`,
   college: "CBIT",
   phone: "98765 43210",
-  members: [
-    { name: "Asha Rao", email: `asha-${run}@example.com` },
-    { name: "Vik Reddy", email: `vik-${run}@example.com` },
-    { name: "Sam K", email: `sam-${run}@example.com` },
-  ],
+  members: fiveMembers(
+    [
+      { name: "Asha Rao", email: `asha-${run}@example.com` },
+      { name: "Vik Reddy", email: `vik-${run}@example.com` },
+      { name: "Sam K", email: `sam-${run}@example.com` },
+    ],
+    `hawks-${run}`,
+  ),
 };
 
-test("registers a team, takes the fee for 3 members and confirms it", async ({ page }) => {
+test("registers a team, takes the fee for 5 members and confirms it", async ({ page }) => {
   await page.goto("/register");
   await fillTeam(page, team);
   await page.getByRole("button", { name: "Register team" }).click();
-  await expect(page.getByRole("heading", { name: /^Pay ₹2,097 to confirm/ })).toBeFocused();
-  await expect(page.getByTestId("payment-amount")).toHaveText("₹2,097");
-  await expect(page.getByTestId("payment-step")).toContainText("3 × ₹699 per member");
+  await expect(page.getByRole("heading", { name: /^Pay ₹3,495 to confirm/ })).toBeFocused();
+  await expect(page.getByTestId("payment-amount")).toHaveText("₹3,495");
+  await expect(page.getByTestId("payment-step")).toContainText("5 × ₹699 per member");
 
-  await page.getByRole("button", { name: "Pay ₹2,097" }).click();
+  await page.getByRole("button", { name: "Pay ₹3,495" }).click();
   await expect(page.getByRole("heading", { name: `${team.teamName} is in.` })).toBeFocused();
   await expect(page.getByTestId("team-reference")).toHaveText(/^FF27-\d{4,}$/);
 });
@@ -39,20 +42,23 @@ test("a cancelled or failed payment keeps the team and lets them pay again", asy
   await fillTeam(page, {
     ...team,
     teamName: name,
-    members: [
-      { name: "Rita Rao", email: `rita-${run}@example.com` },
-      { name: "Om Das", email: `om-${run}@example.com` },
-    ],
+    members: fiveMembers(
+      [
+        { name: "Rita Rao", email: `rita-${run}@example.com` },
+        { name: "Om Das", email: `om-${run}@example.com` },
+      ],
+      `retry-${run}`,
+    ),
   });
   await page.getByRole("button", { name: "Register team" }).click();
-  await expect(page.getByTestId("payment-amount")).toHaveText("₹1,398");
+  await expect(page.getByTestId("payment-amount")).toHaveText("₹3,495");
 
   await setCheckoutMode(page, "dismiss");
-  await page.getByRole("button", { name: "Pay ₹1,398" }).click();
+  await page.getByRole("button", { name: "Pay ₹3,495" }).click();
   await expect(page.getByRole("status")).toContainText("Payment cancelled");
 
   await setCheckoutMode(page, "fail");
-  await page.getByRole("button", { name: "Pay ₹1,398" }).click();
+  await page.getByRole("button", { name: "Pay ₹3,495" }).click();
   await expect(page.getByRole("status")).toContainText("didn't go through");
 
   // A reload keeps the pending team for this tab: submitting again resumes its payment.
@@ -60,16 +66,19 @@ test("a cancelled or failed payment keeps the team and lets them pay again", asy
   await fillTeam(page, {
     ...team,
     teamName: name,
-    members: [
-      { name: "Rita Rao", email: `rita-${run}@example.com` },
-      { name: "Om Das", email: `om-${run}@example.com` },
-    ],
+    members: fiveMembers(
+      [
+        { name: "Rita Rao", email: `rita-${run}@example.com` },
+        { name: "Om Das", email: `om-${run}@example.com` },
+      ],
+      `retry-${run}`,
+    ),
   });
   await page.getByRole("button", { name: "Register team" }).click();
-  await expect(page.getByTestId("payment-amount")).toHaveText("₹1,398");
+  await expect(page.getByTestId("payment-amount")).toHaveText("₹3,495");
 
   await setCheckoutMode(page, "pay");
-  await page.getByRole("button", { name: "Pay ₹1,398" }).click();
+  await page.getByRole("button", { name: "Pay ₹3,495" }).click();
   await expect(page.getByRole("heading", { name: `${name} is in.` })).toBeVisible();
 });
 
@@ -79,10 +88,13 @@ test("an unpaid team holds its name for others", async ({ page }) => {
   await fillTeam(page, {
     ...team,
     teamName: name,
-    members: [
-      { name: "Hari P", email: `hari-${run}@example.com` },
-      { name: "Uma S", email: `uma-${run}@example.com` },
-    ],
+    members: fiveMembers(
+      [
+        { name: "Hari P", email: `hari-${run}@example.com` },
+        { name: "Uma S", email: `uma-${run}@example.com` },
+      ],
+      `hold-${run}`,
+    ),
   });
   await page.getByRole("button", { name: "Register team" }).click();
   await expect(page.getByTestId("payment-step")).toBeVisible();
@@ -95,10 +107,13 @@ test("an unpaid team holds its name for others", async ({ page }) => {
   await fillTeam(page, {
     ...team,
     teamName: name.toUpperCase(),
-    members: [
-      { name: "Other Lead", email: `other-lead-${run}@example.com` },
-      { name: "Other Mate", email: `other-mate-${run}@example.com` },
-    ],
+    members: fiveMembers(
+      [
+        { name: "Other Lead", email: `other-lead-${run}@example.com` },
+        { name: "Other Mate", email: `other-mate-${run}@example.com` },
+      ],
+      `other-${run}`,
+    ),
   });
   await page.getByRole("button", { name: "Register team" }).click();
   await expect(page.locator("#form-errors")).toContainText("waiting to pay");
@@ -109,10 +124,13 @@ test("rejects the same team name and a member already in a team", async ({ page 
   await fillTeam(page, {
     ...team,
     teamName: team.teamName.toUpperCase(),
-    members: [
-      { name: "New Leader", email: `new-${run}@example.com` },
-      { name: "New Member", email: `other-${run}@example.com` },
-    ],
+    members: fiveMembers(
+      [
+        { name: "New Leader", email: `new-${run}@example.com` },
+        { name: "New Member", email: `other-${run}@example.com` },
+      ],
+      `new-${run}`,
+    ),
   });
   await page.getByRole("button", { name: "Register team" }).click();
   // Next.js adds its own role="alert" route announcer, so target the form's summary.

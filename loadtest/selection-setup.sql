@@ -15,9 +15,12 @@ begin
       'leader_phone', '+919876543210', 'consent_version', 'k6',
       'members', jsonb_build_array(
         jsonb_build_object('full_name', 'Load Tester One', 'email', 'k6sel-' || i || '-a@example.com'),
-        jsonb_build_object('full_name', 'Load Tester Two', 'email', 'k6sel-' || i || '-b@example.com'))));
-    perform public.record_payment_order(r.team_id, 'order_K6SEL' || lpad(i::text, 4, '0'), 139800);
-    perform public.mark_order_paid('order_K6SEL' || lpad(i::text, 4, '0'), 'pay_K6SEL' || lpad(i::text, 4, '0'), 139800);
+        jsonb_build_object('full_name', 'Load Tester Two', 'email', 'k6sel-' || i || '-b@example.com'),
+      jsonb_build_object('full_name','Pad Pad','email','k6sel-' || i || '-p1@example.com'),
+      jsonb_build_object('full_name','Pad Pad','email','k6sel-' || i || '-p2@example.com'),
+      jsonb_build_object('full_name','Pad Pad','email','k6sel-' || i || '-p3@example.com'))));
+    perform public.record_payment_order(r.team_id, 'order_K6SEL' || lpad(i::text, 4, '0'), 349500);
+    perform public.mark_order_paid('order_K6SEL' || lpad(i::text, 4, '0'), 'pay_K6SEL' || lpad(i::text, 4, '0'), 349500);
   end loop;
   update private.event_settings set selection_state = 'open', results_published = false where id;
 end $$;

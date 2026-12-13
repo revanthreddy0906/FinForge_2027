@@ -15,7 +15,7 @@ create function pg_temp.check(ok boolean, label text) returns text language sql 
   select case when ok then 'ok   ' else 'FAIL ' end || label || chr(10);
 $f$;
 
--- Registers a two-member team as the server would, and pays for it when paid is true.
+-- Registers a five-member team as the server would, and pays for it when paid is true.
 create function pg_temp.make_team(label text, paid boolean) returns uuid language plpgsql as $f$
 declare
   r record;
@@ -25,10 +25,13 @@ begin
     'leader_phone', '+919876543210', 'consent_version', 'v1',
     'members', jsonb_build_array(
       jsonb_build_object('full_name','Lead ' || label,'email','lead-' || lower(label) || '@example.com'),
-      jsonb_build_object('full_name','Mate ' || label,'email','mate-' || lower(label) || '@example.com'))));
+      jsonb_build_object('full_name','Mate ' || label,'email','mate-' || lower(label) || '@example.com'),
+      jsonb_build_object('full_name','Pad Pad','email','pad1-' || lower(label) || '@example.com'),
+      jsonb_build_object('full_name','Pad Pad','email','pad2-' || lower(label) || '@example.com'),
+      jsonb_build_object('full_name','Pad Pad','email','pad3-' || lower(label) || '@example.com'))));
   if paid then
-    perform public.record_payment_order(r.team_id, 'order_SEL' || label, 139800);
-    perform public.mark_order_paid('order_SEL' || label, 'pay_SEL' || label, 139800);
+    perform public.record_payment_order(r.team_id, 'order_SEL' || label, 349500);
+    perform public.mark_order_paid('order_SEL' || label, 'pay_SEL' || label, 349500);
   end if;
   return r.team_id;
 end $f$;

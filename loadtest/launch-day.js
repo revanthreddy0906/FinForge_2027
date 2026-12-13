@@ -71,7 +71,7 @@ export function register() {
   checkPage(page, "register");
   sleep(think(5, 20)); // filling in the form
 
-  const team = testTeam(id, 2 + Math.floor(Math.random() * 4));
+  const team = testTeam(id, 5);
   // One rate-limit client per team, as each team registers from its own device.
   const headers = actionHeaders(`team-${id}`);
   const res = http.post(`${BASE_URL}/register`, actionBody(team), {

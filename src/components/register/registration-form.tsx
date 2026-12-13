@@ -194,9 +194,8 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
     institution: "",
     leaderPhone: "",
     consent: false,
-    members: [emptyMember(0), emptyMember(1)],
+    members: Array.from({ length: limits.teamSize }, (_, i) => emptyMember(i)),
   }));
-  const nextKey = useRef(2);
   const [touched, setTouched] = useState<ReadonlySet<string>>(new Set());
   const [submitted, setSubmitted] = useState(false);
   const [token, setToken] = useState<string | null>(null);
@@ -223,8 +222,8 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
 
   /**
    * Shows a field's error once the person has typed in it and moved on. Leaving a field empty
-   * doesn't count: "required" errors wait for submit, so passing through empty fields (or
-   * clicking "Add a member") never makes the layout jump under the pointer.
+   * doesn't count: "required" errors wait for submit, so passing through empty fields never
+   * makes the layout jump under the pointer.
    */
   const touch = (path: string, value: string) => {
     if (!value.trim()) return;
@@ -242,22 +241,6 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
       }),
       `members.${String(index)}.${field}`,
     );
-  };
-
-  const addMember = () => {
-    const key = nextKey.current++;
-    update((v) => ({ ...v, members: [...v.members, emptyMember(key)] }));
-    const newIndex = values.members.length;
-    requestAnimationFrame(() =>
-      document.getElementById(inputId(`members.${String(newIndex)}.fullName`))?.focus(),
-    );
-  };
-
-  const removeMember = (index: number) => {
-    update((v) => ({ ...v, members: v.members.filter((_, i) => i !== index) }));
-    setServerErrors(new Map());
-    setTouched((prev) => new Set([...prev].filter((p) => !p.startsWith("members."))));
-    requestAnimationFrame(() => document.getElementById("add-member")?.focus());
   };
 
   const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
@@ -309,8 +292,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
     );
   }
 
-  const memberCount = values.members.length;
-  const summaryErrors = orderedPaths(memberCount)
+  const summaryErrors = orderedPaths(values.members.length)
     .map((p) => [p, errorFor(p)] as const)
     .filter((entry): entry is readonly [string, string] => Boolean(entry[1]));
 
@@ -394,8 +376,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
       <fieldset className="flex flex-col gap-lg">
         <legend className="mb-xs font-display text-heading-3 text-text-display">Members</legend>
         <p className="text-body text-text-secondary">
-          {limits.members.min} to {limits.members.max} people, including you. Each person can be in
-          one team only.
+          Exactly {limits.teamSize} people, including you. Each person can be in one team only.
         </p>
         <ol className="flex flex-col gap-xl">
           {values.members.map((m, i) => {
@@ -463,36 +444,11 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
                       error={errorFor("leaderPhone")}
                     />
                   )}
-                  {i >= limits.members.min && (
-                    <div>
-                      <Button
-                        variant="ghost"
-                        className="min-h-11 px-0"
-                        onClick={() => {
-                          removeMember(i);
-                        }}
-                        aria-label={`Remove member ${String(i + 1)}`}
-                      >
-                        Remove member
-                      </Button>
-                    </div>
-                  )}
                 </fieldset>
               </li>
             );
           })}
         </ol>
-        {memberCount < limits.members.max ? (
-          <div>
-            <Button id="add-member" variant="secondary" onClick={addMember}>
-              Add a member ({memberCount} of {limits.members.max})
-            </Button>
-          </div>
-        ) : (
-          <p id="add-member" tabIndex={-1} className="text-body-sm text-text-secondary">
-            Your team is at the maximum of {limits.members.max} members.
-          </p>
-        )}
       </fieldset>
 
       <fieldset className="flex flex-col gap-lg">

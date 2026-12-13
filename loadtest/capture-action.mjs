@@ -39,8 +39,10 @@ import { chromium } from "playwright";
   await p.fill("[name=leaderPhone]", "9876543210");
   await p.fill('[name="members.0.fullName"]', "Load Tester One");
   await p.fill('[name="members.0.email"]', `k6lt-${run}-a@example.com`);
-  await p.fill('[name="members.1.fullName"]', "Load Tester Two");
-  await p.fill('[name="members.1.email"]', `k6lt-${run}-b@example.com`);
+  for (const n of [1, 2, 3, 4]) {
+    await p.fill(`[name="members.${n}.fullName"]`, `Load Tester ${n + 1}`);
+    await p.fill(`[name="members.${n}.email"]`, `k6lt-${run}-${n}@example.com`);
+  }
   await p.check("[name=consent]");
   await p.waitForFunction(
     () => {

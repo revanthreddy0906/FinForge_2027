@@ -1,4 +1,4 @@
-import { event } from "@/config/event";
+import { event, prizePerStatement } from "@/config/event";
 import { formatINR } from "@/lib/format-inr";
 import { WiredPadlock } from "../brand/padlock";
 import { CountUp } from "../motion/count-up";
@@ -30,12 +30,24 @@ export function Prizes() {
             <CountUp value={event.prizePool} textClassName="prize-figure" />
           </p>
 
-          {/* TODO: how each panel's share is awarded within its group. */}
           <div className="flex flex-col gap-sm border-t border-border-subtle pt-lg text-body text-text-secondary lg:col-span-2 lg:row-start-3 [&>p]:max-w-[36rem]">
             <p className="text-body-lg text-text-primary">
-              {formatINR(event.judgingPanels.prizeRupees)} per judging panel, across{" "}
-              {event.judgingPanels.count} panels.
+              {formatINR(prizePerStatement)} for each of the {event.statementPrizes.statements}{" "}
+              problem statements.
             </p>
+            <dl className="grid max-w-[36rem] grid-cols-2 gap-px overflow-hidden rounded-sm border border-border-default bg-border-default">
+              {[
+                ["Winner", event.statementPrizes.winnerRupees] as const,
+                ["Runner-up", event.statementPrizes.runnerUpRupees] as const,
+              ].map(([place, rupees]) => (
+                <div key={place} className="flex flex-col gap-2xs bg-bg-deep p-md sm:p-lg">
+                  <dt className="text-eyebrow text-text-signal uppercase">{place}</dt>
+                  <dd className="font-display text-heading-3 text-text-display tabular-nums">
+                    {formatINR(rupees)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <p>Plus {event.prizeExtras}.</p>
             <p>With only {String(event.teamCount)} teams competing, every place matters.</p>
           </div>

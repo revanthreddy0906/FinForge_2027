@@ -11,14 +11,17 @@ const input = {
   members: [
     { fullName: "Asha Rao", email: "asha@example.com" },
     { fullName: "Vik Reddy", email: "vik@example.com" },
+    { fullName: "Sam K", email: "sam@example.com" },
+    { fullName: "Rita Das", email: "rita@example.com" },
+    { fullName: "Om Nair", email: "om@example.com" },
   ],
 };
 
 const payment: PaymentStart = {
   keyId: "rzp_test_abc",
   orderId: "order_ABC123",
-  amountPaise: 139800,
-  memberCount: 2,
+  amountPaise: 349500,
+  memberCount: 5,
   reference: "FF27-0007",
   teamName: "Ledger Hawks",
   prefill: { name: "Asha Rao", email: "asha@example.com", contact: "+919876543210" },

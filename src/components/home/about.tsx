@@ -1,5 +1,6 @@
 import { event } from "@/config/event";
 import { formatINR } from "@/lib/format-inr";
+import { NodeDot } from "../brand/node-dot";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
 
@@ -31,12 +32,27 @@ const reasons = [
   },
 ] as const;
 
+const eligibility = [
+  {
+    title: "Engineering students",
+    body: "You are currently studying at an engineering college.",
+  },
+  {
+    title: "Recent engineering graduates",
+    body: `You graduated from an engineering college in ${String(event.eligibility.earliestGraduationYear)} or later.`,
+  },
+  {
+    title: "Engineering colleges only",
+    body: "Students and graduates of degree and other colleges are not eligible.",
+  },
+] as const;
+
 export function About() {
   const stats = [
     [formatINR(event.prizePool), "Prize pool"],
     [String(event.teamCount), "Teams"],
     [`${String(event.hackathonHours)} hrs`, "Hackathon"],
-    [`${String(event.team.minSize)}–${String(event.team.maxSize)}`, "Members per team"],
+    [String(event.team.size), "Members per team"],
   ] as const;
 
   return (
@@ -85,6 +101,24 @@ export function About() {
             >
               <p className="text-label text-text-primary">{r.title}</p>
               <p className="text-body text-text-secondary">{r.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div
+        id="eligibility"
+        className="flex scroll-mt-24 flex-col gap-lg rounded-md border border-border-strong bg-bg-deep p-lg sm:p-xl"
+        data-reveal
+      >
+        <h3 className="font-display text-heading-3 text-text-display">Who can take part</h3>
+        <ul className="grid gap-lg lg:grid-cols-3">
+          {eligibility.map((rule) => (
+            <li key={rule.title} className="flex flex-col gap-xs">
+              <p className="flex items-center gap-sm text-label text-text-primary">
+                <NodeDot />
+                {rule.title}
+              </p>
+              <p className="text-body text-text-secondary">{rule.body}</p>
             </li>
           ))}
         </ul>

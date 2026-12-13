@@ -82,7 +82,7 @@ Last updated: 2026-12-13
   - Types in `src/lib/supabase/database.types.ts` (generated, excluded from ESLint)
 
 - **Step 6, team registration** (`/register`)
-  - Form in the Secure Ledger style: team, college, 2 to 5 members, leader mobile, privacy note
+  - Form in the Secure Ledger style: team, college, exactly 5 members, leader mobile, privacy note
     with consent, Cloudflare Turnstile; inline errors plus an error summary; reference shown on
     success
   - Server action: registration state check, rate limit (20/min per IP since 27 Nov 2026, Upstash; in-memory only
@@ -231,10 +231,15 @@ Last updated: 2026-12-13
   Staging e2e flow passes in CI; k6 burst of 75 submits from one IP and 1,000 users on the results
   page passed (see `docs/load-testing.md`). Make the QR code once the production domain is final.
 - Content TODOs: registration window, results date, tracks and problem statements (the document
-  says they are revealed minutes before the timer starts), how each judging panel's ₹75,000 is
-  awarded within its group, sponsors, official logo SVG
+  says they are revealed minutes before the timer starts), sponsors, official logo SVG
+- Eligibility and prizes (Revanth, 13 Dec 2026): engineering colleges only, current students or
+  2025 and later graduates; one theme with 4 problem statements, ₹75,000 each (₹50,000 winner,
+  ₹25,000 runner-up). Registration does not check eligibility
+- Team size (Revanth, 13 Dec 2026): exactly 5, so every team pays ₹3,495. Enforced in the form, Zod
+  and the database. Migration `20261213110000_team_size_exactly_five.sql` is on
+  staging (13 Dec 2026); production follows once no team of another size exists there
 - Event brochure content (Revanth, 13 Dec 2026): "biggest" instead of "first" festival, 50
-  Telangana colleges instead of 25, ₹75,000 for each of 4 judging panels, About CBIT FinFoundry,
+  Telangana colleges instead of 25, 4 judging panels, About CBIT FinFoundry,
   RBI fraud figures, full venue address. The India fraud panel replaces the Crédit Mutuel Arkéa story. Left out: participant numbers, the Minister session
   (not confirmed) and everything about sponsorship tiers
 - Event document decisions (Revanth, 27 Nov 2026): dates 20–21 March 2027 confirmed; the public

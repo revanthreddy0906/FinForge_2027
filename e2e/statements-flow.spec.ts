@@ -34,7 +34,7 @@ function serviceClient() {
   );
 }
 
-/** Registers and pays for a two-member team as the server would. */
+/** Registers and pays for a five-member team as the server would. */
 async function paidTeam(label: string): Promise<{ name: string; reference: string }> {
   const db = serviceClient();
   const name = `E2E Sel ${label} ${run}`;
@@ -47,7 +47,10 @@ async function paidTeam(label: string): Promise<{ name: string; reference: strin
       consent_version: "e2e",
       members: [
         { full_name: "Lead Person", email: `sel-lead-${label}-${run}@example.com` },
-        { full_name: "Mate Person", email: `sel-mate-${label}-${run}@example.com` },
+        ...[2, 3, 4, 5].map((n) => ({
+          full_name: `Mate ${String(n)}`,
+          email: `sel-mate${String(n)}-${label}-${run}@example.com`,
+        })),
       ],
     },
   });
@@ -58,13 +61,13 @@ async function paidTeam(label: string): Promise<{ name: string; reference: strin
   const recorded = await db.rpc("record_payment_order", {
     p_team_id: row.team_id,
     p_razorpay_order_id: order,
-    p_amount_paise: 139800,
+    p_amount_paise: 349500,
   });
   if (recorded.error) throw new Error(recorded.error.message);
   const paid = await db.rpc("mark_order_paid", {
     p_razorpay_order_id: order,
     p_razorpay_payment_id: `pay_E2ESEL${label}${run}`,
-    p_amount_paise: 139800,
+    p_amount_paise: 349500,
   });
   if (paid.error) throw new Error(paid.error.message);
   return { name, reference: row.reference };

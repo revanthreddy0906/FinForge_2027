@@ -5,7 +5,7 @@ import { HeistBoard } from "@/components/register/heist-board";
 import { SiteNav } from "@/components/site-nav";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { event, teamSizeLabel, venueLabel } from "@/config/event";
+import { eligibilityLabel, event, teamSizeLabel, venueLabel } from "@/config/event";
 
 export const metadata: Metadata = {
   title: "Register your team · FinForge 2027",
@@ -61,7 +61,7 @@ export default function RegisterPage() {
               <h1 className="font-display text-heading-1 text-text-display">Register your team</h1>
               <p className="text-body-lg text-text-secondary">
                 {event.name}, {event.dateLabel} at {venueLabel}. Teams of {teamSizeLabel}. The team
-                leader fills this in once for the whole team.
+                leader fills this in once for the whole team. {eligibilityLabel}
               </p>
             </header>
 

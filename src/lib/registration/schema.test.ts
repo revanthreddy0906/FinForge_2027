@@ -16,6 +16,9 @@ const valid = {
   members: [
     { fullName: "Asha Rao", email: " Asha@Example.com " },
     { fullName: "Vik Reddy", email: "vik@example.com" },
+    { fullName: "Sam K", email: "sam@example.com" },
+    { fullName: "Rita Das", email: "rita@example.com" },
+    { fullName: "Om Nair", email: "om@example.com" },
   ],
 };
 
@@ -32,7 +35,7 @@ describe("registrationSchema", () => {
     expect(r.members[0]?.email).toBe("asha@example.com");
   });
 
-  it.each([1, 6])("rejects a team of %i members", (n) => {
+  it.each([1, 2, 4, 6])("rejects a team of %i members", (n) => {
     const members = Array.from({ length: n }, (_, i) => ({
       fullName: `Person ${String(i)}`,
       email: `p${String(i)}@example.com`,
@@ -40,7 +43,7 @@ describe("registrationSchema", () => {
     expect(errorsOf({ ...valid, members }).has("members")).toBe(true);
   });
 
-  it("accepts 5 members", () => {
+  it("accepts exactly 5 members", () => {
     const members = Array.from({ length: 5 }, (_, i) => ({
       fullName: `Person ${String(i)}`,
       email: `p${String(i)}@example.com`,
@@ -51,7 +54,7 @@ describe("registrationSchema", () => {
   it("flags the second use of an email within a team, on that member", () => {
     const errors = errorsOf({
       ...valid,
-      members: [valid.members[0], { fullName: "Twin", email: "ASHA@example.com" }],
+      members: valid.members.with(1, { fullName: "Twin", email: "ASHA@example.com" }),
     });
     expect(errors.get("members.1.email")).toMatch(/already used for the team leader/);
   });
@@ -67,7 +70,7 @@ describe("registrationSchema", () => {
       ...valid,
       consent: false,
       idempotencyKey: "nope",
-      members: [valid.members[0], { fullName: "Vik", email: "vik@" }],
+      members: valid.members.with(1, { fullName: "Vik", email: "vik@" }),
     });
     expect(errors.get("members.1.email")).toMatch(/name@example.com/);
     expect(errors.has("consent")).toBe(true);
@@ -85,6 +88,9 @@ describe("registrationSchema", () => {
       members: [
         { full_name: "Asha Rao", email: "asha@example.com" },
         { full_name: "Vik Reddy", email: "vik@example.com" },
+        { full_name: "Sam K", email: "sam@example.com" },
+        { full_name: "Rita Das", email: "rita@example.com" },
+        { full_name: "Om Nair", email: "om@example.com" },
       ],
     });
   });

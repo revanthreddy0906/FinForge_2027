@@ -42,7 +42,7 @@ function submit(team, clientId, tag) {
 
 export function spike() {
   const id = `spike-${String(exec.vu.idInTest)}`;
-  const team = testTeam(id, 4);
+  const team = testTeam(id, 5);
   let { res, result } = submit(team, id, "spike");
   if (result?.status === "payment") firstTry.add(1);
   // A real user who sees "couldn't start the payment" presses Register team again a little later.
@@ -69,7 +69,7 @@ export function spike() {
 
 export function race() {
   const id = `race-${String(exec.vu.idInTest)}`;
-  const team = { ...testTeam(id, 2), teamName: `${RUN} race team` };
+  const team = { ...testTeam(id, 5), teamName: `${RUN} race team` };
   const { res, result } = submit(team, id, "race");
   const won = result?.status === "payment";
   const held = (result?.message ?? "").startsWith("A team with this name is waiting to pay");

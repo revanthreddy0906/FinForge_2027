@@ -89,11 +89,19 @@ export interface TeamDetails {
   members: { name: string; email: string }[];
 }
 
+/** Fills a team up to the required five members with addresses unique to `tag`. */
+export function fiveMembers(first: TeamDetails["members"], tag: string): TeamDetails["members"] {
+  const fillers = ["Third", "Fourth", "Fifth"].map((n) => ({
+    name: `${n} Member`,
+    email: `${n.toLowerCase()}-${tag}@example.com`,
+  }));
+  return [...first, ...fillers].slice(0, 5);
+}
+
 export async function fillTeam(page: Page, team: TeamDetails) {
   await page.getByLabel("Team name").fill(team.teamName);
   await page.getByLabel("College").fill(team.college);
   for (const [i, member] of team.members.entries()) {
-    if (i >= 2) await page.getByRole("button", { name: /Add a member/ }).click();
     await page.locator(`#f-members-${String(i)}-fullName`).fill(member.name);
     await page.locator(`#f-members-${String(i)}-email`).fill(member.email);
   }

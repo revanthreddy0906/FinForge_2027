@@ -9,7 +9,8 @@
 FinForge 2027 needs to store team registrations, contact-form messages and a list of organizers
 who may view and export registrations. The constraints come from `CLAUDE.md`:
 
-- About 75 teams. One leader registers each team. Teams have 2 to 5 members, leader included.
+- About 75 teams. One leader registers each team. Teams have exactly 5 members, leader included
+  (2 to 5 until 13 December 2026).
 - Design target of 1,000 concurrent visitors (2,000 margin) when registration opens, but only
   about 75 to 150 registration writes in total. Public pages never touch the database.
 - Team name and leader email must be unique. A double click or retry must never create a
@@ -75,7 +76,7 @@ every table as a second wall.
 | `email`      | `text` unique | lowercase; unique across all teams (one team per person) |
 | `created_at` | `timestamptz` |                                                          |
 
-Team size 2 to 5 is enforced by a **deferred constraint trigger** that counts members per team at
+Team size (exactly 5) is enforced by a **deferred constraint trigger** that counts members per team at
 commit time, plus the `position between 1 and 5` check. A team can never be saved with 1 or 6
 members, whichever code path writes it.
 

@@ -57,7 +57,11 @@ export const event = {
     address: "1031, Rd No. 51, Silent Valley Hills, Jubilee Hills, Hyderabad, Telangana 500033",
   },
 
-  team: { minSize: 2, maxSize: 5 },
+  /** Every team has exactly this many members, leader included. Mirrors the database rule. */
+  team: { size: 5 },
+
+  /** Engineering colleges only: current students, or graduates from this year onwards. */
+  eligibility: { earliestGraduationYear: 2025 },
 
   /**
    * Registration fee, charged per team member when the team registers (Razorpay). The server
@@ -71,10 +75,12 @@ export const event = {
   prizePool: 300_000,
   prizeExtras: "API credits and curated prizes from our partners",
   /**
-   * Teams are judged in this many groups, each with its own expert panel, and the prize pool is
-   * split equally between the panels. TODO: how each panel's share is awarded within its group.
+   * The pool is split equally between the problem statements (all under the one theme above);
+   * each has a winner and a runner-up.
    */
-  judgingPanels: { count: 4, prizeRupees: 75_000 },
+  statementPrizes: { statements: 4, winnerRupees: 50_000, runnerUpRupees: 25_000 },
+  /** Teams are judged in this many groups, each with its own expert panel. */
+  judgingPanelCount: 4,
 
   // TODO: registration open/close dates. Flip this to "open" when registration starts.
   registration: registrationState("coming-soon"),
@@ -110,7 +116,7 @@ export const event = {
   timeline: [
     {
       title: "Registrations open",
-      description: "Team leaders register teams of 2 to 5 members.",
+      description: "Team leaders register teams of exactly 5 members.",
       date: null,
       dateLabel: "Date TBA",
     },
@@ -137,4 +143,8 @@ export const event = {
 } as const;
 
 export const venueLabel = `${event.venue.name}, ${event.venue.city}`;
-export const teamSizeLabel = `${String(event.team.minSize)} to ${String(event.team.maxSize)} members`;
+export const teamSizeLabel = `${String(event.team.size)} members`;
+/** Prize money for one problem statement, in rupees. */
+export const prizePerStatement =
+  event.statementPrizes.winnerRupees + event.statementPrizes.runnerUpRupees;
+export const eligibilityLabel = `Open to current engineering college students and engineering graduates from ${String(event.eligibility.earliestGraduationYear)} or later.`;

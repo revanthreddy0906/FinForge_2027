@@ -19,11 +19,11 @@ function str(fd: FormData, key: string): string {
 
 /**
  * Turns submitted FormData into the plain object the Zod schema expects. Reads at most the
- * maximum number of members, and stops at the first member slot that wasn't submitted.
+ * fixed team size, and stops at the first member slot that wasn't submitted.
  */
 export function formDataToInput(fd: FormData) {
   const members: { fullName: string; email: string }[] = [];
-  for (let i = 0; i < limits.members.max; i++) {
+  for (let i = 0; i < limits.teamSize; i++) {
     if (!fd.has(fieldName.memberName(i)) && !fd.has(fieldName.memberEmail(i))) break;
     members.push({
       fullName: str(fd, fieldName.memberName(i)),

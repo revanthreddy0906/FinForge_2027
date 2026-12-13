@@ -18,7 +18,7 @@ export const limits = {
   institution: { min: 2, max: 120 },
   fullName: { min: 2, max: 80 },
   email: { max: 254 },
-  members: { min: event.team.minSize, max: event.team.maxSize },
+  teamSize: event.team.size,
 } as const;
 
 const text = (label: string, { min, max }: { min: number; max: number }) =>
@@ -66,14 +66,9 @@ export const registrationSchema = z
     teamName: text("a team name", limits.teamName),
     institution: text("your college name", limits.institution),
     leaderPhone: indianMobile,
-    members: z
-      .array(memberSchema)
-      .min(limits.members.min, {
-        error: `A team needs at least ${String(limits.members.min)} members.`,
-      })
-      .max(limits.members.max, {
-        error: `A team can have at most ${String(limits.members.max)} members.`,
-      }),
+    members: z.array(memberSchema).length(limits.teamSize, {
+      error: `A team needs exactly ${String(limits.teamSize)} members.`,
+    }),
     consent: z.literal(true, { error: "Please confirm you've read the privacy note." }),
     idempotencyKey: z.uuid({ error: "Something went wrong with the form. Refresh and try again." }),
   })

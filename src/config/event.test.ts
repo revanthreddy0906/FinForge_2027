@@ -1,19 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { event, teamSizeLabel, venueLabel } from "./event";
+import { eligibilityLabel, event, prizePerStatement, teamSizeLabel, venueLabel } from "./event";
 
 describe("event config", () => {
   it("keeps the agreed facts", () => {
     expect(event.prizePool).toBe(300_000);
-    expect(event.team).toEqual({ minSize: 2, maxSize: 5 });
+    expect(event.team).toEqual({ size: 5 });
     expect(event.teamCount).toBe(75);
     expect(event.collegeCount).toBe(50);
     expect(venueLabel).toBe("Jubilee Hills Convention Centre, Hyderabad");
-    expect(teamSizeLabel).toBe("2 to 5 members");
+    expect(teamSizeLabel).toBe("5 members");
   });
 
-  it("splits the whole prize pool across the judging panels", () => {
-    const { count, prizeRupees } = event.judgingPanels;
-    expect(count * prizeRupees).toBe(event.prizePool);
+  it("splits the whole prize pool across the problem statements", () => {
+    expect(prizePerStatement).toBe(75_000);
+    expect(event.statementPrizes.statements * prizePerStatement).toBe(event.prizePool);
+  });
+
+  it("states who is eligible", () => {
+    expect(eligibilityLabel).toBe(
+      "Open to current engineering college students and engineering graduates from 2025 or later.",
+    );
   });
 
   it("carries the dates from the official event document", () => {

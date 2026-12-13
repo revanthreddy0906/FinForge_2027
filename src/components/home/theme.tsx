@@ -1,4 +1,5 @@
 import { event } from "@/config/event";
+import { NodeDot } from "../brand/node-dot";
 import { Card } from "../ui/card";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
@@ -130,20 +131,34 @@ export function Theme() {
         </div>
       </div>
 
-      <dl className="grid gap-lg border-t border-border-default pt-xl md:grid-cols-2" data-reveal>
-        <div className="flex flex-col gap-xs">
-          <dt className="text-eyebrow text-text-signal uppercase">Judged on</dt>
-          <dd className="text-body-lg text-text-primary">{event.judgingCriteria.join(" · ")}</dd>
+      <div className="flex flex-col gap-lg border-t border-border-default pt-xl" data-reveal>
+        <h3 className="font-display text-heading-3 text-text-display">Judging criteria</h3>
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border-default bg-border-default lg:grid-cols-4">
+          {event.judgingCriteria.map((criterion) => (
+            <li
+              key={criterion}
+              className="flex items-center gap-sm bg-bg-canvas p-md text-label text-text-primary sm:p-lg"
+            >
+              <NodeDot />
+              {criterion}
+            </li>
+          ))}
+        </ul>
+        {/* Wording from the event brochure. */}
+        <div className="grid gap-md text-body text-text-secondary lg:grid-cols-2 lg:gap-3xl">
+          <p>
+            Each team will be assessed against a clearly defined set of performance parameters,
+            ensuring that innovation is measured not merely by the sophistication of an idea, but by
+            its practical relevance and potential for real-world application.
+          </p>
+          <p>
+            To ensure a fair, rigorous, and industry-oriented evaluation process, FinForge will
+            divide participating teams into four dedicated evaluation groups, each overseen by a
+            panel of experts with domain expertise in Artificial Intelligence, Financial Technology,
+            and related industry verticals.
+          </p>
         </div>
-        <div className="flex flex-col gap-xs">
-          <dt className="text-eyebrow text-text-signal uppercase">Judged by</dt>
-          <dd className="text-body-lg text-text-primary">
-            Teams are split into {event.judgingPanels.count} groups, each with its own panel of
-            experts in AI, financial technology and related industries. Practical relevance and
-            real-world potential count as much as a sophisticated idea.
-          </dd>
-        </div>
-      </dl>
+      </div>
     </Section>
   );
 }

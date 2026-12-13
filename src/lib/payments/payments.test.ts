@@ -22,19 +22,18 @@ const hex = (message: string, secret: string) =>
   createHmac("sha256", secret).update(message).digest("hex");
 
 describe("fees", () => {
-  it("charges ₹699 per member, in paise, for teams of 2 to 5", () => {
-    expect(teamFeePaise(2)).toBe(139800);
-    expect(teamFeePaise(3)).toBe(209700);
+  it("charges ₹699 per member, in paise, for a team of 5", () => {
     expect(teamFeePaise(5)).toBe(349500);
   });
 
   it("refuses team sizes the event doesn't allow", () => {
-    for (const n of [0, 1, 6, 2.5, Number.NaN]) expect(() => teamFeePaise(n)).toThrow(RangeError);
+    for (const n of [0, 2, 4, 6, 5.5, Number.NaN])
+      expect(() => teamFeePaise(n)).toThrow(RangeError);
   });
 
   it("formats amounts for people", () => {
-    expect(formatPaise(209700)).toBe("₹2,097");
-    expect(feeBreakdown(3)).toBe("3 × ₹699");
+    expect(formatPaise(349500)).toBe("₹3,495");
+    expect(feeBreakdown(5)).toBe("5 × ₹699");
   });
 });
 
@@ -84,7 +83,7 @@ describe("schemas", () => {
     const entity = {
       id: "pay_XYZ789",
       order_id: "order_ABC123",
-      amount: 139800,
+      amount: 349500,
       currency: "INR",
       status: "captured",
     };
@@ -106,8 +105,8 @@ const details = (over: Partial<PaymentDetails> = {}): PaymentDetails => ({
   leader_name: "Asha Rao",
   leader_email: "asha@example.com",
   leader_phone: "+919876543210",
-  member_count: 3,
-  amount_paise: 209700,
+  member_count: 5,
+  amount_paise: 349500,
   razorpay_order_id: null,
   order_amount_paise: null,
   ...over,
@@ -129,18 +128,18 @@ describe("startPayment", () => {
     const deps = startDeps(details());
     const out = await startPayment("team-1", deps);
     expect(deps.createOrder).toHaveBeenCalledWith({
-      amountPaise: 209700,
+      amountPaise: 349500,
       receipt: "FF27-0007",
       notes: { team_reference: "FF27-0007" },
     });
-    expect(deps.recordOrder).toHaveBeenCalledWith("team-1", "order_NEW123", 209700);
+    expect(deps.recordOrder).toHaveBeenCalledWith("team-1", "order_NEW123", 349500);
     expect(out).toEqual({
       kind: "pay",
       payment: {
         keyId: "rzp_test_abc",
         orderId: "order_NEW123",
-        amountPaise: 209700,
-        memberCount: 3,
+        amountPaise: 349500,
+        memberCount: 5,
         reference: "FF27-0007",
         teamName: "Ledger Hawks",
         prefill: { name: "Asha Rao", email: "asha@example.com", contact: "+919876543210" },
@@ -150,7 +149,7 @@ describe("startPayment", () => {
 
   it("reuses the team's existing order instead of making a second one", async () => {
     const deps = startDeps(
-      details({ razorpay_order_id: "order_OLD123", order_amount_paise: 209700 }),
+      details({ razorpay_order_id: "order_OLD123", order_amount_paise: 349500 }),
     );
     const out = await startPayment("team-1", deps);
     expect(deps.createOrder).not.toHaveBeenCalled();
@@ -191,7 +190,7 @@ describe("startPayment", () => {
 const captured: PaymentEntity = {
   id: "pay_XYZ789",
   order_id: "order_ABC123",
-  amount: 209700,
+  amount: 349500,
   currency: "INR",
   status: "captured",
 };
@@ -222,7 +221,7 @@ describe("confirmPayment", () => {
       reference: "FF27-0007",
       teamName: "Ledger Hawks",
     });
-    expect(deps.markPaid).toHaveBeenCalledWith("order_ABC123", "pay_XYZ789", 209700);
+    expect(deps.markPaid).toHaveBeenCalledWith("order_ABC123", "pay_XYZ789", 349500);
     expect(deps.sendConfirmation).toHaveBeenCalledTimes(1);
   });
 
@@ -235,7 +234,7 @@ describe("confirmPayment", () => {
   it("captures an authorized payment first", async () => {
     const deps = confirmDeps(paid("paid"), { ...captured, status: "authorized" });
     await confirmPayment("order_ABC123", "pay_XYZ789", deps);
-    expect(deps.capturePayment).toHaveBeenCalledWith("pay_XYZ789", 209700);
+    expect(deps.capturePayment).toHaveBeenCalledWith("pay_XYZ789", 349500);
   });
 
   it("flags late payments and second payments for a refund", async () => {
