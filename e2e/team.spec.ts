@@ -1,0 +1,76 @@
+import { expect, test } from "./fixtures";
+
+test.describe("team page", () => {
+  test("is reached from the main nav and the footer", async ({ page, isMobile }) => {
+    const requested: string[] = [];
+    page.on("request", (r) => requested.push(new URL(r.url()).pathname));
+    await page.goto("/");
+    const footerLink = page.getByRole("contentinfo").getByRole("link", { name: "Team" });
+    await footerLink.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    // The footer link must not load the page before anyone asks for it.
+    expect(requested).not.toContain("/team");
+
+    if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .or(page.locator("#mobile-menu"))
+      .getByRole("link", { name: "Team" })
+      .filter({ visible: true })
+      .click();
+    await expect(page).toHaveURL("/team");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "The team behind FinForge 2027",
+    );
+  });
+
+  test("lists the ranks in order and fits the screen", async ({ page }) => {
+    await page.goto("/team");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+      "Leadership",
+      "Team heads",
+      "Members and OC",
+    ]);
+    await expect(main.getByRole("heading", { level: 3 }).first()).toHaveText("Pranathi Vemuri");
+    await expect(main.getByRole("article")).toHaveCount(19);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+
+  test("opens an intro from anywhere on the card, and closes it again", async ({ page }) => {
+    await page.goto("/team");
+    const card = page.getByRole("article").filter({ hasText: "Revanth Reddy Lingala" }).first();
+    const button = card.getByRole("button", { name: "Read intro from Revanth Reddy Lingala" });
+    const dialog = page.getByRole("dialog", { name: "About Revanth Reddy Lingala" });
+
+    // A click on the photo, not on the button's text.
+    await card.click({ position: { x: 20, y: 20 } });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/revanth-reddy-lingala",
+    );
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+
+    await button.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(4, 4);
+    await expect(dialog).toBeHidden();
+  });
+
+  test("says so when an intro is still to come", async ({ page }) => {
+    await page.goto("/team");
+    const card = page.getByRole("article").filter({ hasText: "Pranathi Vemuri" });
+    await expect(card.getByText("Intro coming soon")).toBeVisible();
+    await expect(card.getByRole("button")).toHaveCount(0);
+  });
+});

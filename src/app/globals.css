@@ -504,6 +504,23 @@
     animation: rise var(--duration-base) var(--ease-in-out) both;
   }
 
+  /* Team intro: the panel rises over a fading backdrop, and the page behind stops scrolling. */
+  .intro-dialog[open] {
+    animation: rise var(--duration-base) var(--ease-out-expo) both;
+  }
+
+  .intro-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--color-bg-deep) 85%, transparent);
+  }
+
+  .intro-dialog[open]::backdrop {
+    animation: fade var(--duration-fast) var(--ease-standard) both;
+  }
+
+  html:has(.intro-dialog[open]) {
+    overflow: hidden;
+  }
+
   .mobile-menu:not([hidden]) {
     animation: fade var(--duration-base) var(--ease-in-out) both;
   }

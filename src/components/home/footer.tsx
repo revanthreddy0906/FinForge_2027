@@ -24,7 +24,7 @@ export function Footer() {
               <ul className="flex flex-col gap-xs">
                 {navLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={linkClass}>
+                    <Link href={l.href} prefetch={l.prefetch} className={linkClass}>
                       {l.label}
                     </Link>
                   </li>

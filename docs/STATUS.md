@@ -1,8 +1,20 @@
 # Project status
 
-Last updated: 2026-12-01
+Last updated: 2026-12-13
 
-## In progress: rebrand to the final logo (branch `redesign/brand`, not on main yet)
+## In progress: team page (`/team`, waiting for Revanth's OK)
+
+- Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
+  `scripts/team-photo.mjs`. Cards open the full intro in a native dialog, with no server call.
+- Still to come from the team: photo and intro from Pranathi, Mayank, Krisha, Rithvik, Chiranmai,
+  Aleti Uday and Sriram; sharper originals from Rahul, Sai Priya and Monika; the final order once
+  everyone has replied.
+- Checks (13 Dec 2026, local build): 62/62 e2e, axe clean. Lighthouse mobile performance 90–91
+  (home measured 92 in the same run, target 95), accessibility and best practices 100, SEO 92.
+- Known issue, site-wide: `metadataBase` is not set, so canonical links are relative (`/team`,
+  `/register`), which is what costs the SEO points. Fix in the SEO step.
+
+## Live: rebrand to the final logo (merged to main)
 
 - **Step 1, brand foundation** (approved 1 Dec 2026): palette sampled from the logo (lime replaces
   yellow), WCAG AA matrix in `tokens.test.ts`, Orbitron + Inter + JetBrains Mono, SVG logo,
@@ -13,11 +25,10 @@ Last updated: 2026-12-01
   performance median 92 locally (main measured 95–98 the same day). The 40 KB mono font loads at
   first paint; recheck on the preview deploy, and if still under 95, offer Inter for the section
   labels.
-- **Step 3, app screens** (1 Dec 2026, waiting for Revanth's OK): vault board, registration form,
+- **Step 3, app screens** (1 Dec 2026): vault board, registration form,
   payment, selection and results, admin, error and 404 restyled. 50/50 e2e pass; axe clean except a
   pre-existing label-content-name-mismatch on the vault dial button (also on main).
-- Before merging: Revanth's OK on step 3, a preview deploy, Lighthouse there, then one merge to
-  main. Figma still shows the old palette.
+- Figma still shows the old palette.
 
 ## Done
 
