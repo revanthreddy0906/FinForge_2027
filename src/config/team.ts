@@ -48,16 +48,17 @@ export const officeHolders: readonly TeamMember[] = [
     role: "President",
     profile: {
       photo: pranathiVemuri,
-      teaser: "I’m your most approachable point of contact for everything FinForge 2027.",
+      teaser:
+        "I’m your most approachable point of contact for everything related to FinForge 2027.",
       intro: [
         "Hi! :)",
         "I’m Pranathi Vemuri, a third-year Artificial Intelligence and Data Science undergraduate at CBIT. While my academic journey began in technology, my interests eventually found their way to finance - a field I discovered not merely as an area of interest, but as something I could see myself pursuing for a lifetime. Today, I’m actively working towards that ambition as a CFA candidate.",
         "My journey through college has been shaped just as much by people and experiences as it has by academics. Having previously served as the External Affairs In-charge of NSS and as a member of the Secretariat of the Model UN Club at CBIT, I’ve had the opportunity to navigate diverse responsibilities, work with people from different backgrounds and grow through experiences that have challenged me both professionally and personally.",
         "These experiences have shaped my understanding of leadership. To me, leadership goes beyond taking charge; it is about building an environment where people feel empowered to think independently, challenge themselves and grow into the best versions of who they can be. I strongly believe in thoughtful leadership, individual ownership and creating spaces where collective ambition translates into meaningful action.",
         "Beyond work, I’m an avid reader with an unapologetic preference for non-fiction. History, politics, psychology, business - I’m drawn to anything that offers a different perspective or challenges the way I think. I’m also a trained singer, and music remains one of my greatest sources of joy. I enjoy intellectual discourse, engaging with unfamiliar ideas and, above all, forming opinions of my own through rigorous debates.",
-        "And while all of that tells you a little about me, here’s what matters most: I’m your most approachable point of contact for everything FinForge 2027. Whether it’s an idea, a question or simply a conversation, I’d love to hear from you.",
+        "And while all of that tells you a little about me, here’s what matters most: I’m your most approachable point of contact for everything related to FinForge 2027. Whether it’s an idea, a question or simply a conversation, I’d love to hear from you.",
         "So, hello again! :)",
-        "I’m Pranathi Vemuri,\nThe President of CBIT FinFoundry, and I’m looking forward to welcoming you to FinForge 2027.",
+        "I’m Pranathi Vemuri,\nAlso the President of CBIT FinFoundry, and I’m looking forward to welcome you to FinForge 2027.",
       ],
     },
   },
