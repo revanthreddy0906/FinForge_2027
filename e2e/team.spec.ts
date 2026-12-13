@@ -71,7 +71,7 @@ test.describe("team page", () => {
 
   test("says so when an intro is still to come", async ({ page }) => {
     await page.goto("/team");
-    const card = page.getByRole("article").filter({ hasText: "Pranathi Vemuri" });
+    const card = page.getByRole("article").filter({ hasText: "Mayank Raaj Naidu" });
     await expect(card.getByText("Intro coming soon")).toBeVisible();
     await expect(card.getByRole("button")).toHaveCount(0);
   });

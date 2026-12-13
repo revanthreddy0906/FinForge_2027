@@ -6,7 +6,7 @@ Last updated: 2026-12-13
 
 - Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
   `scripts/team-photo.mjs`. Cards open the full intro in a native dialog, with no server call.
-- Still to come from the team: photo and intro from Pranathi, Mayank, Krisha and Rithvik (and
+- Still to come from the team: photo and intro from Mayank, Krisha and Rithvik (and
   the OC); sharper originals from Rahul, Sai Priya and Monika; the final order once
   everyone has replied.
 - The OC (Chiranmai, Aleti Uday, Sriram) is hidden for now at Revanth's request; their entries stay in
