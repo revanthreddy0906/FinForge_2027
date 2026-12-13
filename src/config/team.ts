@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import harshaMathi from "@/assets/team/harsha-mathi.webp";
 import koushikTalla from "@/assets/team/koushik-talla.webp";
+import krishaBukka from "@/assets/team/krisha-bukka.webp";
 import manaswiniKatragadda from "@/assets/team/manaswini-katragadda.webp";
 import meghashyam from "@/assets/team/meghashyam.webp";
 import mohdAnas from "@/assets/team/mohd-anas.webp";
@@ -83,7 +84,24 @@ export const officeHolders: readonly TeamMember[] = [
       ],
     },
   },
-  { name: "Krisha Bukka", role: "General Secretary" },
+  {
+    name: "Krisha Bukka",
+    role: "General Secretary",
+    profile: {
+      photo: krishaBukka,
+      teaser: "I believe that learning goes far beyond classrooms and textbooks.",
+      intro: [
+        "Hey!",
+        "I’m Krisha Bukka, a third-year undergraduate student pursuing Civil Engineering at Chaitanya Bharathi Institute of Technology (CBIT), Hyderabad. My college journey has been a constant process of exploring new interests, meeting different people, taking up responsibilities and discovering opportunities beyond academics.",
+        "I believe that learning goes far beyond classrooms and textbooks. My internship experience at Sunshine Developers, Nanakramguda, gave me practical exposure to construction planning, design, site supervision and coordination. It also helped me develop a deeper interest in the construction and real estate industry.",
+        "As the General Secretary of CBIT FinFoundry, I look forward to being part of a community that encourages innovation, entrepreneurship, financial awareness and new perspectives. I’m excited about the opportunity to contribute, collaborate with like-minded individuals and learn more about the world of business, startups and finance.",
+        "I would describe myself as someone who enjoys taking initiative, meeting new people, exploring ideas and stepping outside my comfort zone. I love a good conversation, believe in making the most of opportunities and am always eager to learn something new.",
+        "I believe that every great idea starts somewhere, and sometimes all it takes is the right people, the right conversations and the willingness to take that first step.",
+        "So,",
+        "I’m Krisha Bukka, the General Secretary of CBIT FinFoundry, and I’m excited to be part of this journey!",
+      ],
+    },
+  },
 ];
 
 export const teamHeads: readonly TeamMember[] = [
