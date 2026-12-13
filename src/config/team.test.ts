@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initials, leadership, teamHeads, teamMembers } from "./team";
-
-const everyone = [...leadership.flat(), ...teamHeads, ...teamMembers];
+import { initials, officeHolders, team as everyone, teamHeads, teamMembers } from "./team";
 
 describe("team config", () => {
   it("lists each person once, with a role", () => {
@@ -11,11 +9,13 @@ describe("team config", () => {
   });
 
   it("keeps the agreed order of ranks", () => {
-    expect(leadership.map((row) => [...new Set(row.map((m) => m.role))])).toEqual([
-      ["President"],
-      ["Vice President"],
-      ["General Secretary"],
+    expect(officeHolders.map((m) => m.role)).toEqual([
+      "President",
+      "Vice President",
+      "Vice President",
+      "General Secretary",
     ]);
+    expect(everyone).toEqual([...officeHolders, ...teamHeads, ...teamMembers]);
     for (const m of teamHeads) expect(m.role, m.name).toMatch(/\bHead\b/);
     for (const m of teamMembers) expect(m.role, m.name).not.toMatch(/\bHead\b/);
   });

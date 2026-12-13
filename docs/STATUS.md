@@ -9,8 +9,9 @@ Last updated: 2026-12-13
 - Still to come from the team: photo and intro from Pranathi, Mayank, Krisha, Rithvik, Chiranmai,
   Aleti Uday and Sriram; sharper originals from Rahul, Sai Priya and Monika; the final order once
   everyone has replied.
-- Checks (13 Dec 2026, local build): 62/62 e2e, axe clean. Lighthouse mobile performance 90–91
-  (home measured 92 in the same run, target 95), accessibility and best practices 100, SEO 92.
+- One plain grid on purpose: the order is for the organizers, so no headings, levels or lines.
+- Checks (13 Dec 2026, local build): 62/62 e2e, axe clean. Lighthouse mobile performance 89–90
+  (home measured 92 earlier that day, target 95), accessibility and best practices 100, SEO 92.
 - Known issue, site-wide: `metadataBase` is not set, so canonical links are relative (`/team`,
   `/register`), which is what costs the SEO points. Fix in the SEO step.
 

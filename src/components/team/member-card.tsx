@@ -75,35 +75,16 @@ function Intro({ member }: { member: TeamMember }) {
   );
 }
 
-interface MemberCardProps {
-  member: TeamMember;
-  /** Leaders get a larger, centred card; members a square photo. */
-  rank: "leader" | "head" | "member";
-}
-
 /** One person on /team. With an intro the whole card opens it; without one it says so. */
-export function MemberCard({ member, rank }: MemberCardProps) {
-  const leader = rank === "leader";
+export function MemberCard({ member }: { member: TeamMember }) {
   return (
-    <article className={`group relative flex flex-col gap-sm ${leader ? "text-center" : ""}`}>
+    <article className="group relative flex flex-col gap-sm">
       <Portrait
         member={member}
-        className={
-          "rounded-md border border-border-default transition-colors duration-(--duration-fast) " +
-          "group-has-[button]:group-hover:border-border-focus " +
-          (rank === "member" ? "aspect-square" : "aspect-4/5")
-        }
+        className="aspect-4/5 rounded-md border border-border-default transition-colors duration-(--duration-fast) group-has-[button]:group-hover:border-border-focus"
       />
       <div className="flex flex-col gap-2xs">
-        <h3
-          className={
-            leader
-              ? "font-display text-heading-4 text-text-display"
-              : "text-heading-4 text-text-display"
-          }
-        >
-          {member.name}
-        </h3>
+        <h2 className="text-heading-4 text-text-display">{member.name}</h2>
         <Role member={member} />
       </div>
       {member.profile ? (

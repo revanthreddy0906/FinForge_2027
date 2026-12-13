@@ -24,15 +24,17 @@ test.describe("team page", () => {
     );
   });
 
-  test("lists the ranks in order and fits the screen", async ({ page }) => {
+  test("lists everyone in order and fits the screen", async ({ page }) => {
     await page.goto("/team");
     const main = page.getByRole("main");
-    await expect(main.getByRole("heading", { level: 2 })).toHaveText([
-      "Leadership",
-      "Team heads",
-      "Members and OC",
+    const names = await main.getByRole("heading", { level: 2 }).allTextContents();
+    expect(names.slice(0, 5)).toEqual([
+      "Pranathi Vemuri",
+      "Mayank Raaj Naidu",
+      "Partheev Kouda",
+      "Krisha Bukka",
+      "Rahul Pathlavath",
     ]);
-    await expect(main.getByRole("heading", { level: 3 }).first()).toHaveText("Pranathi Vemuri");
     await expect(main.getByRole("article")).toHaveCount(19);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

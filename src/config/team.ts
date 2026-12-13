@@ -38,33 +38,34 @@ export interface TeamMember {
   profile?: TeamProfile;
 }
 
-/** The office holders, one row per rank. */
-export const leadership: readonly (readonly TeamMember[])[] = [
-  [{ name: "Pranathi Vemuri", role: "President" }],
-  [
-    { name: "Mayank Raaj Naidu", role: "Vice President" },
-    {
-      name: "Partheev Kouda",
-      role: "Vice President",
-      profile: {
-        photo: partheevKouda,
-        teaser:
-          "I enjoy getting things started, working on ideas and seeing them turn into something real.",
-        intro: [
-          "Hi!",
-          "I’m Partheev Kouda, a third-year undergraduate at Chaitanya Bharathi Institute of Technology (CBIT). My college journey has been about much more than academics. I've always felt that college is just as much about the experiences you have, the people you meet and the things you do along the way as it is about what you learn in a classroom.",
-          "Being involved in different student clubs and communities, and taking up responsibilities such as Joint Secretary, has given me the chance to work with different people, take on challenges and try things outside my comfort zone. Every experience has taught me something new, but one thing I've always believed in is taking ownership of whatever I choose to be a part of. I enjoy getting things started, working on ideas and seeing them turn into something real.",
-          "As the Vice President of CBIT FinFoundry, I'm looking forward to bringing the same enthusiasm and commitment to the club. I believe leadership isn't just about holding a position or being the person in charge. It's about taking initiative, working with people, recognising what they bring to the table and making sure everyone's efforts count. For me, being part of something is also about contributing to it and leaving it a little better than I found it.",
-          "Outside college and all the responsibilities that come with it, I enjoy meeting new people, exploring different interests, exchanging ideas and taking up experiences that challenge me. I'm always curious to try something new, and I think some of the best memories come from the most unexpected experiences, conversations and plans.",
-          "If there's one thing I believe in, it's that simply being present isn't enough. Whatever I choose to be a part of, I want to give it my best and make my time there count.",
-          "Anyway, that a little about me!",
-          "I'm Partheev Kouda, Vice President of CBIT FinFoundry, and I'm excited to be part of this journey and welcome you all to FinForge 2027!",
-          "Looking forward to a great experience together.",
-        ],
-      },
+/*
+ * The three groups only keep this file easy to order. Visitors see one plain list (`team`, below),
+ * with no headings or levels.
+ */
+export const officeHolders: readonly TeamMember[] = [
+  { name: "Pranathi Vemuri", role: "President" },
+  { name: "Mayank Raaj Naidu", role: "Vice President" },
+  {
+    name: "Partheev Kouda",
+    role: "Vice President",
+    profile: {
+      photo: partheevKouda,
+      teaser:
+        "I enjoy getting things started, working on ideas and seeing them turn into something real.",
+      intro: [
+        "Hi!",
+        "I’m Partheev Kouda, a third-year undergraduate at Chaitanya Bharathi Institute of Technology (CBIT). My college journey has been about much more than academics. I've always felt that college is just as much about the experiences you have, the people you meet and the things you do along the way as it is about what you learn in a classroom.",
+        "Being involved in different student clubs and communities, and taking up responsibilities such as Joint Secretary, has given me the chance to work with different people, take on challenges and try things outside my comfort zone. Every experience has taught me something new, but one thing I've always believed in is taking ownership of whatever I choose to be a part of. I enjoy getting things started, working on ideas and seeing them turn into something real.",
+        "As the Vice President of CBIT FinFoundry, I'm looking forward to bringing the same enthusiasm and commitment to the club. I believe leadership isn't just about holding a position or being the person in charge. It's about taking initiative, working with people, recognising what they bring to the table and making sure everyone's efforts count. For me, being part of something is also about contributing to it and leaving it a little better than I found it.",
+        "Outside college and all the responsibilities that come with it, I enjoy meeting new people, exploring different interests, exchanging ideas and taking up experiences that challenge me. I'm always curious to try something new, and I think some of the best memories come from the most unexpected experiences, conversations and plans.",
+        "If there's one thing I believe in, it's that simply being present isn't enough. Whatever I choose to be a part of, I want to give it my best and make my time there count.",
+        "Anyway, that a little about me!",
+        "I'm Partheev Kouda, Vice President of CBIT FinFoundry, and I'm excited to be part of this journey and welcome you all to FinForge 2027!",
+        "Looking forward to a great experience together.",
+      ],
     },
-  ],
-  [{ name: "Krisha Bukka", role: "General Secretary" }],
+  },
+  { name: "Krisha Bukka", role: "General Secretary" },
 ];
 
 export const teamHeads: readonly TeamMember[] = [
@@ -242,6 +243,9 @@ export const teamMembers: readonly TeamMember[] = [
   { name: "Aleti Uday", role: "OC" },
   { name: "Sriram", role: "OC" },
 ];
+
+/** Everyone, in the order the page shows them. */
+export const team: readonly TeamMember[] = [...officeHolders, ...teamHeads, ...teamMembers];
 
 /** "Pranathi Vemuri" -> "PV", "Y.V Meghashyam" -> "YM": first and last word. */
 export function initials(name: string): string {

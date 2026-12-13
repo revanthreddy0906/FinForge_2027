@@ -2,53 +2,14 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/home/footer";
 import { SiteNav } from "@/components/site-nav";
 import { MemberCard } from "@/components/team/member-card";
-import { Branch, Trunk } from "@/components/team/org-trace";
 import { event } from "@/config/event";
-import { leadership, teamHeads, teamMembers, type TeamMember } from "@/config/team";
+import { team } from "@/config/team";
 
 export const metadata: Metadata = {
   title: "Team · FinForge 2027",
-  description: `Meet the ${event.organiser} team organising ${event.name}: the office holders, team heads, members and organising committee.`,
+  description: `Meet the ${event.organiser} team organising ${event.name}.`,
   alternates: { canonical: "/team" },
 };
-
-/** Five to a row on large screens, where the trace lights one node per column. */
-const COLUMNS = 5;
-
-function Group({
-  id,
-  title,
-  members,
-  rank,
-}: {
-  id: string;
-  title: string;
-  members: readonly TeamMember[];
-  rank: "head" | "member";
-}) {
-  return (
-    <section aria-labelledby={id}>
-      <Trunk />
-      <h2
-        id={id}
-        className="py-md text-center font-display text-heading-2 text-balance text-text-display"
-      >
-        {title}
-      </h2>
-      <Trunk />
-      <div className="hidden lg:block">
-        <Branch columns={COLUMNS} />
-      </div>
-      <ul className="mt-lg grid grid-cols-2 gap-x-md gap-y-2xl sm:grid-cols-3 md:gap-x-lg lg:mt-0 lg:grid-cols-5">
-        {members.map((m) => (
-          <li key={m.name}>
-            <MemberCard member={m} rank={rank} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 export default function TeamPage() {
   return (
@@ -61,7 +22,7 @@ export default function TeamPage() {
       </a>
       <SiteNav />
       <main id="main" className="flex-1 px-gutter pt-2xl pb-4xl md:pt-3xl">
-        <div className="mx-auto flex max-w-content flex-col gap-xl">
+        <div className="mx-auto flex max-w-content flex-col gap-2xl md:gap-3xl">
           <header className="mx-auto flex max-w-[40rem] flex-col gap-md text-center">
             <h1 className="font-display text-heading-1 text-balance text-text-display">
               The team behind {event.name}
@@ -72,37 +33,13 @@ export default function TeamPage() {
             </p>
           </header>
 
-          <section aria-labelledby="leadership">
-            <h2 id="leadership" className="sr-only">
-              Leadership
-            </h2>
-            {leadership.map((row, i) => (
-              <div key={row[0]?.role} className={i === 0 ? "" : "mt-xl"}>
-                {i > 0 && <Trunk />}
-                <div
-                  className="mx-auto [--leader:11rem] md:[--leader:15rem]"
-                  style={{
-                    maxWidth: `calc(${String(row.length)} * var(--leader) + ${String(row.length - 1)} * var(--spacing-lg))`,
-                  }}
-                >
-                  <Branch columns={row.length} />
-                  <ul
-                    className="grid gap-x-lg"
-                    style={{ gridTemplateColumns: `repeat(${String(row.length)}, minmax(0, 1fr))` }}
-                  >
-                    {row.map((m) => (
-                      <li key={m.name}>
-                        <MemberCard member={m} rank="leader" />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+          <ul className="grid grid-cols-2 gap-x-md gap-y-2xl md:grid-cols-3 md:gap-x-lg lg:grid-cols-4">
+            {team.map((m) => (
+              <li key={m.name}>
+                <MemberCard member={m} />
+              </li>
             ))}
-          </section>
-
-          <Group id="team-heads" title="Team heads" members={teamHeads} rank="head" />
-          <Group id="team-members" title="Members and OC" members={teamMembers} rank="member" />
+          </ul>
         </div>
       </main>
       <Footer />
