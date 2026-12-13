@@ -19,7 +19,7 @@ describe("team config", () => {
     expect(officeHolders.map((m) => m.role)).toEqual([
       "President",
       "Vice President (Operations)",
-      "Vice President (Productions)",
+      "Vice President (Production)",
       "General Secretary",
     ]);
     expect(everyone).toEqual([...officeHolders, ...teamHeads, ...teamMembers]);

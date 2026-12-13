@@ -64,7 +64,7 @@ export const officeHolders: readonly TeamMember[] = [
   { name: "Mayank Raaj Naidu", role: "Vice President (Operations)" },
   {
     name: "Partheev Kouda",
-    role: "Vice President (Productions)",
+    role: "Vice President (Production)",
     profile: {
       photo: partheevKouda,
       teaser:
@@ -129,7 +129,7 @@ export const teamHeads: readonly TeamMember[] = [
   },
   {
     name: "Revanth Reddy Lingala",
-    role: "Head of Productions",
+    role: "Head of Production",
     profile: {
       photo: revanthReddy,
       teaser: "Finance pulls me in because it's where numbers meet human behaviour.",
