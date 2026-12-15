@@ -114,6 +114,7 @@ export const teamHeads: readonly TeamMember[] = [
         "I enjoy being around people, exchanging perspectives and discovering new ideas. I believe every individual brings something unique to a team, and the best experiences come from creating an environment where everyone has the freedom to contribute, collaborate and grow.",
         "Here’s to fresh ideas, great conversations, new experiences and an incredible journey ahead with FinFoundry",
       ],
+      linkedin: "https://www.linkedin.com/in/rahul-p-95458231b",
     },
   },
   {
