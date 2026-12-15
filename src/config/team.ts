@@ -268,7 +268,23 @@ export const teamMembers: readonly TeamMember[] = [
       ],
     },
   },
-  { name: "Rithvik Karthikeyan", role: "Incharge of Production", photo: rithvikKarthikeyan },
+  {
+    name: "Rithvik Karthikeyan",
+    role: "Incharge of Production",
+    photo: rithvikKarthikeyan,
+    profile: {
+      teaser:
+        "An extrovert by nature, I’d describe myself as ambitious, approachable and someone who enjoys bringing a little humour into everything I do.",
+      intro: [
+        "Hey! :)",
+        "I’m Rithvik Karthikeyan, a second-year Artificial Intelligence and Data Science undergraduate at CBIT, currently serving as the In-charge of Production.",
+        "While my academic journey revolves around technology, my interests extend beyond it. I have a keen interest in business, entrepreneurship and public administration, and I’m currently exploring the possibility of pursuing civil services through UPSC.",
+        "Having previously served as the External Affairs In-charge of a college club, I’ve had the opportunity to interact with diverse individuals, take on responsibilities and understand the importance of teamwork, leadership and communication.",
+        "An extrovert by nature, I’d describe myself as ambitious, approachable and someone who enjoys bringing a little humour into everything I do. I love travelling, exploring new places, meeting people and engaging in conversations about almost anything under the sun.",
+        "I’m always excited to work with new people, take on challenges and explore opportunities that push me beyond my comfort zone. I look forward to creating meaningful connections, sharing experiences and making some unforgettable memories along the way!",
+      ],
+    },
+  },
 ];
 
 /** Hidden for now. To show them again, add `...organisingCommittee` to the end of `team` below. */
