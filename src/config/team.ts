@@ -11,6 +11,7 @@ import partheevKouda from "@/assets/team/partheev-kouda.webp";
 import pranathiVemuri from "@/assets/team/pranathi-vemuri.webp";
 import rahulPathlavath from "@/assets/team/rahul-pathlavath.webp";
 import revanthReddy from "@/assets/team/revanth-reddy.webp";
+import rithvikKarthikeyan from "@/assets/team/rithvik-karthikeyan.webp";
 import saiPriya from "@/assets/team/sai-priya.webp";
 import shrenikOphir from "@/assets/team/shrenik-ophir.webp";
 
@@ -18,14 +19,14 @@ import shrenikOphir from "@/assets/team/shrenik-ophir.webp";
  * Everyone on /team, in display order. The order and titles follow the FinFoundry roster.
  *
  * To add someone's details: run `node scripts/team-photo.mjs` for the photo (put the
- * person on the same gold backdrop as the others first), import it above, then
- * fill in `photo`, `teaser` and `intro`. Until all three are there the card shows initials and
- * "Intro coming soon". Intros are each person's own words; the teaser is a sentence from the intro.
+ * person on the same gold backdrop as the others first), import it above and set `photo`. Without a
+ * photo the card shows initials. Add `profile` (teaser and intro) once the intro arrives; until then
+ * the card says "Intro coming soon". Intros are each person's own words; the teaser is a sentence
+ * from the intro.
  * Titles are written exactly as the club gave them, never guessed.
  */
 
 export interface TeamProfile {
-  photo: StaticImageData;
   teaser: string;
   /** One string per paragraph. */
   intro: readonly string[];
@@ -35,6 +36,7 @@ export interface TeamProfile {
 export interface TeamMember {
   name: string;
   role: string;
+  photo?: StaticImageData;
   profile?: TeamProfile;
 }
 
@@ -46,8 +48,8 @@ export const officeHolders: readonly TeamMember[] = [
   {
     name: "Pranathi Vemuri",
     role: "President",
+    photo: pranathiVemuri,
     profile: {
-      photo: pranathiVemuri,
       teaser:
         "I’m your most approachable point of contact for everything related to FinForge 2027.",
       intro: [
@@ -66,8 +68,8 @@ export const officeHolders: readonly TeamMember[] = [
   {
     name: "Partheev Kouda",
     role: "Vice President (Production)",
+    photo: partheevKouda,
     profile: {
-      photo: partheevKouda,
       teaser:
         "I love getting things started, throwing ideas around and staying with them until they turn into something real.",
       intro: [
@@ -84,8 +86,8 @@ export const officeHolders: readonly TeamMember[] = [
   {
     name: "Krisha Bukka",
     role: "General Secretary",
+    photo: krishaBukka,
     profile: {
-      photo: krishaBukka,
       teaser:
         "I believe every great idea starts somewhere, and sometimes all it takes is the right people, the right conversation and the courage to take that first step.",
       intro: [
@@ -101,8 +103,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Rahul Pathlavath",
     role: "Head of Media and Publicity",
+    photo: rahulPathlavath,
     profile: {
-      photo: rahulPathlavath,
       teaser: "I enjoy being around people, exchanging perspectives and discovering new ideas.",
       intro: [
         "Hey, I’m Rahul!",
@@ -117,8 +119,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Mohd Anas",
     role: "Head of Operations",
+    photo: mohdAnas,
     profile: {
-      photo: mohdAnas,
       teaser: "I thrive in environments where creativity meets execution.",
       intro: [
         "Hey, I’m Mohammed Anas! A third-year Civil Engineering undergraduate at CBIT, naturally drawn to challenges, unconventional ideas and anything that gives me an opportunity to create something meaningful. I’m a curious learner who enjoys exploring beyond the boundaries of my own field.",
@@ -131,8 +133,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Revanth Reddy Lingala",
     role: "Head of Production",
+    photo: revanthReddy,
     profile: {
-      photo: revanthReddy,
       teaser: "Finance pulls me in because it's where numbers meet human behaviour.",
       intro: [
         "Hi! :)",
@@ -150,8 +152,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Shrenik Ophir",
     role: "Head of Design",
+    photo: shrenikOphir,
     profile: {
-      photo: shrenikOphir,
       teaser: "Here's to good ideas, bold experiments and creating things worth remembering!",
       intro: [
         "Hey everyone! I'm Kathi Shrenik Ophir, a second-year AI and Data Science student at CBIT, a freelancer and someone who simply loves making things. Art was part of my life long before I thought of it as work, and it has since grown into two years of freelancing across paintings, illustrations, digital design, photo and video editing and even interiors. I also experiment with cinematography and content, because for me creativity is about spotting possibilities others might walk past, on a canvas, a screen or anywhere else.",
@@ -163,8 +165,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Y.V Meghashyam",
     role: "Head of Cinematography",
+    photo: meghashyam,
     profile: {
-      photo: meghashyam,
       teaser: "So if you have a story that needs capturing, come say hi. I’ll bring the camera.",
       intro: [
         "Hey there!",
@@ -176,13 +178,14 @@ export const teamHeads: readonly TeamMember[] = [
         "So if you have a story that needs capturing, come say hi. I’ll bring the camera.",
         "Y.V.Meghashyam\nCinematography Head",
       ],
+      linkedin: "https://www.linkedin.com/in/meghashyam-yenugutala-venkata-056456274",
     },
   },
   {
     name: "Sai Priya Reddy",
     role: "Head of Operations",
+    photo: saiPriya,
     profile: {
-      photo: saiPriya,
       teaser:
         "I consider myself proactive, adaptable, and enthusiastic about taking on new challenges.",
       intro: [
@@ -193,8 +196,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Harsha Mathi",
     role: "Head of Production",
+    photo: harshaMathi,
     profile: {
-      photo: harshaMathi,
       teaser:
         "I enjoy collaborating with people, taking initiative, and being actively involved in campus activities.",
       intro: [
@@ -205,8 +208,8 @@ export const teamHeads: readonly TeamMember[] = [
   {
     name: "Koushik Talla",
     role: "Head of Design",
+    photo: koushikTalla,
     profile: {
-      photo: koushikTalla,
       teaser: "I'm always looking for something new to learn or build.",
       intro: [
         "Hey! I'm Koushik, an AI & Data Science student with a curious mind and probably more interests than I know what to do with.",
@@ -224,8 +227,8 @@ export const teamMembers: readonly TeamMember[] = [
   {
     name: "Mohit Ango",
     role: "Incharge of Media and Publicity",
+    photo: mohitAngo,
     profile: {
-      photo: mohitAngo,
       teaser: "A little curiosity, a little chaos, and a rather ambitious appetite for life.",
       intro: [
         "A little curiosity, a little chaos, and a rather ambitious appetite for life. Hello!",
@@ -238,8 +241,8 @@ export const teamMembers: readonly TeamMember[] = [
   {
     name: "Monika Thatavarthi",
     role: "Incharge of Media and Publicity",
+    photo: monikaThatavarthi,
     profile: {
-      photo: monikaThatavarthi,
       teaser:
         "I'm someone who loves exploring new things, meeting people and learning through new experiences.",
       intro: [
@@ -253,8 +256,8 @@ export const teamMembers: readonly TeamMember[] = [
   {
     name: "Manaswini Katragadda",
     role: "Incharge of Operations",
+    photo: manaswiniKatragadda,
     profile: {
-      photo: manaswiniKatragadda,
       teaser:
         "I enjoy learning new concepts, exploring technology, solving problems, and working collaboratively with others.",
       intro: [
@@ -264,7 +267,7 @@ export const teamMembers: readonly TeamMember[] = [
       ],
     },
   },
-  { name: "Rithvik Karthikeyan", role: "Incharge of Production" },
+  { name: "Rithvik Karthikeyan", role: "Incharge of Production", photo: rithvikKarthikeyan },
 ];
 
 /** Hidden for now. To show them again, add `...organisingCommittee` to the end of `team` below. */

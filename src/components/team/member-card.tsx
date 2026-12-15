@@ -12,12 +12,12 @@ interface PortraitProps {
  * static files (unoptimized) and never use the host's image-resizing quota.
  */
 function Portrait({ member, className = "" }: PortraitProps) {
-  return member.profile ? (
+  return member.photo ? (
     <Image
       // Not the whole import: it also carries a blur preview that would be sent but never used.
-      src={member.profile.photo.src}
-      width={member.profile.photo.width}
-      height={member.profile.photo.height}
+      src={member.photo.src}
+      width={member.photo.width}
+      height={member.photo.height}
       alt=""
       unoptimized
       className={`w-full object-cover object-top ${className}`}

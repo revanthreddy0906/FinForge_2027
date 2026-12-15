@@ -42,6 +42,10 @@ describe("team config", () => {
     }
   });
 
+  it("gives everyone with an intro a photo too", () => {
+    for (const m of everyone) if (m.profile) expect(m.photo, m.name).toBeDefined();
+  });
+
   it("uses clean LinkedIn profile links, without tracking parameters", () => {
     for (const { name, profile } of everyone) {
       if (!profile?.linkedin) continue;
