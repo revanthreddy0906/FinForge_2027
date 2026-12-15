@@ -203,6 +203,7 @@ export const teamHeads: readonly TeamMember[] = [
       intro: [
         "I'm Harsha Mathi, a third-year B.Tech student pursuing Mechanical Engineering at CBIT. I enjoy collaborating with people, taking initiative, and being actively involved in campus activities. I thrive in team-oriented environments, value taking ownership of responsibilities, and see every opportunity as a chance to learn, contribute, and grow.",
       ],
+      linkedin: "https://www.linkedin.com/in/harsha-mathi-902917308",
     },
   },
   {
