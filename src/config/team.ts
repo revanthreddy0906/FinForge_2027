@@ -81,6 +81,7 @@ export const officeHolders: readonly TeamMember[] = [
         "That's what I hope FinForge gives you too. So don't just show up. Jump in, share your ideas, talk to someone you don't know yet, ask questions and try the thing you're unsure about. You might walk away with a new skill, a new friend or an idea worth chasing.",
         "I'm excited to welcome you all to FinForge 2027, and I can't wait to see what we create together!",
       ],
+      linkedin: "https://www.linkedin.com/in/partheev-kouda-7724aa3a2",
     },
   },
   {
