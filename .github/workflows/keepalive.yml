@@ -1,14 +1,17 @@
 name: Keep-alive
 
 # Free tiers go idle without traffic: Supabase pauses a project after 7 days without activity and
-# Upstash archives idle free databases. Every two days this pings both Supabase projects and the
-# Upstash Redis database with one read-only call each. Nothing is written and no data is returned.
+# Upstash archives idle free databases. Twice a day this pings both Supabase projects and the
+# Upstash Redis database. Every two days was too sparse: staging got pause warnings on 7 and
+# 21 Dec 2026 although every ping succeeded. No data is returned.
 # Run it by hand from the Actions tab with "Run workflow".
 
 on:
   schedule:
-    # 03:00 UTC (08:30 IST) on every odd day of the month, so never more than 2 days apart.
-    - cron: "0 3 */2 * *"
+    # 03:17 and 15:17 UTC (08:47 and 20:47 IST). GitHub delays scheduled runs by hours at busy
+    # times and sometimes drops them, so twice a day keeps a wide margin under Supabase's 7 days.
+    # The odd minute avoids the top-of-the-hour queue.
+    - cron: "17 3,15 * * *"
   workflow_dispatch:
 
 permissions: {}

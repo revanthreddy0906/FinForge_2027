@@ -317,8 +317,8 @@ Last updated: 2026-12-13
   `private.admin_allowlist`.
 - CSP: the console's QR code is a `data:` image, so `img-src` must allow `data:`.
 - Supabase free projects pause after a week of inactivity: the `Keep-alive` GitHub Actions workflow
-  pings both projects and Upstash every two days (since 29 Nov 2026). Upgrade before registration
-  opens if sponsors allow.
+  pings both projects and Upstash twice a day (every two days from 29 Nov, twice a day since
+  22 Dec 2026). Upgrade before registration opens if sponsors allow.
 
 - ESLint stays on v9: Next's bundled React, import and jsx-a11y plugins don't support ESLint 10 yet.
 - TypeScript stays on 5.x: typescript-eslint doesn't support TypeScript 7 yet.
