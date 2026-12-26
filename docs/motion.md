@@ -31,3 +31,15 @@ JS sets initial states only after hydration and only when in view below the fold
 
 All durations and easings read the `--duration-*` / `--ease-*` tokens (CSS) or `tokens.motion` (JS), so the
 reduced-motion overrides in `globals.css` apply everywhere.
+
+## Engagement pieces (`src/app/engagement.css`)
+
+| Moment         | Trigger            | What moves                                                             | Reduced motion          |
+| -------------- | ------------------ | ---------------------------------------------------------------------- | ----------------------- |
+| Alarm to vault | Page scroll (CSS)  | Three fixed backdrops cross-fade: lasers, circuit traces, sealed vault | Circuit traces only     |
+| Padlock closes | Finale in view     | Shackle `translateY`                                                   | Shown closed            |
+| Cost counter   | Every second       | Digit strips roll (`translateY`); can be paused                        | Digits change, no roll  |
+| Fraud stamp    | Payment flagged    | Scale 1.6 to 1 and fade                                                | Stamp appears           |
+| Tuner locks    | Slider moved       | Shackles open and close                                                | Change without moving   |
+| Vault dial     | Digit won          | Dial turns to the digit; the door swings open on the fifth             | Changes without turning |
+| Badge tilt     | Pointer over badge | 3D tilt, up to 9 degrees                                               | No tilt                 |
