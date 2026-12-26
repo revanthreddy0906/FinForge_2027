@@ -26,12 +26,26 @@ export interface TimelineEntry {
   readonly dateLabel: string;
 }
 
+export type HackathonPhase = "build" | "pitch" | "awards";
+
 export interface HackathonStage {
   readonly title: string;
   readonly description: string;
-  /** Clock time once confirmed (e.g. "7 AM"), otherwise null and the page shows "Time TBA". */
-  readonly time: string | null;
+  readonly phase: HackathonPhase;
+  /** The day it falls on (YYYY-MM-DD). */
+  readonly day: string;
+  /** Start time with the IST offset once confirmed, otherwise null and the page shows "Time TBA". */
+  readonly startsAt: string | null;
+  /** A single moment, such as a deadline: done as soon as it arrives, never "now". */
+  readonly moment?: true;
 }
+
+/**
+ * When the hackathon timer starts, with the IST offset, e.g. "2027-03-20T09:00:00+05:30". Setting
+ * it switches the home page counter to the real start and lets the timeline run live on the day.
+ * TODO: confirm the start time.
+ */
+const hackathonStartsAt = null as string | null;
 
 export const event = {
   name: "FinForge 2027",
@@ -136,58 +150,73 @@ export const event = {
     },
   ] satisfies readonly TimelineEntry[],
 
-  /**
-   * When the hackathon timer starts, with the IST offset, e.g. "2027-03-20T09:00:00+05:30".
-   * While null, the home page counter runs to the start of `startDate` instead.
-   * TODO: confirm the start time.
-   */
-  hackathonStartsAt: null as string | null,
+  hackathonStartsAt,
 
   /**
-   * The hackathon in order, from the final conference brochure (pages 8 and 9).
-   * TODO: every null time is unconfirmed; the page shows "Time TBA".
+   * The hackathon in order, from the final conference brochure (pages 8 and 9). On the day, the
+   * timeline marks stages done or happening now from these times alone.
+   * TODO: confirm every null time. The brochure gives only the 7 AM deadline.
    */
   hackathonStages: [
     {
       title: "Panel",
-      time: null,
       description:
         "There's no screening round. Your team is placed at random in one of four panels.",
+      phase: "build",
+      day: "2027-03-20",
+      startsAt: null,
+      moment: true,
     },
     {
       title: "Timer starts",
-      time: null,
       description: "Your clock starts the moment your team gets its problem statement.",
+      phase: "build",
+      day: "2027-03-20",
+      startsAt: hackathonStartsAt,
+      moment: true,
     },
     {
       title: "Build",
-      time: null,
       description: "Design, code and test your solution through the day and night.",
+      phase: "build",
+      day: "2027-03-20",
+      startsAt: hackathonStartsAt,
     },
     {
       title: "Submit",
-      time: "7 AM",
       description: "Hand in your project by 7 AM sharp.",
+      phase: "build",
+      day: "2027-03-21",
+      startsAt: "2027-03-21T07:00:00+05:30",
+      moment: true,
     },
     {
       title: "Judges join",
-      time: null,
       description: "The expert judges for your panel arrive to see what you've built.",
+      phase: "pitch",
+      day: "2027-03-21",
+      startsAt: null,
     },
     {
       title: "Pitch",
-      time: null,
       description: "You get 5 minutes to present, then 5 minutes of questions from the judges.",
+      phase: "pitch",
+      day: "2027-03-21",
+      startsAt: null,
     },
     {
       title: "Awards",
-      time: null,
       description: "Four winning teams take ₹50,000 each, and four runners-up take ₹25,000 each.",
+      phase: "awards",
+      day: "2027-03-21",
+      startsAt: null,
     },
     {
       title: "Networking",
-      time: null,
       description: "Meet people from the industry and talk about what you made.",
+      phase: "awards",
+      day: "2027-03-21",
+      startsAt: null,
     },
   ] satisfies readonly HackathonStage[],
 } as const;

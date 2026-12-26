@@ -303,12 +303,6 @@
   }
 }
 
-@keyframes draw-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-
 @keyframes vault-spin {
   to {
     transform: rotate(360deg);
@@ -472,6 +466,27 @@
   }
 }
 
+@keyframes reel-turn {
+  from {
+    transform: translateY(calc((var(--before) - 1) * var(--cell)));
+  }
+}
+
+@keyframes pulse-run {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
 @layer components {
   .hero-rise,
   .hero-lift,
@@ -504,6 +519,103 @@
     animation: rise var(--duration-base) var(--ease-in-out) both;
   }
 
+  /*
+   * Hero counter: a vault's combination lock (src/components/home/countdown.tsx). Each reel is a
+   * strip of digits behind a window that also shows a sliver of the digits on either side.
+   */
+  .lock {
+    --cell: 2.25rem;
+    --window: 4rem;
+  }
+
+  .reel {
+    height: var(--window);
+  }
+
+  .reel-strip {
+    position: absolute;
+    inset-inline: 0;
+    top: calc((var(--window) - var(--cell)) / 2 - var(--before) * var(--cell));
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: var(--cell);
+    text-align: center;
+    white-space: pre;
+  }
+
+  .reel-roll {
+    animation: reel-turn var(--duration-base) var(--ease-out-expo) both;
+  }
+
+  /* Reels land one after another, left to right; the last lands within 2s (SPIN_SECONDS). */
+  .reel-spin {
+    animation: reel-turn calc(900ms + var(--i) * 140ms) var(--ease-out-quart) both;
+  }
+
+  /* The drum's curve: digits darken towards the top and bottom of the window. */
+  .reel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      var(--color-bg-deep) 4%,
+      transparent 34%,
+      transparent 66%,
+      var(--color-bg-deep) 96%
+    );
+  }
+
+  /* Index marks on both sides of the case, where a real lock lines up its numbers. */
+  .lock-case::before,
+  .lock-case::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - 4px);
+    border-block: 4px solid transparent;
+  }
+
+  .lock-case::before {
+    left: 0;
+    border-left: 5px solid var(--color-bg-accent);
+  }
+
+  .lock-case::after {
+    right: 0;
+    border-right: 5px solid var(--color-bg-accent);
+  }
+
+  /* The circuit trace that wires the four cases together, and the pulse that runs along it. */
+  .lock-trace,
+  .lock-pulse {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--window) / 2);
+  }
+
+  .lock-trace {
+    height: 1px;
+    background-color: var(--color-decor-circuit);
+  }
+
+  .lock-pulse {
+    margin-top: -2.5px;
+    animation: pulse-run 900ms var(--ease-in-out) both;
+  }
+
+  @media (width >= 48rem) {
+    .lock {
+      --cell: 3.5rem;
+      --window: 6rem;
+    }
+
+    .reel-strip {
+      font-size: 3.25rem;
+    }
+  }
+
   /* Timeline stage: the native disclosure opens at once and its text rises into place. */
   .stage[open] > .stage-body {
     animation: rise var(--duration-base) var(--ease-out-expo) both;
@@ -511,6 +623,11 @@
 
   .stage > summary::-webkit-details-marker {
     display: none;
+  }
+
+  /* Timeline phases: a signal runs from the lit phase towards the next one. */
+  .phase-signal {
+    animation: pulse-run 2.4s var(--ease-in-out) infinite;
   }
 
   /* Team intro: the panel rises over a fading backdrop, and the page behind stops scrolling. */
@@ -777,17 +894,6 @@
     animation-delay: calc(var(--i, 0) * -600ms);
   }
 
-  /* Timeline rail draws with scroll where the browser supports scroll-driven animations. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .timeline-rail {
-        animation: draw-y linear both;
-        animation-timeline: view();
-        animation-range: entry 20% cover 60%;
-      }
-    }
-  }
-
   /* Reduced motion: anything that travelled now only fades (no wipe, rotation or scale). */
   @media (prefers-reduced-motion: reduce) {
     .hero-wipe,
@@ -816,6 +922,17 @@
     }
 
     .vault-coin {
+      display: none;
+    }
+
+    /* Counter: digits change in place. */
+    .reel-roll,
+    .reel-spin {
+      animation: none;
+    }
+
+    .lock-pulse,
+    .phase-signal {
       display: none;
     }
 

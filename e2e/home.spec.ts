@@ -7,7 +7,9 @@ const digits = async (page: Page) =>
     await page
       .getByRole("timer")
       .locator("[data-unit]")
-      .evaluateAll((els) => els.map((el) => [el.getAttribute("data-unit"), el.textContent])),
+      .evaluateAll((els) =>
+        els.map((el) => [el.getAttribute("data-unit"), el.getAttribute("data-value")]),
+      ),
   ) as Record<string, string>;
 
 const stage = (page: Page, title: string) =>
@@ -18,11 +20,12 @@ test.describe("live counter", () => {
     await page.clock.install({ time: new Date("2026-12-26T12:00:00+05:30") });
     await page.goto("/");
     const timer = page.getByRole("timer", { name: "Time until 20 March 2027" });
-    await expect(timer.locator("[data-unit=days]")).toHaveText("83");
+    await expect(timer.locator("[data-unit=days]")).toHaveAttribute("data-value", "83");
+    await page.clock.runFor(3000);
     await page.clock.pauseAt(new Date("2026-12-26T12:01:00+05:30"));
     await expect
       .poll(() => digits(page))
-      .toEqual({ days: "83", hours: "11", minutes: "59", seconds: "00" });
+      .toEqual({ days: "83", hours: "11", minutes: "59", seconds: "0" });
     await page.clock.runFor(1000);
     await expect
       .poll(() => digits(page))
@@ -30,23 +33,40 @@ test.describe("live counter", () => {
     await expect(timer.getByText("83 days and 11 hours")).toBeAttached();
   });
 
-  test("switches to Happening now at zero, then goes away", async ({ page }) => {
+  test("runs to the next confirmed time during the event, then goes away", async ({ page }) => {
     await page.clock.install({ time: new Date("2027-03-19T23:59:50+05:30") });
     await page.goto("/");
-    await expect(page.getByRole("timer")).toBeVisible();
+    const hero = page.getByRole("region", { name: /FinForge/ }).first();
+    await expect(hero.getByRole("timer", { name: "Time until 20 March 2027" })).toBeVisible();
     await page.clock.runFor(11_000);
-    await expect(page.getByText("Happening now")).toBeVisible();
-    await expect(page.getByRole("timer")).toHaveCount(0);
+    await expect(hero.getByText("Happening now")).toBeVisible();
+    await expect(hero.getByRole("timer", { name: "Time until Submit at 7 AM" })).toBeVisible();
+
+    await page.clock.setFixedTime(new Date("2027-03-21T07:00:00+05:30"));
+    await page.clock.runFor(1000);
+    await expect(hero.getByRole("timer")).toHaveCount(0);
+    await expect(hero.getByText("Happening now")).toBeVisible();
+
     await page.clock.setFixedTime(new Date("2027-03-22T00:00:01+05:30"));
     await page.clock.runFor(1000);
-    await expect(page.getByText("Happening now")).toHaveCount(0);
+    await expect(hero.getByText("Happening now")).toHaveCount(0);
+  });
+
+  test("shows the time at once, without rolling, when motion is reduced", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install({ time: new Date("2026-12-26T12:00:00+05:30") });
+    await page.goto("/");
+    const strip = page.locator(".reel-strip").first();
+    await expect(strip).toBeAttached();
+    expect(await strip.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    await expect(page.locator(".lock-pulse")).toBeHidden();
   });
 });
 
 test.describe("timeline", () => {
   test("opens one stage at a time by pointer and keyboard", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("details.stage")).toHaveCount(8);
+    await expect(page.locator("details.stage")).toHaveCount(10);
     await expect(stage(page, "Panel")).toHaveAttribute("open");
 
     await stage(page, "Submit").locator("summary").click();
@@ -67,6 +87,30 @@ test.describe("timeline", () => {
     await expect(timeline.getByText("Date TBA")).toHaveCount(2);
     await expect(timeline.getByText("Time TBA")).toHaveCount(7);
     await expect(stage(page, "Submit").getByText("7 AM", { exact: true })).toBeVisible();
+    await expect(timeline.locator("[aria-current=step]")).toHaveCount(
+      // The end-to-end build runs with registration open.
+      2,
+    );
+  });
+
+  test("ticks stages off on the day, from confirmed times only", async ({ page }) => {
+    await page.clock.install({ time: new Date("2027-03-20T12:00:00+05:30") });
+    await page.goto("/");
+    const timeline = page.locator("#timeline");
+    const done = timeline.locator("details[data-status=past]");
+    await expect(timeline.getByText("Next: Submit at 7 AM")).toBeVisible();
+    // Only the two registration steps are over: the timer's start time isn't confirmed.
+    await expect(done).toHaveCount(2);
+    await expect(timeline.locator("details[data-status=now]")).toHaveCount(0);
+
+    await page.clock.setFixedTime(new Date("2027-03-21T07:00:00+05:30"));
+    await page.clock.runFor(1000);
+    await expect(done).toHaveCount(6);
+    await expect(stage(page, "Submit")).toHaveAttribute("data-status", "past");
+    await expect(stage(page, "Pitch")).toHaveAttribute("data-status", "upcoming");
+    // The next stage to come is the one left open.
+    await expect(stage(page, "Judges join")).toHaveAttribute("open");
+    await expect(timeline.locator("details[data-status=now]")).toHaveCount(0);
   });
 });
 
@@ -87,7 +131,7 @@ test("home page has no console errors, layout shift, overflow or accessibility i
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto("/");
-  await expect(page.getByRole("timer").locator("[data-unit=days]")).not.toBeEmpty();
+  await expect(page.getByRole("timer").locator("[data-unit=days]")).toHaveAttribute("data-value");
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => (window as unknown as { cls: number }).cls)).toBeLessThan(0.1);
   expect(

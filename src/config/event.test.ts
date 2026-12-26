@@ -34,8 +34,16 @@ describe("event config", () => {
       expect(entry.dateLabel).toBe("Date TBA");
     }
     expect(event.hackathonStartsAt).toBeNull();
-    const timed = event.hackathonStages.filter((s) => s.time !== null).map((s) => s.title);
+    const timed = event.hackathonStages.filter((s) => s.startsAt !== null).map((s) => s.title);
     expect(timed).toEqual(["Submit"]);
+  });
+
+  it("keeps the hackathon stages in order, on the event days", () => {
+    const days = event.hackathonStages.map((s) => s.day);
+    expect(days).toEqual([...days].sort());
+    expect(new Set(days)).toEqual(new Set([event.startDate, event.endDate]));
+    const times = event.hackathonStages.flatMap((s) => s.startsAt ?? []).map((t) => Date.parse(t));
+    expect(times).toEqual([...times].sort((a, b) => a - b));
   });
 
   it("quotes the configured prizes in the awards stage", () => {
