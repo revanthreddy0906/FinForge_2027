@@ -26,6 +26,13 @@ export interface TimelineEntry {
   readonly dateLabel: string;
 }
 
+export interface HackathonStage {
+  readonly title: string;
+  readonly description: string;
+  /** Clock time once confirmed (e.g. "7 AM"), otherwise null and the page shows "Time TBA". */
+  readonly time: string | null;
+}
+
 export const event = {
   name: "FinForge 2027",
   organiser: "CBIT FinFoundry",
@@ -89,7 +96,7 @@ export const event = {
   /** Judging criteria, in the order the event document lists them. */
   judgingCriteria: ["Financial impact", "Technical rigor", "Responsible AI", "Deployability"],
 
-  // TODO: tracks and problem statements (to be released; revealed minutes before the timer starts).
+  // TODO: tracks and problem statements (to be released; revealed when the timer starts).
   tracks: null as null | readonly { title: string; description: string }[],
 
   // TODO: sponsors.
@@ -113,6 +120,7 @@ export const event = {
 
   instagram: { handle: "cbit_finfoundry", url: "https://www.instagram.com/cbit_finfoundry/" },
 
+  /** Steps before the event. The hackathon itself is `hackathonStages`. */
   timeline: [
     {
       title: "Registrations open",
@@ -126,20 +134,62 @@ export const event = {
       date: null,
       dateLabel: "Date TBA",
     },
-    {
-      title: "The hackathon",
-      description:
-        "Two days at Jubilee Hills Convention Centre, Hyderabad, with a 24-hour build at the centre.",
-      date: "2027-03-20",
-      dateLabel: "20–21 March 2027",
-    },
-    {
-      title: "Results",
-      description: "Winners announced and prizes awarded.",
-      date: null,
-      dateLabel: "Date TBA",
-    },
   ] satisfies readonly TimelineEntry[],
+
+  /**
+   * When the hackathon timer starts, with the IST offset, e.g. "2027-03-20T09:00:00+05:30".
+   * While null, the home page counter runs to the start of `startDate` instead.
+   * TODO: confirm the start time.
+   */
+  hackathonStartsAt: null as string | null,
+
+  /**
+   * The hackathon in order, from the final conference brochure (pages 8 and 9).
+   * TODO: every null time is unconfirmed; the page shows "Time TBA".
+   */
+  hackathonStages: [
+    {
+      title: "Panel",
+      time: null,
+      description:
+        "There's no screening round. Your team is placed at random in one of four panels.",
+    },
+    {
+      title: "Timer starts",
+      time: null,
+      description: "Your clock starts the moment your team gets its problem statement.",
+    },
+    {
+      title: "Build",
+      time: null,
+      description: "Design, code and test your solution through the day and night.",
+    },
+    {
+      title: "Submit",
+      time: "7 AM",
+      description: "Hand in your project by 7 AM sharp.",
+    },
+    {
+      title: "Judges join",
+      time: null,
+      description: "The expert judges for your panel arrive to see what you've built.",
+    },
+    {
+      title: "Pitch",
+      time: null,
+      description: "You get 5 minutes to present, then 5 minutes of questions from the judges.",
+    },
+    {
+      title: "Awards",
+      time: null,
+      description: "Four winning teams take ₹50,000 each, and four runners-up take ₹25,000 each.",
+    },
+    {
+      title: "Networking",
+      time: null,
+      description: "Meet people from the industry and talk about what you made.",
+    },
+  ] satisfies readonly HackathonStage[],
 } as const;
 
 export const venueLabel = `${event.venue.name}, ${event.venue.city}`;

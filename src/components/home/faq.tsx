@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "When do we get the problem statements?",
-    a: "Minutes before the timer starts. Come prepared on how fraud works, how it's detected, what makes a strong solution, and the financial and regulatory context.",
+    a: "On event day, and your timer starts when you get yours. Come prepared on how fraud works, how it's detected, what makes a strong solution, and the financial and regulatory context.",
   },
   {
     q: "How are projects judged?",

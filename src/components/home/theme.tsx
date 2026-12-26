@@ -113,8 +113,8 @@ export function Theme() {
         <div className="flex max-w-[45rem] flex-col gap-sm" data-reveal>
           <h3 className="font-display text-heading-3 text-text-display">Come prepared</h3>
           <p className="text-body text-text-secondary">
-            Problem statements are revealed minutes before the timer starts. Arrive fluent in these
-            four areas.
+            The timer starts when your team gets its problem statement. Arrive fluent in these four
+            areas.
           </p>
         </div>
         <div className="grid gap-lg md:grid-cols-2">

@@ -1,6 +1,18 @@
 # Project status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-26
+
+## On branch `claude/project-thread-p5p68n`, not live: counter and clickable timeline
+
+- Hero counter (`src/components/home/countdown.tsx`) runs from the visitor's clock to 00:00 IST on
+  20 March 2027. Set `hackathonStartsAt` in `src/config/event.ts` to count to the real start. It reads
+  "Happening now" during the event and disappears afterwards.
+- The timeline ends in eight hackathon stages (`hackathonStages` in the config) that open on tap,
+  using native `<details>`, so they need no JavaScript.
+- Waiting on organizers: timer start, check-in, pitch and awards times, registration dates. Unknown
+  times show "Time TBA".
+- Open question: the brochure puts teams in panels at random, while `/statements` (ADR-0005) has
+  teams rank the statements. The timeline mentions only the random panel.
 
 ## Live: team page (`/team`, on main since 13 Dec 2026)
 

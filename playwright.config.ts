@@ -47,12 +47,12 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      testMatch: /(register-form|security-headers|admin-login|statements-page|team)\.spec\.ts/,
+      testMatch: /(register-form|security-headers|admin-login|statements-page|team|home)\.spec\.ts/,
       use: { ...desktop, baseURL: `http://localhost:${String(NO_DB_PORT)}` },
     },
     {
       name: "mobile",
-      testMatch: /(register-form|security-headers|admin-login|statements-page|team)\.spec\.ts/,
+      testMatch: /(register-form|security-headers|admin-login|statements-page|team|home)\.spec\.ts/,
       use: { ...mobile, baseURL: `http://localhost:${String(NO_DB_PORT)}` },
     },
     ...(hasStaging

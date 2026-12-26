@@ -1,30 +1,27 @@
-import { cacheLife } from "next/cache";
-import { event, type TimelineEntry } from "@/config/event";
-import { TimelineItem, type TimelineStatus } from "../ui/timeline-item";
+import { event, venueLabel, type TimelineEntry } from "@/config/event";
+import { todayInIndia } from "@/lib/server/today";
 import { SectionHeader } from "../ui/section-header";
+import { TimelineItem, type TimelineStatus } from "../ui/timeline-item";
+import { HackathonStages } from "./hackathon-stages";
 import { Section } from "./section";
 
-/**
- * Status from real dates only. The next dated step still to come is highlighted, so the
- * hackathon stays the highlighted step until its day; with no dates at all, the hackathon is.
- */
-function statusOf(entry: TimelineEntry, index: number, today: string): TimelineStatus {
-  if (entry.date && entry.date < today) return "past";
-  const anyDated = event.timeline.some((e) => e.date !== null);
-  const next = event.timeline.findIndex((e) => e.date !== null && e.date >= today);
-  return index === (anyDated ? next : 2) ? "current" : "upcoming";
+/** Lit: the next registration step with a real date, or the hackathon when there is none. */
+function nextStep(today: string): TimelineEntry | undefined {
+  return event.timeline.find((e: TimelineEntry) => e.date !== null && e.date >= today);
 }
 
-/** Today's date (UTC), re-evaluated hourly so past steps flip without a redeploy. */
-// eslint-disable-next-line @typescript-eslint/require-await -- "use cache" functions must be async
-async function today(): Promise<string> {
-  "use cache";
-  cacheLife("hours");
-  return new Date().toISOString().slice(0, 10);
+function stepStatus(entry: TimelineEntry, today: string): TimelineStatus {
+  if (entry.date !== null && entry.date < today) return "past";
+  return entry === nextStep(today) ? "current" : "upcoming";
+}
+
+function hackathonStatus(today: string): TimelineStatus {
+  if (event.endDate !== null && event.endDate < today) return "past";
+  return nextStep(today) ? "upcoming" : "current";
 }
 
 export async function Timeline() {
-  const date = await today();
+  const today = await todayInIndia();
   return (
     <Section id="timeline" labelledBy="timeline-title">
       <div className="grid gap-2xl lg:grid-cols-[1fr_1.2fr] lg:gap-3xl">
@@ -32,7 +29,7 @@ export async function Timeline() {
           id="timeline-title"
           index="03"
           eyebrow="Timeline"
-          title="From sign-up to demo day"
+          title="From registration to awards"
           description={
             <>
               The hackathon runs {event.dateLabel}. Registration dates are announced soon. Follow{" "}
@@ -54,16 +51,25 @@ export async function Timeline() {
             aria-hidden="true"
             className="timeline-rail absolute top-2 bottom-xl left-[calc(0.5rem-0.5px)] w-px origin-top bg-decor-circuit/60"
           />
-          {event.timeline.map((entry, i) => (
+          {event.timeline.map((entry) => (
             <TimelineItem
               key={entry.title}
               title={entry.title}
               description={entry.description}
               dateLabel={entry.dateLabel}
               dateTime={entry.date}
-              status={statusOf(entry, i, date)}
+              status={stepStatus(entry, today)}
             />
           ))}
+          <TimelineItem
+            title={`The ${String(event.hackathonHours)}-hour hackathon`}
+            description={`At ${venueLabel}. Open a stage to see what happens.`}
+            dateLabel={event.dateLabel}
+            dateTime={event.startDate}
+            status={hackathonStatus(today)}
+          >
+            <HackathonStages />
+          </TimelineItem>
         </ol>
       </div>
     </Section>

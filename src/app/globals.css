@@ -504,6 +504,15 @@
     animation: rise var(--duration-base) var(--ease-in-out) both;
   }
 
+  /* Timeline stage: the native disclosure opens at once and its text rises into place. */
+  .stage[open] > .stage-body {
+    animation: rise var(--duration-base) var(--ease-out-expo) both;
+  }
+
+  .stage > summary::-webkit-details-marker {
+    display: none;
+  }
+
   /* Team intro: the panel rises over a fading backdrop, and the page behind stops scrolling. */
   .intro-dialog[open] {
     animation: rise var(--duration-base) var(--ease-out-expo) both;

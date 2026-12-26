@@ -1,11 +1,14 @@
 import type { CSSProperties } from "react";
 import { event, teamSizeLabel, venueLabel } from "@/config/event";
+import { countdownWindow } from "@/lib/countdown";
+import { todayInIndia } from "@/lib/server/today";
 import { BinaryRain } from "../brand/binary-rain";
 import { LockIcon } from "../brand/lock-icon";
 import { BrandTagline, LogoLockup } from "../brand/logo";
 import { NodeDot } from "../brand/node-dot";
 import { Badge } from "../ui/badge";
 import { ButtonLink } from "../ui/button";
+import { Countdown } from "./countdown";
 
 const statusBadge = {
   "coming-soon": { tone: "neutral", label: "Registration opens soon" },
@@ -20,7 +23,11 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
  * the HTML from the start; CSS staggers it in (transform and opacity only), and the lockup's
  * own shackle lift and circuit reveal run inside the SVG.
  */
-export function Hero() {
+export async function Hero() {
+  const today = await todayInIndia();
+  // Left out on the server once the event is over, so nothing collapses in the browser.
+  const countdown =
+    event.endDate !== null && today <= event.endDate ? countdownWindow(event) : null;
   const badge = statusBadge[event.registration];
   const facts = [
     ["When", event.dateLabel],
@@ -69,9 +76,14 @@ export function Hero() {
             </div>
           ))}
         </dl>
+        {countdown && (
+          <div className="hero-rise w-full" style={i(5)}>
+            <Countdown {...countdown} />
+          </div>
+        )}
         <div
           className="hero-rise flex w-full flex-col justify-center gap-sm sm:w-auto sm:flex-row sm:flex-wrap"
-          style={i(5)}
+          style={i(6)}
         >
           {event.registration !== "closed" ? (
             <ButtonLink

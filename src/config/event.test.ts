@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { formatINR } from "@/lib/format-inr";
 import { eligibilityLabel, event, prizePerStatement, teamSizeLabel, venueLabel } from "./event";
 
 describe("event config", () => {
@@ -27,11 +28,19 @@ describe("event config", () => {
     expect(event.endDate).toBe("2027-03-21");
   });
 
-  it("only dates timeline steps the event document dates", () => {
-    const dated = event.timeline.filter((e) => e.date !== null).map((e) => e.title);
-    expect(dated).toEqual(["The hackathon"]);
+  it("never shows a guessed date or time", () => {
     for (const entry of event.timeline) {
-      if (entry.date === null) expect(entry.dateLabel).toBe("Date TBA");
+      expect(entry.date).toBeNull();
+      expect(entry.dateLabel).toBe("Date TBA");
     }
+    expect(event.hackathonStartsAt).toBeNull();
+    const timed = event.hackathonStages.filter((s) => s.time !== null).map((s) => s.title);
+    expect(timed).toEqual(["Submit"]);
+  });
+
+  it("quotes the configured prizes in the awards stage", () => {
+    const awards = event.hackathonStages.find((s) => s.title === "Awards");
+    expect(awards?.description).toContain(formatINR(event.statementPrizes.winnerRupees));
+    expect(awards?.description).toContain(formatINR(event.statementPrizes.runnerUpRupees));
   });
 });

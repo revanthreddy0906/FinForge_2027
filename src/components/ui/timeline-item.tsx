@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type TimelineStatus = "past" | "current" | "upcoming";
 
 interface TimelineItemProps {
@@ -6,6 +8,8 @@ interface TimelineItemProps {
   dateLabel: string;
   dateTime?: string | null;
   status: TimelineStatus;
+  /** Extra content under the description, such as the hackathon's stages. */
+  children?: ReactNode;
 }
 
 const markers = new Map<TimelineStatus, string>([
@@ -21,10 +25,11 @@ export function TimelineItem({
   dateLabel,
   dateTime,
   status,
+  children,
 }: TimelineItemProps) {
   return (
     <li
-      className="timeline-item relative grid grid-cols-[1rem_1fr] gap-lg pb-xl"
+      className="timeline-item relative grid grid-cols-[1rem_minmax(0,1fr)] gap-lg pb-xl"
       aria-current={status === "current" ? "step" : undefined}
     >
       <span aria-hidden="true" className="relative flex justify-center pt-1">
@@ -40,6 +45,7 @@ export function TimelineItem({
         </p>
         <h3 className="font-display text-heading-3 text-text-display">{title}</h3>
         <p className="text-body text-text-secondary">{description}</p>
+        {children}
       </div>
     </li>
   );
