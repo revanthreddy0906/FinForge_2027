@@ -1,4 +1,5 @@
 import { About } from "@/components/home/about";
+import { CaseSection } from "@/components/home/case-section";
 import { Faq } from "@/components/home/faq";
 import { Footer } from "@/components/home/footer";
 import { Hero } from "@/components/home/hero";
@@ -7,6 +8,8 @@ import { Sponsors } from "@/components/home/sponsors";
 import { Theme } from "@/components/home/theme";
 import { Timeline } from "@/components/home/timeline";
 import { SiteNav } from "@/components/site-nav";
+import { WorldBackdrop } from "@/components/world/backdrop";
+import { Finale } from "@/components/world/finale";
 
 export default function Home() {
   return (
@@ -18,14 +21,17 @@ export default function Home() {
         Skip to content
       </a>
       <SiteNav />
+      <WorldBackdrop />
       <main id="main" className="flex-1">
         <Hero />
+        <CaseSection />
         <About />
         <Theme />
         <Timeline />
         <Prizes />
         <Sponsors />
         <Faq />
+        <Finale />
       </main>
       <Footer />
     </>

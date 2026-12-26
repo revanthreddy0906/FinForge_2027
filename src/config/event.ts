@@ -118,6 +118,24 @@ export const event = {
   // TODO: sponsors.
   sponsors: [] as readonly { name: string; url: string }[],
 
+  /**
+   * What an open sponsor slot shows. The first three restate what the page already says about the
+   * event. TODO: confirm every offer with whoever runs sponsorship before this goes live, above all
+   * internships, which nobody has promised yet.
+   */
+  partnerSlots: [
+    { title: "Prizes and credits", body: "Put your API credits or prizes in builders' hands." },
+    { title: "Mentors and judges", body: "Send people from your team to guide and judge." },
+    { title: "Talks", body: "Speak to student engineers from 50 colleges." },
+    { title: "Internships", body: "List your openings here for every team to see." },
+  ],
+
+  /**
+   * "Tell me when registration opens" on /register. TODO: stays off until the club confirms it may
+   * collect emails and who looks after the list. While off, the box is shown but can't be used.
+   */
+  launchAlerts: false as boolean,
+
   /** Organizer contacts from the event document, in the order they should appear. */
   contacts: [
     {
