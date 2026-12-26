@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 const NO_DB_PORT = 3100;
 const DB_PORT = 3101;
+const VAULT_PORT = 3102;
+const VAULT_STUB_PORT = 3198;
 
 /** Shared by both servers: registration forced open, Cloudflare's always-pass Turnstile keys. */
 const baseEnv = {
@@ -32,10 +34,11 @@ const desktop = devices["Desktop Chrome"];
 const mobile = { ...devices["Pixel 7"], viewport: { width: 360, height: 780 } };
 
 /**
- * One production build, two servers:
+ * One production build, several servers:
  * - port 3100 has no database, for page, validation, error-recovery and rate-limit tests;
  * - port 3101 uses the STAGING database (never production) for the real registration flow.
- *   It only starts when E2E_SUPABASE_URL and E2E_SUPABASE_SECRET_KEY are set.
+ *   It only starts when E2E_SUPABASE_URL and E2E_SUPABASE_SECRET_KEY are set;
+ * - port 3102 uses a local stand-in for the vault's database (e2e/vault-stub.mjs).
  */
 export default defineConfig({
   testDir: "./e2e",
@@ -54,6 +57,16 @@ export default defineConfig({
       name: "mobile",
       testMatch: /(register-form|security-headers|admin-login|statements-page|team|home)\.spec\.ts/,
       use: { ...mobile, baseURL: `http://localhost:${String(NO_DB_PORT)}` },
+    },
+    {
+      name: "desktop-engagement",
+      testMatch: /(engagement|vault)\.spec\.ts/,
+      use: { ...desktop, baseURL: `http://localhost:${String(VAULT_PORT)}` },
+    },
+    {
+      name: "mobile-engagement",
+      testMatch: /(engagement|vault)\.spec\.ts/,
+      use: { ...mobile, baseURL: `http://localhost:${String(VAULT_PORT)}` },
     },
     ...(hasStaging
       ? [
@@ -94,6 +107,24 @@ export default defineConfig({
         SUPABASE_URL: "http://127.0.0.1:9/no-database",
         SUPABASE_SECRET_KEY: "e2e-no-database-configured",
         SUPABASE_PUBLISHABLE_KEY: "e2e-no-database-publishable",
+      },
+    },
+    {
+      command: "node e2e/vault-stub.mjs",
+      url: `http://127.0.0.1:${String(VAULT_STUB_PORT)}/health`,
+      reuseExistingServer: !process.env.CI,
+      env: { VAULT_STUB_PORT: String(VAULT_STUB_PORT) },
+    },
+    {
+      command: `npx next start -p ${String(VAULT_PORT)}`,
+      port: VAULT_PORT,
+      timeout: 60_000,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        ...baseEnv,
+        SUPABASE_URL: `http://127.0.0.1:${String(VAULT_STUB_PORT)}`,
+        SUPABASE_SECRET_KEY: "e2e-vault-stub-not-a-real-key",
+        SUPABASE_PUBLISHABLE_KEY: "not-a-real-key-stub",
       },
     },
     ...(hasStaging
