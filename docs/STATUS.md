@@ -29,7 +29,7 @@ Last updated: 2026-12-26
   Revanth's OK.
 - Placeholders: the vault prize, the case dates, both sample cases, the college list, the sponsor slot
   offers (internships aren't confirmed), email alerts.
-- Checks (26 Dec 2026, local build): 267 unit, 82 e2e with a stand-in vault database, 18 database
+- Checks (26 Dec 2026, local build): 267 unit, 83 e2e with a stand-in vault database, 18 database
   rules on staging, axe clean, no overflow at 360/1024/1280. Lighthouse mobile on home: 89-95, median
   94-95 (main measured 94 and 97 on the same machine), accessibility, best practices and SEO 100.
   `npm audit` has no high findings.
