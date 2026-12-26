@@ -19,12 +19,13 @@ import {
   ShieldArt,
   SparkleArt,
 } from "./heist-doodles";
+import { LaunchAlert } from "./launch-alert";
 import { VaultGame } from "./vault-game";
 import { WideOnly } from "./wide-only";
 
 /**
  * /register while registration is "coming soon": the Heist Board. The vault game sits in
- * the middle of a hand-drawn security scene. Wide screens (72rem+) spread the doodles into
+ * the middle of a hand-drawn security scene. Wide screens (80rem+) spread the doodles into
  * the margins; narrower ones hang a lighter set around the dial.
  */
 
@@ -69,14 +70,14 @@ function WideDoodles() {
   return (
     <div aria-hidden="true" className="heist-appear pointer-events-none absolute inset-0">
       <div className="relative mx-auto h-full max-w-[90rem]">
-        <CameraArt className="heist-bob absolute top-[4.5rem] left-[7%] w-52" />
-        <CameraCone className="absolute top-[10.5rem] left-[19.5%] w-60 opacity-80" />
-        <Note className="top-[13rem] left-[6%] -rotate-6 text-heading-4 text-text-accent">
+        <CameraArt className="heist-bob absolute top-[4.5rem] left-[1%] w-44" />
+        <CameraCone className="absolute top-[9.5rem] left-[11.5%] w-72 opacity-80" />
+        <Note className="top-[13rem] left-[1.5%] -rotate-6 text-heading-4 text-text-accent">
           smile, you&apos;re on camera
         </Note>
 
-        <HookArt className="heist-sway absolute top-0 left-[80.5%] w-32" style={d(1)} />
-        <Note className="top-[14rem] left-[89.5%] rotate-6 text-heading-4 text-text-accent">
+        <HookArt className="heist-sway absolute top-0 left-[85%] w-32" style={d(1)} />
+        <Note className="top-[19rem] left-[85%] rotate-6 text-heading-4 text-text-accent">
           not today,
           <br />
           phishers
@@ -85,10 +86,10 @@ function WideDoodles() {
         <FingerprintArt className="heist-bob absolute top-[26rem] left-[19%] w-14" style={d(2)} />
         <HouseRules className="heist-bob top-[40rem] left-[8%] -rotate-[5deg]" />
 
-        <Note className="top-[25.5rem] left-[76%] text-heading-3 text-text-primary">
+        <Note className="top-[25.5rem] left-[73%] text-heading-3 text-text-primary">
           {prize} in prizes
         </Note>
-        <Note className="top-[28rem] left-[78%] text-body-lg text-text-secondary">
+        <Note className="top-[28rem] left-[74%] text-body-lg text-text-secondary">
           is somewhere in here
         </Note>
         <ArrowArt className="absolute top-[29.5rem] left-[66%] w-40" />
@@ -117,7 +118,7 @@ function NarrowDoodles() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 z-20 aspect-square min-[72rem]:hidden"
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 aspect-square min-[80rem]:hidden"
     >
       <CameraArt className="heist-bob absolute -top-[21%] -left-[6%] w-[38%] md:-top-[16%] md:-left-[34%] md:w-[30%]" />
       <Note className="-top-[13%] left-[30%] -rotate-[5deg] text-body text-text-accent md:-top-[17%] md:left-[22%] md:text-body-lg">
@@ -164,7 +165,7 @@ export function HeistBoard() {
         <WideDoodles />
       </WideOnly>
 
-      <div className="relative flex flex-col items-center px-gutter pt-2xl pb-[9rem] text-center md:pt-3xl min-[72rem]:min-h-[66rem]">
+      <div className="relative flex flex-col items-center px-gutter pt-2xl pb-[9rem] text-center md:pt-3xl min-[80rem]:min-h-[66rem]">
         <Badge>Registration opens soon</Badge>
         <h1
           id="heist-heading"
@@ -174,13 +175,14 @@ export function HeistBoard() {
         </h1>
         <p className="mt-md max-w-[36rem] text-body-lg text-text-secondary">
           {event.name} · {event.dateLabel} · {venueLabel}. Teams of {teamSizeLabel}. Until
-          registration unlocks, try your luck on the dial.
+          registration unlocks, work the cases to win the code.
         </p>
 
-        <div className="relative mt-[5.5rem] w-full max-w-72 md:mt-[7rem] md:max-w-104 min-[72rem]:mt-2xl">
+        <div className="relative mt-[5.5rem] w-full max-w-72 md:mt-[7rem] md:max-w-104 min-[80rem]:mt-2xl">
           <NarrowDoodles />
           <VaultGame dateLabel={event.dateLabel} />
         </div>
+        <LaunchAlert />
 
         <div className="mt-xl flex flex-col items-center gap-sm md:flex-row">
           <a
@@ -192,15 +194,15 @@ export function HeistBoard() {
             <span>Follow @{event.instagram.handle} for the launch date</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <ButtonLink href="/#timeline" variant="ghost">
-            See the timeline
+          <ButtonLink href="/vault" prefetch={false} variant="secondary">
+            Crack the vault
           </ButtonLink>
         </div>
       </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-lg left-1/2 flex w-[min(40rem,100%)] -translate-x-1/2 items-center gap-sm px-gutter min-[72rem]:left-[38%]"
+        className="pointer-events-none absolute bottom-lg left-1/2 flex w-[min(40rem,100%)] -translate-x-1/2 items-center gap-sm px-gutter min-[80rem]:left-[38%]"
       >
         <BugTrail className="hidden w-40 md:block" />
         <BugArt className="heist-crawl w-12 shrink-0" />

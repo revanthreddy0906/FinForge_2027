@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 
-const QUERY = "(min-width: 72rem)";
+const QUERY = "(min-width: 80rem)";
 
 function subscribe(onChange: () => void) {
   const media = window.matchMedia(QUERY);
