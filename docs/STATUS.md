@@ -7,11 +7,14 @@ Last updated: 2026-12-26
 - Hero counter (`src/components/home/countdown.tsx`): a vault combination lock. It runs from the
   visitor's clock to 00:00 IST on 20 March 2027, then to the next stage with a confirmed time, and
   disappears after the event.
-- Timeline (`src/components/home/timeline-board.tsx`): phase bar and day-by-day schedule. On the day
-  it ticks stages off and marks the current one, only from times in `src/config/event.ts`.
+- Timeline (`src/components/home/timeline-board.tsx`): until 20 March it shows only registration and
+  early bird dates (`registrationDates` and `earlyBirdDates` in the config). When 20 March begins in
+  India it becomes the event schedule, which ticks stages off and marks the current one from
+  confirmed times only.
 - When a time is confirmed, set `hackathonStartsAt` or that stage's `startsAt`, e.g.
   `"2027-03-21T09:00:00+05:30"`. Nothing else needs changing.
-- Waiting on organizers: timer start, check-in, pitch and awards times, registration dates. Unknown
+- Meals go in `hackathonStages` as `kind: "break"` with an `endsAt`, so Build carries on around them.
+- Waiting on organizers: registration and early bird dates, meal times, event and timer start, check-in, pitch and awards times. Unknown
   times show "Time TBA".
 - Open question: the brochure puts teams in panels at random, while `/statements` (ADR-0005) has
   teams rank the statements. The timeline mentions only the random panel.

@@ -17,13 +17,10 @@ function registrationState(fallback: RegistrationState): RegistrationState {
   return registrationStates.find((s) => s === override) ?? fallback;
 }
 
-export interface TimelineEntry {
-  readonly title: string;
-  readonly description: string;
-  /** ISO date (YYYY-MM-DD) once fixed, otherwise null. */
-  readonly date: string | null;
-  /** Shown when `date` is null. */
-  readonly dateLabel: string;
+/** A period with a first and last day (YYYY-MM-DD). Null days are unknown and show "Date TBA". */
+export interface DateWindow {
+  readonly from: string | null;
+  readonly to: string | null;
 }
 
 export type HackathonPhase = "build" | "pitch" | "awards";
@@ -36,8 +33,13 @@ export interface HackathonStage {
   readonly day: string;
   /** Start time with the IST offset once confirmed, otherwise null and the page shows "Time TBA". */
   readonly startsAt: string | null;
-  /** A single moment, such as a deadline: done as soon as it arrives, never "now". */
-  readonly moment?: true;
+  /**
+   * "moment": a single point such as a deadline, done as soon as it arrives.
+   * "break": a meal or pause inside a longer stage, which carries on around it. Needs `endsAt`.
+   */
+  readonly kind?: "moment" | "break";
+  /** When a break ends, with the IST offset. */
+  readonly endsAt?: string;
 }
 
 /**
@@ -134,30 +136,27 @@ export const event = {
 
   instagram: { handle: "cbit_finfoundry", url: "https://www.instagram.com/cbit_finfoundry/" },
 
-  /** Steps before the event. The hackathon itself is `hackathonStages`. */
-  timeline: [
-    {
-      title: "Registrations open",
-      description: "Team leaders register teams of exactly 5 members.",
-      date: null,
-      dateLabel: "Date TBA",
-    },
-    {
-      title: "Registrations close",
-      description: "Last day to register and finalise your team.",
-      date: null,
-      dateLabel: "Date TBA",
-    },
-  ] satisfies readonly TimelineEntry[],
+  /** Shown in the timeline until the event begins. TODO: every date below is to be announced. */
+  registrationDates: { from: null, to: null } as DateWindow,
+  earlyBirdDates: { from: null, to: null } as DateWindow,
 
   hackathonStartsAt,
 
   /**
-   * The hackathon in order, from the final conference brochure (pages 8 and 9). On the day, the
-   * timeline marks stages done or happening now from these times alone.
+   * The hackathon in order, from the final conference brochure (pages 8 and 9). The timeline
+   * switches to it when 20 March begins, and marks stages done or happening now from these times alone.
    * TODO: confirm every null time. The brochure gives only the 7 AM deadline.
+   * TODO: add meals (lunch, dinner) and anything else in the running order, once confirmed.
    */
   hackathonStages: [
+    {
+      title: "Event starts",
+      description: "Arrive with your whole team, ready to go.",
+      phase: "build",
+      day: "2027-03-20",
+      startsAt: null,
+      kind: "moment",
+    },
     {
       title: "Panel",
       description:
@@ -165,7 +164,7 @@ export const event = {
       phase: "build",
       day: "2027-03-20",
       startsAt: null,
-      moment: true,
+      kind: "moment",
     },
     {
       title: "Timer starts",
@@ -173,7 +172,7 @@ export const event = {
       phase: "build",
       day: "2027-03-20",
       startsAt: hackathonStartsAt,
-      moment: true,
+      kind: "moment",
     },
     {
       title: "Build",
@@ -188,7 +187,7 @@ export const event = {
       phase: "build",
       day: "2027-03-21",
       startsAt: "2027-03-21T07:00:00+05:30",
-      moment: true,
+      kind: "moment",
     },
     {
       title: "Judges join",

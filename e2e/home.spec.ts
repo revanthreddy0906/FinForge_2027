@@ -63,15 +63,41 @@ test.describe("live counter", () => {
   });
 });
 
-test.describe("timeline", () => {
-  test("opens one stage at a time by pointer and keyboard", async ({ page }) => {
+test.describe("timeline before the event", () => {
+  test("shows only registration and early bird dates", async ({ page }) => {
+    await page.clock.install({ time: new Date("2027-03-19T12:00:00+05:30") });
     await page.goto("/");
-    await expect(page.locator("details.stage")).toHaveCount(10);
-    await expect(stage(page, "Panel")).toHaveAttribute("open");
+    const timeline = page.locator("#timeline");
+    await expect(timeline.getByRole("heading", { level: 2 })).toHaveText("Registration dates");
+    await expect(timeline.getByRole("heading", { level: 3 })).toHaveText([
+      "Registration",
+      "Early bird",
+    ]);
+    await expect(timeline.getByText("Date TBA")).toHaveCount(4);
+    await expect(page.locator("details.stage")).toHaveCount(0);
+  });
+
+  test("switches to the event schedule as 20 March begins in India", async ({ page }) => {
+    await page.clock.install({ time: new Date("2027-03-19T23:59:55+05:30") });
+    await page.goto("/");
+    const title = page.locator("#timeline-title");
+    await expect(title).toHaveText("Registration dates");
+    await page.clock.runFor(6000);
+    await expect(title).toHaveText("The event schedule");
+    await expect(page.locator("#timeline").getByText("Early bird")).toHaveCount(0);
+  });
+});
+
+test.describe("timeline on 20 and 21 March", () => {
+  test("opens one stage at a time by pointer and keyboard", async ({ page }) => {
+    await page.clock.install({ time: new Date("2027-03-20T08:00:00+05:30") });
+    await page.goto("/");
+    await expect(page.locator("details.stage")).toHaveCount(9);
+    await expect(stage(page, "Event starts")).toHaveAttribute("open");
 
     await stage(page, "Submit").locator("summary").click();
     await expect(page.getByText("Hand in your project by 7 AM sharp.")).toBeVisible();
-    await expect(stage(page, "Panel")).not.toHaveAttribute("open");
+    await expect(stage(page, "Event starts")).not.toHaveAttribute("open");
 
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
@@ -81,36 +107,42 @@ test.describe("timeline", () => {
     await expect(stage(page, "Submit")).not.toHaveAttribute("open");
   });
 
-  test("marks every unconfirmed date and time", async ({ page }) => {
-    await page.goto("/");
-    const timeline = page.locator("#timeline");
-    await expect(timeline.getByText("Date TBA")).toHaveCount(2);
-    await expect(timeline.getByText("Time TBA")).toHaveCount(7);
-    await expect(stage(page, "Submit").getByText("7 AM", { exact: true })).toBeVisible();
-    await expect(timeline.locator("[aria-current=step]")).toHaveCount(
-      // The end-to-end build runs with registration open.
-      2,
-    );
-  });
-
-  test("ticks stages off on the day, from confirmed times only", async ({ page }) => {
+  test("ticks stages off from confirmed times only", async ({ page }) => {
     await page.clock.install({ time: new Date("2027-03-20T12:00:00+05:30") });
     await page.goto("/");
     const timeline = page.locator("#timeline");
     const done = timeline.locator("details[data-status=past]");
     await expect(timeline.getByText("Next: Submit at 7 AM")).toBeVisible();
-    // Only the two registration steps are over: the timer's start time isn't confirmed.
-    await expect(done).toHaveCount(2);
+    // No start time is confirmed, so nothing is claimed yet.
+    await expect(timeline.getByText("Time TBA")).toHaveCount(8);
+    await expect(done).toHaveCount(0);
     await expect(timeline.locator("details[data-status=now]")).toHaveCount(0);
 
     await page.clock.setFixedTime(new Date("2027-03-21T07:00:00+05:30"));
     await page.clock.runFor(1000);
-    await expect(done).toHaveCount(6);
+    await expect(done).toHaveCount(5);
     await expect(stage(page, "Submit")).toHaveAttribute("data-status", "past");
     await expect(stage(page, "Pitch")).toHaveAttribute("data-status", "upcoming");
     // The next stage to come is the one left open.
     await expect(stage(page, "Judges join")).toHaveAttribute("open");
     await expect(timeline.locator("details[data-status=now]")).toHaveCount(0);
+  });
+
+  test("is accessible and fits the screen", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install({ time: new Date("2027-03-21T07:30:00+05:30") });
+    await page.goto("/");
+    await page.locator("#timeline").scrollIntoViewIfNeeded();
+    await expect(page.locator("details.stage").first()).toBeVisible();
+    await page.clock.runFor(1000);
+    await page.waitForTimeout(600);
+    const axe = await new AxeBuilder({ page }).include("#timeline").analyze();
+    expect(axe.violations).toEqual([]);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
   });
 });
 

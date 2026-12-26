@@ -2,7 +2,8 @@ export type StageStatus = "past" | "now" | "upcoming";
 
 interface TimedStage {
   readonly startsAt: string | null;
-  readonly moment?: true;
+  readonly kind?: "moment" | "break";
+  readonly endsAt?: string;
 }
 
 const startMs = (stage: TimedStage) =>
@@ -10,8 +11,9 @@ const startMs = (stage: TimedStage) =>
 
 /**
  * Where each stage stands, from confirmed times only. The latest stage to have started is "now"
- * (a moment, such as a deadline, is simply done) and everything before it is past. Stages with no
- * time are never called "now": they stay upcoming until a later stage has started.
+ * (a moment, such as a deadline, is simply done) and everything before it is past. A break runs
+ * inside the stage around it, so both are "now" until the break ends. Stages with no time are
+ * never called "now": they stay upcoming until a later stage has started.
  */
 export function stageStatuses(
   stages: readonly TimedStage[],
@@ -21,12 +23,30 @@ export function stageStatuses(
   if (nowMs >= endMs) return stages.map(() => "past");
   const latest = stages.findLastIndex((s) => {
     const at = startMs(s);
-    return at !== null && at <= nowMs;
+    return s.kind !== "break" && at !== null && at <= nowMs;
   });
   return stages.map((stage, i) => {
+    if (i < latest) return "past";
+    if (stage.kind === "break") {
+      const at = startMs(stage);
+      if (at === null || at > nowMs) return "upcoming";
+      return stage.endsAt !== undefined && nowMs < Date.parse(stage.endsAt) ? "now" : "past";
+    }
     if (i > latest) return "upcoming";
-    return i < latest || stage.moment ? "past" : "now";
+    return stage.kind === "moment" ? "past" : "now";
   });
+}
+
+export type WindowStatus = "unknown" | "soon" | "open" | "closed";
+
+/** Where a period of whole days (YYYY-MM-DD) stands on `today`; unknown until its start is set. */
+export function windowStatus(
+  { from, to }: { from: string | null; to: string | null },
+  today: string,
+): WindowStatus {
+  if (to !== null && today > to) return "closed";
+  if (from === null) return "unknown";
+  return today < from ? "soon" : "open";
 }
 
 /** The next stage with a confirmed time, or undefined when none is left. */

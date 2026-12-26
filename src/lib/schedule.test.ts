@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { indiaTime, nextTimedStage, stageStatuses } from "./schedule";
+import { indiaTime, nextTimedStage, stageStatuses, windowStatus } from "./schedule";
 
 const at = (iso: string) => Date.parse(`${iso}+05:30`);
 const end = at("2027-03-22T00:00:00");
 
 /** Panel (unknown), timer and build at 9 AM, submit at 7 AM next day, then unknown stages. */
 const stages = [
-  { title: "Panel", startsAt: null, moment: true },
-  { title: "Timer", startsAt: "2027-03-20T09:00:00+05:30", moment: true },
+  { title: "Panel", startsAt: null, kind: "moment" },
+  { title: "Timer", startsAt: "2027-03-20T09:00:00+05:30", kind: "moment" },
   { title: "Build", startsAt: "2027-03-20T09:00:00+05:30" },
-  { title: "Submit", startsAt: "2027-03-21T07:00:00+05:30", moment: true },
+  { title: "Submit", startsAt: "2027-03-21T07:00:00+05:30", kind: "moment" },
   { title: "Pitch", startsAt: null },
 ] as const;
 
@@ -42,6 +42,46 @@ describe("stageStatuses", () => {
 
   it("marks everything past once the event is over", () => {
     expect(new Set(stageStatuses(stages, end, end))).toEqual(new Set(["past"]));
+  });
+});
+
+describe("breaks", () => {
+  const withLunch = [
+    { title: "Build", startsAt: "2027-03-20T09:00:00+05:30" },
+    {
+      title: "Lunch",
+      startsAt: "2027-03-20T13:00:00+05:30",
+      endsAt: "2027-03-20T14:00:00+05:30",
+      kind: "break",
+    },
+    { title: "Submit", startsAt: "2027-03-21T07:00:00+05:30", kind: "moment" },
+  ] as const;
+
+  it.each([
+    ["2027-03-20T12:59:59", ["now", "upcoming", "upcoming"]],
+    ["2027-03-20T13:00:00", ["now", "now", "upcoming"]],
+    ["2027-03-20T14:00:00", ["now", "past", "upcoming"]],
+    ["2027-03-21T07:00:00", ["past", "past", "past"]],
+  ])("runs inside the stage around it at %s", (time, expected) => {
+    expect(stageStatuses(withLunch, at(time), end)).toEqual(expected);
+  });
+});
+
+describe("windowStatus", () => {
+  const dates = { from: "2027-01-10", to: "2027-01-20" };
+
+  it.each([
+    ["2027-01-09", "soon"],
+    ["2027-01-10", "open"],
+    ["2027-01-20", "open"],
+    ["2027-01-21", "closed"],
+  ])("on %s is %s", (today, expected) => {
+    expect(windowStatus(dates, today)).toBe(expected);
+  });
+
+  it("claims nothing while the start is unknown", () => {
+    expect(windowStatus({ from: null, to: null }, "2027-01-10")).toBe("unknown");
+    expect(windowStatus({ from: null, to: "2027-01-20" }, "2027-01-21")).toBe("closed");
   });
 });
 

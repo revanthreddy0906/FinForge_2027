@@ -29,10 +29,8 @@ describe("event config", () => {
   });
 
   it("never shows a guessed date or time", () => {
-    for (const entry of event.timeline) {
-      expect(entry.date).toBeNull();
-      expect(entry.dateLabel).toBe("Date TBA");
-    }
+    expect(event.registrationDates).toEqual({ from: null, to: null });
+    expect(event.earlyBirdDates).toEqual({ from: null, to: null });
     expect(event.hackathonStartsAt).toBeNull();
     const timed = event.hackathonStages.filter((s) => s.startsAt !== null).map((s) => s.title);
     expect(timed).toEqual(["Submit"]);
