@@ -25,7 +25,7 @@ function PaymentText({ payment: p }: { payment: CasePayment }) {
         {p.payee}
       </span>
       <span
-        className={`col-start-2 row-start-2 text-right text-label tabular-nums sm:col-start-3 sm:row-start-1 ${p.credit ? "text-text-signal" : "text-text-display"}`}
+        className={`col-start-2 row-start-2 text-right text-label tabular-nums sm:col-start-3 sm:row-start-1 sm:min-w-24 ${p.credit ? "text-text-signal" : "text-text-display"}`}
       >
         {p.credit && (
           <>
@@ -35,7 +35,7 @@ function PaymentText({ payment: p }: { payment: CasePayment }) {
         )}
         {formatINR(p.amount)}
       </span>
-      <span className="col-span-2 row-start-3 text-body-sm text-text-secondary sm:col-span-1 sm:col-start-2 sm:row-start-2">
+      <span className="col-span-2 row-start-3 text-body-sm text-text-secondary sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:pr-20">
         {p.detail}
       </span>
     </>
@@ -96,7 +96,7 @@ export function StatementList({
               {on && (
                 <span
                   aria-hidden="true"
-                  className="case-stamp absolute top-1.5 right-md origin-top-right rounded-xs border-2 border-border-danger bg-bg-deep/85 px-sm py-2xs font-display text-label text-text-danger max-sm:scale-90 sm:top-1/2 sm:right-40 sm:-mt-md"
+                  className="case-stamp absolute top-1.5 right-md origin-top-right rounded-xs border-2 border-border-danger bg-bg-deep/85 px-sm py-2xs font-display text-label text-text-danger max-sm:scale-90 sm:top-1/2 sm:right-34 sm:-mt-md"
                 >
                   Fraud
                 </span>

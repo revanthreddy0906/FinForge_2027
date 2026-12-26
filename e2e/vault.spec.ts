@@ -43,6 +43,24 @@ test("a wrong answer says how close it was, and the right one wins a digit", asy
   await expect(page.getByLabel("Play for your college")).toHaveValue("cbit");
 });
 
+test("the fraud stamp never covers a payment's details", async ({ page, isMobile }) => {
+  test.skip(isMobile, "On phones the stamp sits above the amount, clear of the details.");
+  // Measured at rest: the stamp lands from a larger size.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/vault");
+  await page.getByRole("button", { name: "Open case" }).first().click();
+  await flag(page, 1, 3, 5, 10);
+  const overlaps = await page.evaluate(() =>
+    [...document.querySelectorAll(".case-stamp")].map((stamp) => {
+      const range = document.createRange();
+      const detail = stamp.previousElementSibling;
+      if (detail) range.selectNodeContents(detail);
+      return stamp.getBoundingClientRect().left < range.getBoundingClientRect().right;
+    }),
+  );
+  expect(overlaps).toEqual([false, false, false]);
+});
+
 test("a case the database hasn't opened is explained", async ({ page }) => {
   await page.goto("/vault");
   await caseRow(page, 2).getByRole("button", { name: "Open case" }).click();
