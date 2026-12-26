@@ -7,7 +7,7 @@ import { useId } from "react";
  */
 
 /** Traces on the left of the lock, from the lock edge outwards. `node` is where each one ends. */
-const TRACES = [
+export const TRACES = [
   { d: "M651 388H628L599 357H494L483 349", node: { x: 478, y: 348, kind: "ring" } },
   { d: "M651 404H613L587 391H378", node: { x: 371, y: 391, kind: "glow" } },
   { d: "M651 420H587L558 452H315", node: { x: 308, y: 452, kind: "ring" } },

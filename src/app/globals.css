@@ -623,12 +623,6 @@
       var(--color-bg-canvas);
   }
 
-  .surface-glow {
-    background:
-      radial-gradient(ellipse 60% 50% at 50% 0%, var(--color-bg-raised), transparent 70%),
-      var(--color-bg-surface);
-  }
-
   /* The backdrop inside the team photos, for cards that only have initials so far. */
   .portrait-backdrop {
     background: radial-gradient(78% 78% at 50% 34%, #fffaf0, #f0d9a6 50%, #cda65c);
