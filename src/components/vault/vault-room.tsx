@@ -32,24 +32,24 @@ function VaultDoor({ digit, open }: { digit: number | null; open: boolean }) {
   );
 }
 
-/** Everything on /vault that remembers the player: the dial, the code, the college and the cases. */
+/** The part of the vault that remembers the player: the dial, the code, the college and the cases. */
 export function VaultRoom() {
   // Null until the browser has read what's saved, so the server and first render agree.
   const [progress, setProgress] = useState<VaultProgress | null>(null);
   const [openCase, setOpenCase] = useState<number | null>(null);
   const [latest, setLatest] = useState<number | null>(null);
 
-  useEffect(() => {
-    const saved = parseProgress(readStored(PROGRESS_KEY));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
-    setProgress(saved ?? { player: crypto.randomUUID(), college: null, digits: {} });
-  }, []);
-
   // The latest progress, for a check that answers after the player has changed something else.
   const latestProgress = useRef<VaultProgress | null>(null);
+
   useEffect(() => {
-    latestProgress.current = progress;
-  }, [progress]);
+    const saved = parseProgress(readStored(PROGRESS_KEY));
+    const first = saved ?? { player: crypto.randomUUID(), college: null, digits: {} };
+    // Set together with the state, so a choice made the instant the form unlocks isn't lost.
+    latestProgress.current = first;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after hydration
+    setProgress(first);
+  }, []);
 
   function save(change: (current: VaultProgress) => VaultProgress) {
     if (!latestProgress.current) return;
@@ -133,11 +133,11 @@ export function VaultRoom() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-md p-md sm:p-lg">
                   <div className="flex flex-col gap-2xs">
-                    <h2
+                    <h3
                       className={`font-display text-heading-4 ${c.file ? "text-text-display" : "text-text-muted"}`}
                     >
                       {c.file ? `Case ${String(c.no)}: ${c.title}` : c.title}
-                    </h2>
+                    </h3>
                     <p className="text-body-sm text-text-secondary">
                       {digit !== undefined
                         ? `Solved. Digit ${String(c.no)} is ${String(digit)}.`

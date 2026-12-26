@@ -194,8 +194,8 @@ export function HeistBoard() {
             <span>Follow @{event.instagram.handle} for the launch date</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <ButtonLink href="/vault" prefetch={false} variant="secondary">
-            Crack the vault
+          <ButtonLink href="/lab" prefetch={false} variant="secondary">
+            Open the Fraud Lab
           </ButtonLink>
         </div>
       </div>

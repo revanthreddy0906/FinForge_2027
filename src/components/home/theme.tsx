@@ -2,8 +2,6 @@ import { event } from "@/config/event";
 import { NodeDot } from "../brand/node-dot";
 import { Card } from "../ui/card";
 import { SectionHeader } from "../ui/section-header";
-import { HookScene } from "../world/scenes";
-import { ModelTuner } from "./model-tuner";
 import { Section } from "./section";
 
 /** "The problem in numbers", from the official event document and brochure. */
@@ -42,7 +40,7 @@ const areas = [
 
 export function Theme() {
   return (
-    <Section id="theme" labelledBy="theme-title" tone="surface" scene={<HookScene />}>
+    <Section id="theme" labelledBy="theme-title" tone="surface">
       <SectionHeader
         id="theme-title"
         index="02"
@@ -131,7 +129,6 @@ export function Theme() {
             </Card>
           ))}
         </div>
-        <ModelTuner />
       </div>
 
       <div className="flex flex-col gap-lg border-t border-border-default pt-xl" data-reveal>

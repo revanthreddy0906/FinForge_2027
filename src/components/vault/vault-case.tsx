@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { checkVaultCaseAction } from "@/app/vault/actions";
+import { checkVaultCaseAction } from "@/app/lab/actions";
 import { track } from "@/lib/analytics/track";
 import type { CaseFile } from "@/lib/cases/types";
 import { notYetMessage, vaultCopy, type VaultCheckResult } from "@/lib/vault/check";
@@ -85,13 +85,13 @@ export function VaultCasePlay({ caseNo, file, player, college, onCracked }: Vaul
       <div className="flex flex-col gap-md border-t border-border-default p-md sm:p-lg">
         {result?.status === "cracked" ? (
           <>
-            <h3
+            <h4
               ref={crackedRef}
               tabIndex={-1}
               className="font-display text-heading-3 text-text-accent outline-none"
             >
               Cracked. Digit {caseNo} is {result.digit}.
-            </h3>
+            </h4>
             <p className="max-w-[40rem] text-body text-text-primary">{result.debrief}</p>
             {badge ? (
               <BadgeMaker score={100} />

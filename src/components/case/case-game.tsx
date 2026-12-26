@@ -104,7 +104,7 @@ export function CaseGame({ timed, onRestart }: { timed: boolean; onRestart: () =
                 Make my badge
               </Button>
             )}
-            <ButtonLink href="/vault" prefetch={false} variant="secondary">
+            <ButtonLink href="#vault" variant="secondary">
               Take a vault case
             </ButtonLink>
             <Button variant="ghost" onClick={onRestart}>

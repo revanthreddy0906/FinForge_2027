@@ -1,14 +1,13 @@
 import { event } from "@/config/event";
 import { ContactCards } from "../contact-phones";
 import { SectionHeader } from "../ui/section-header";
-import { ShieldScene } from "../world/scenes";
 import { Section } from "./section";
 
 export function Sponsors() {
   const hasSponsors = event.sponsors.length > 0;
   const openSlots = event.partnerSlots.slice(event.sponsors.length);
   return (
-    <Section id="sponsors" labelledBy="sponsors-title" scene={<ShieldScene />}>
+    <Section id="sponsors" labelledBy="sponsors-title">
       <SectionHeader
         id="sponsors-title"
         index="05"

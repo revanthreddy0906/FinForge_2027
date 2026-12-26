@@ -44,7 +44,7 @@ const key: readonly [TunerOutcome, string, (t: Record<TunerOutcome, number>) => 
   ["passed", "customers paid", (t) => t.passed],
 ];
 
-/** The trade-off from "What separates strong solutions", as something to try. */
+/** The trade-off from "What separates strong solutions" on the home page, as something to try. */
 export function ModelTuner() {
   const [strictness, setStrictness] = useState(START);
   const tally = tallyAt(strictness);
@@ -56,7 +56,9 @@ export function ModelTuner() {
     >
       <div className="flex flex-col gap-lg">
         <div className="flex flex-col gap-sm">
-          <h3 className="font-display text-heading-3 text-text-display">Tune the model</h3>
+          <h2 id="tuner-title" className="font-display text-heading-2 text-text-display">
+            Tune the model
+          </h2>
           <p className="text-body text-text-secondary">
             Here are 120 payments, 12 of them fraud. Set how strict the model is and see who gets
             stopped. There&apos;s no perfect setting.

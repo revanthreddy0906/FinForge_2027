@@ -1,15 +1,9 @@
 import type { ReactNode } from "react";
-import {
-  CameraArt,
-  CameraCone,
-  FingerprintArt,
-  HookArt,
-  ShieldArt,
-} from "../register/heist-doodles";
+import { CameraArt, CameraCone, FingerprintArt, ShieldArt } from "../register/heist-doodles";
 
 /*
- * Pieces of the register page's heist board, carried through the home page so both read as one
- * place: the camera that spots the break-in, the phisher's hook, and the shield once it's safe.
+ * Pieces of the register page's heist board, carried through the Fraud Lab so both read as one
+ * place: the camera that spots the break-in and the shield once it's safe.
  * Decoration only, in the empty space beside a section's heading, so wide screens only.
  */
 function Scene({ children }: { children: ReactNode }) {
@@ -28,14 +22,6 @@ export function CameraScene() {
     <Scene>
       <CameraArt className="absolute top-24 right-0 w-52 -scale-x-100" />
       <CameraCone className="absolute top-[11.5rem] right-[11.5rem] w-72 -scale-x-100" />
-    </Scene>
-  );
-}
-
-export function HookScene() {
-  return (
-    <Scene>
-      <HookArt className="heist-sway absolute -top-2 right-16 w-36" />
     </Scene>
   );
 }

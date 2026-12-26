@@ -1,19 +1,17 @@
 import { trainingCase } from "@/config/training-case";
 import { CaseOpener } from "../case/case-opener";
-import { FraudMeter } from "../case/fraud-meter";
 import { NodeDot } from "../brand/node-dot";
 import { CameraScene } from "../world/scenes";
 import { SectionHeader } from "../ui/section-header";
-import { Section } from "./section";
+import { LabSection } from "./lab-section";
 
-/** Straight after the hero: what fraud costs while you read, then a case to try yourself. */
+/** First in the lab: a statement with fraud in it, and a minute to find it. */
 export function CaseSection() {
   return (
-    <Section id="case" labelledBy="case-title" scene={<CameraScene />}>
-      <FraudMeter />
+    <LabSection id="case" labelledBy="case-title" scene={<CameraScene />}>
       <SectionHeader
         id="case-title"
-        index="00"
+        index="01"
         eyebrow="Case file"
         title="Some of these payments are fraud. Which ones?"
         description="You have a customer's statement and 60 seconds. Flag the scams, but leave the genuine payments alone: blocking an honest customer costs you too."
@@ -32,6 +30,6 @@ export function CaseSection() {
           </ul>
         </div>
       </CaseOpener>
-    </Section>
+    </LabSection>
   );
 }

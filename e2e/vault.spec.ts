@@ -9,7 +9,7 @@ const NO_DB = "http://localhost:3100";
 const caseRow = (page: Page, no: number) =>
   page
     .getByRole("listitem")
-    .filter({ has: page.getByRole("heading", { level: 2, name: `Case ${String(no)}` }) });
+    .filter({ has: page.getByRole("heading", { level: 3, name: `Case ${String(no)}` }) });
 
 async function flag(page: Page, no: number, ...payments: number[]) {
   const list = caseRow(page, no).getByRole("list", { name: /Press the ones that belong/ });
@@ -23,7 +23,7 @@ async function flag(page: Page, no: number, ...payments: number[]) {
 }
 
 test("a wrong answer says how close it was, and the right one wins a digit", async ({ page }) => {
-  await page.goto("/vault");
+  await page.goto("/lab");
   await page.getByLabel("Play for your college").selectOption("cbit");
   await page.getByRole("button", { name: "Open case" }).first().click();
   await expect(page.getByRole("button", { name: "Check my flags" })).toBeDisabled();
@@ -47,7 +47,7 @@ test("the fraud stamp never covers a payment's details", async ({ page, isMobile
   test.skip(isMobile, "On phones the stamp sits above the amount, clear of the details.");
   // Measured at rest: the stamp lands from a larger size.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/vault");
+  await page.goto("/lab");
   await page.getByRole("button", { name: "Open case" }).first().click();
   await flag(page, 1, 3, 5, 10);
   const overlaps = await page.evaluate(() =>
@@ -62,7 +62,7 @@ test("the fraud stamp never covers a payment's details", async ({ page, isMobile
 });
 
 test("a case the database hasn't opened is explained", async ({ page }) => {
-  await page.goto("/vault");
+  await page.goto("/lab");
   await caseRow(page, 2).getByRole("button", { name: "Open case" }).click();
   await flag(page, 2, 1);
   await page.getByRole("button", { name: "Check my flags" }).click();
@@ -70,8 +70,8 @@ test("a case the database hasn't opened is explained", async ({ page }) => {
 });
 
 test("the page still works when the database is down", async ({ page }) => {
-  await page.goto(`${NO_DB}/vault`);
-  await expect(page.getByRole("heading", { level: 1, name: "Crack the vault" })).toBeVisible();
+  await page.goto(`${NO_DB}/lab`);
+  await expect(page.getByRole("heading", { level: 1, name: "Fraud Lab" })).toBeVisible();
   await page.getByRole("button", { name: "Open case" }).first().click();
   await flag(page, 1, 1);
   await page.getByRole("button", { name: "Check my flags" }).click();
@@ -80,7 +80,7 @@ test("the page still works when the database is down", async ({ page }) => {
 
 test("is accessible and fits the screen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/vault");
+  await page.goto("/lab");
   await page.getByRole("button", { name: "Open case" }).first().click();
   await flag(page, 1, 1);
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);

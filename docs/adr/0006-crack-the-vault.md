@@ -1,7 +1,7 @@
 # ADR 0006: Crack the vault
 
 - Status: built on a branch, waiting for Revanth's review (26 Dec 2026)
-- Scope: `/vault`, the college board, the case file on the home page, the investigator badge
+- Scope: the Fraud Lab page (`/lab`): the vault, the college board, the case file, the investigator badge
 
 ## Context
 
@@ -22,7 +22,7 @@ and the club hasn't decided whether it may collect emails.
 - **No per-visitor database read.** The board is cached for 60 seconds and shared by all visitors.
   Only pressing "Check my flags" reaches the database, at most 60 times a minute per IP (a campus
   shares one address).
-- **The home page case is separate.** Its answers ship with the page, so it costs no server work and
+- **The 60-second case is separate.** Its answers ship with the page, so it costs no server work and
   works offline. It gives no digit.
 - **The badge is drawn in the browser.** The name and college typed for it are never sent.
 

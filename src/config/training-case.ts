@@ -1,7 +1,7 @@
 import type { CaseFile } from "@/lib/cases/types";
 
 /**
- * The 60-second case on the home page. It is practice, scored in the browser, so its answers can
+ * The 60-second case in the Fraud Lab. It is practice, scored in the browser, so its answers can
  * ship with the page (the vault cases' answers can't: see docs/adr/0006-crack-the-vault.md).
  * People, payees and amounts are made up. The scams are common, publicly documented UPI tricks and
  * have nothing to do with the hackathon's problem statements.

@@ -28,18 +28,17 @@ export function Finale() {
           Now keep it locked
         </h2>
         <p className="text-body-lg text-pretty text-text-secondary">
-          You&apos;ve seen the problem. The vault cases are where you practise, and{" "}
-          {event.dateLabel} is where you build the answer.
+          That was practice. On {event.dateLabel} you build the real thing.
         </p>
         <div className="flex w-full flex-col justify-center gap-sm sm:w-auto sm:flex-row">
-          <ButtonLink href="/vault" prefetch={false}>
-            Crack the vault
-          </ButtonLink>
           {event.registration !== "closed" && (
-            <ButtonLink href={event.registrationPath} prefetch={false} variant="secondary">
+            <ButtonLink href={event.registrationPath} prefetch={false}>
               Register your team
             </ButtonLink>
           )}
+          <ButtonLink href="/" variant="secondary">
+            Back to the event
+          </ButtonLink>
         </div>
       </div>
     </section>

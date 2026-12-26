@@ -3,17 +3,31 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Footer } from "@/components/home/footer";
 import { SiteNav } from "@/components/site-nav";
+import { FraudMeter } from "@/components/case/fraud-meter";
+import { CaseSection } from "@/components/lab/case-section";
+import { LabSection } from "@/components/lab/lab-section";
+import { ModelTuner } from "@/components/lab/model-tuner";
+import { SectionHeader } from "@/components/ui/section-header";
 import { VaultRoom } from "@/components/vault/vault-room";
+import { WorldBackdrop } from "@/components/world/backdrop";
+import { Finale } from "@/components/world/finale";
+import { ShieldScene } from "@/components/world/scenes";
 import { collegeName } from "@/config/colleges";
 import { vault, vaultCases } from "@/config/vault";
 import { vaultBoard, type BoardRow } from "@/lib/server/vault";
 
 export const metadata: Metadata = {
-  title: "Crack the vault · FinForge 2027",
+  title: "Fraud Lab · FinForge 2027",
   description:
-    "Solve fraud cases, win the digits of the vault code and move your college up the board. From FinForge 2027, the fraud detection and cybersecurity hackathon in Hyderabad.",
-  alternates: { canonical: "/vault" },
+    "Spot the scam in 60 seconds, tune a fraud model and crack the vault for your college. From FinForge 2027, the fraud detection and cybersecurity hackathon in Hyderabad.",
+  alternates: { canonical: "/lab" },
 };
+
+const parts = [
+  ["#case", "The 60-second case"],
+  ["#tuner", "Tune the model"],
+  ["#vault", "Crack the vault"],
+] as const;
 
 async function load(): Promise<BoardRow[] | null> {
   try {
@@ -82,7 +96,7 @@ async function Board() {
   );
 }
 
-export default function VaultPage() {
+export default function LabPage() {
   return (
     <>
       <a
@@ -92,27 +106,57 @@ export default function VaultPage() {
         Skip to content
       </a>
       <SiteNav />
-      <main id="main" className="hero-glow flex-1 px-gutter py-2xl md:py-3xl">
-        <div className="mx-auto flex max-w-content flex-col gap-3xl">
-          <header className="flex max-w-[45rem] flex-col gap-md">
-            <h1 className="font-display text-display-lg text-text-display">Crack the vault</h1>
-            <p className="text-body-lg text-text-secondary">
-              Each case hides a scam. Find every payment in it and you win one digit of the code.
-              There are {vaultCases.length} digits, and new cases open before the hackathon.
+      <WorldBackdrop />
+      <main id="main" className="flex-1">
+        <header className="px-gutter pt-2xl md:pt-3xl">
+          <div className="mx-auto flex max-w-content flex-col gap-lg">
+            <h1 className="font-display text-display-lg text-text-display">Fraud Lab</h1>
+            <p className="max-w-[45rem] text-body-lg text-text-secondary">
+              Catch a scam in 60 seconds, tune a fraud model, then crack the vault for your college.
             </p>
+            <nav aria-label="In the lab">
+              <ul className="flex flex-wrap gap-x-xl gap-y-2xs">
+                {parts.map(([href, label]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="inline-flex min-h-11 items-center text-label text-text-accent underline decoration-border-strong underline-offset-8 hover:decoration-current"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <FraudMeter className="pt-xl" />
+          </div>
+        </header>
+        <CaseSection />
+        <LabSection id="tuner" labelledBy="tuner-title" veil>
+          <ModelTuner />
+        </LabSection>
+        <LabSection id="vault" labelledBy="vault-title" scene={<ShieldScene />}>
+          <div className="flex flex-col gap-lg">
+            <SectionHeader
+              id="vault-title"
+              index="03"
+              eyebrow="Vault"
+              title="Crack the vault"
+              description={`Each case hides a scam. Find every payment in it and you win one digit of the code. There are ${String(vaultCases.length)} digits, and new cases open before the hackathon.`}
+            />
             {vault.samples && (
               <p className="w-fit rounded-xs border border-dashed border-border-strong px-sm py-xs text-body-sm text-text-primary">
                 Preview: these are sample cases. The real ones, their dates and the college list are
                 still to come.
               </p>
             )}
-          </header>
+          </div>
           <VaultRoom />
           <div className="grid gap-2xl lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-3xl">
             <section aria-labelledby="board-title" className="flex flex-col gap-lg">
-              <h2 id="board-title" className="font-display text-heading-2 text-text-display">
+              <h3 id="board-title" className="font-display text-heading-2 text-text-display">
                 College board
-              </h2>
+              </h3>
               <Suspense
                 fallback={<p className="text-body text-text-secondary">Loading the board…</p>}
               >
@@ -123,16 +167,17 @@ export default function VaultPage() {
               aria-labelledby="prize-title"
               className="flex flex-col gap-sm self-start rounded-md border border-border-strong bg-bg-deep p-lg sm:p-xl"
             >
-              <h2 id="prize-title" className="font-display text-heading-3 text-text-display">
+              <h3 id="prize-title" className="font-display text-heading-3 text-text-display">
                 What&apos;s inside
-              </h2>
+              </h3>
               <p className="text-body text-text-secondary">
                 {vault.prize ??
                   "To be announced. Solve the cases now so you're ready when it opens."}
               </p>
             </section>
           </div>
-        </div>
+        </LabSection>
+        <Finale />
       </main>
       <Footer />
     </>

@@ -1,5 +1,5 @@
 /*
- * Home page world, case file, vault page and badge. Kept apart from globals.css, which holds the
+ * The Fraud Lab (/lab) and its teaser on the home page. Kept apart from globals.css, which holds the
  * tokens and the brand. Tokens come from there. Animates transform and opacity only.
  */
 
@@ -10,7 +10,14 @@
   }
 }
 
-/* Home page world: three fixed scenes that cross-fade with the page's scroll position. */
+@keyframes teaser-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.8);
+  }
+}
+
+/* The Fraud Lab's world: three fixed scenes that cross-fade with the page's scroll position. */
 @keyframes world-alarm {
   0%,
   8% {
@@ -74,11 +81,16 @@
     animation: case-stamp var(--duration-fast) var(--ease-out-quart);
   }
 
+  /* The home page teaser's stamp lands as the band scrolls in. */
+  .lab-teaser-stamp {
+    transform: rotate(4deg);
+  }
+
   .badge-card {
     transition: transform var(--duration-fast) var(--ease-standard);
   }
 
-  /* Home sections let the world backdrop through; every other one adds a light veil. */
+  /* Sets a lab section apart from its neighbours while the backdrop shows through. */
   .section-veil {
     background:
       radial-gradient(ellipse 60% 50% at 50% 0%, var(--color-bg-raised), transparent 70%),
@@ -118,6 +130,12 @@
 
       .world-sealed {
         animation-name: world-sealed;
+      }
+
+      .lab-teaser-stamp {
+        animation: teaser-stamp linear both;
+        animation-timeline: view();
+        animation-range: entry 100% cover 35%;
       }
 
       .finale-lock path:first-of-type {

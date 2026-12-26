@@ -5,7 +5,7 @@ const RINGS = [150, 210, 280, 360, 450];
 const BOLTS = Array.from({ length: 24 }, (_, i) => i * 15);
 
 /**
- * One world, top to bottom: a fixed scene behind the whole home page that goes from alarm (coral
+ * One world, top to bottom: a fixed scene behind the whole Fraud Lab that goes from alarm (coral
  * lasers) through tracing (circuits) to a sealed vault (lime rings) as the visitor scrolls. Only
  * opacity changes, driven by the browser's own scroll timeline: no JavaScript and no taking over
  * the scroll. Without scroll timelines, or with reduced motion, the tracing scene stays put.

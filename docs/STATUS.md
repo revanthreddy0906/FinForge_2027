@@ -19,24 +19,27 @@ Last updated: 2026-12-26
 - Open question: the brochure puts teams in panels at random, while `/statements` (ADR-0005) has
   teams rank the statements. The timeline mentions only the random panel.
 
-## In review: engagement ideas (branch `claude/project-thread-72tw6u`, not on main)
+## In review: engagement ideas, two versions (neither is on main)
 
-- Built: 60-second fraud case under the hero, live cost-of-fraud counter, tune-the-model slider,
-  investigator badge, `/vault` with a college board (ADR 0006), a backdrop that goes from alarm to
-  sealed vault, open sponsor slots. Register page: overlap at 1280px fixed, a switched-off spot for
-  email alerts (`launchAlerts` in `src/config/event.ts`).
+- **Version 1** (branch `claude/project-thread-72tw6u`): the interactive pieces sit in the home page's
+  flow, and the vault is at `/vault`.
+- **Version 2** (branch `claude/project-thread-72tw6u-one-page`, this one; Revanth's request, 26 Dec
+  2026): everything interactive is on one page, `/lab` ("Fraud Lab", name not confirmed).
+  - On `/lab`: the cost-of-fraud counter, the 60-second case with the investigator badge, the model
+    tuner, Crack the vault with the college board, and the alarm-to-vault backdrop.
+  - On the home page: one teaser band under the hero (`src/components/home/lab-teaser.tsx`), a menu
+    link and the open sponsor slots. The rest is as on main.
+  - Register page: overlap at 1280px fixed, a switched-off spot for email alerts (`launchAlerts` in
+    `src/config/event.ts`), a button to the lab.
 - Database: migration `20261226090000_vault_cases.sql` is on **staging only**. Production needs
   Revanth's OK.
 - Placeholders: the vault prize, the case dates, both sample cases, the college list, the sponsor slot
   offers (internships aren't confirmed), email alerts.
-- Checks (26 Dec 2026, local build): 267 unit, 83 e2e with a stand-in vault database, 18 database
-  rules on staging, axe clean, no overflow at 360/1024/1280. Lighthouse mobile on home: 89-95, median
-  94-95 (main measured 94 and 97 on the same machine), accessibility, best practices and SEO 100.
-  `npm audit` has no high findings.
-  Semgrep couldn't run: its rules host is blocked in that environment.
-- Merges cleanly with the countdown and timeline branch (`claude/project-thread-p5p68n`) as of
-  26 Dec; the merged code builds, lints and passes 295 unit tests. Its browser tests haven't been run
-  merged.
+- Checks of version 2 (26 Dec 2026, local build): 295 unit; all e2e projects that need no staging
+  keys pass, with a stand-in vault database; axe clean; no overflow at 360/1024/1280. Lighthouse
+  mobile: home 96-97, `/lab` 99-100, accessibility and best practices 100 on both. `/lab` gets SEO 92
+  for the relative canonical link (see the team page's known issue). Semgrep couldn't run: its rules
+  host is blocked in that environment.
 
 ## Live: team page (`/team`, on main since 13 Dec 2026)
 
