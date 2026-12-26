@@ -53,6 +53,10 @@ reference.
 | `registration_payment_opened`  | Razorpay pop-up opened                     | none                                |
 | `registration_payment_problem` | Pop-up closed unpaid or verify failed      | `failed_in_popup` / `verify_failed` |
 | `registration_completed`       | Team confirmed                             | `paid_now`                          |
+| `case_opened`                  | Home page case started                     | `timed`                             |
+| `case_finished`                | Home page case scored                      | `score`                             |
+| `vault_case_checked`           | A vault case was handed in                 | `case_no`, `cracked`                |
+| `badge_saved`                  | Badge shared or downloaded                 | `shared`                            |
 
 ## Setup (one time, in PostHog and Vercel)
 
