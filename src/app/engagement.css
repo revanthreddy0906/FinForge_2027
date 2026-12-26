@@ -1,0 +1,142 @@
+/*
+ * Home page world, case file, vault page and badge. Kept apart from globals.css, which holds the
+ * tokens and the brand. Tokens come from there. Animates transform and opacity only.
+ */
+
+@keyframes case-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.6);
+  }
+}
+
+/* Home page world: three fixed scenes that cross-fade with the page's scroll position. */
+@keyframes world-alarm {
+  0%,
+  8% {
+    opacity: 0.45;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes world-trace {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  30%,
+  68% {
+    opacity: 0.16;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes world-sealed {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes shackle-close {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--shackle-travel));
+  }
+}
+
+@layer components {
+  /* Cost-of-fraud meter: each digit's strip rolls to its place. */
+  .meter-wheel {
+    transition: transform var(--duration-slow) var(--ease-out-quart);
+  }
+
+  /* The vault dial turns to the digit just won. */
+  .vault-turn {
+    transition: transform var(--duration-count) var(--ease-out-expo);
+  }
+
+  /* The fraud stamp lands on a flagged payment. */
+  .case-stamp {
+    transform: rotate(-4deg);
+    animation: case-stamp var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .badge-card {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  /* Home sections let the world backdrop through; every other one adds a light veil. */
+  .section-veil {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, var(--color-bg-raised), transparent 70%),
+      color-mix(in srgb, var(--color-bg-surface) 82%, transparent);
+  }
+
+  .world-backdrop {
+    background-color: var(--color-bg-canvas);
+  }
+
+  .world-alarm,
+  .world-sealed {
+    opacity: 0;
+  }
+
+  .world-trace {
+    opacity: 0.16;
+  }
+
+  /* Closed at rest, so the page still ends on a locked padlock without scroll timelines. */
+  .finale-lock path:first-of-type {
+    transform: translateY(var(--shackle-travel));
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .world-alarm,
+      .world-trace,
+      .world-sealed {
+        animation: world-alarm linear both;
+        animation-timeline: scroll(root);
+      }
+
+      .world-trace {
+        animation-name: world-trace;
+      }
+
+      .world-sealed {
+        animation-name: world-sealed;
+      }
+
+      .finale-lock path:first-of-type {
+        animation: shackle-close linear both;
+        animation-timeline: view();
+        animation-range: cover 35% cover 55%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .meter-wheel,
+    .vault-turn,
+    .badge-card {
+      transition: none;
+    }
+
+    .case-stamp {
+      animation: none;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { inter, jetbrainsMono, orbitron } from "./fonts";
 import "./globals.css";
+import "./engagement.css";
 
 /**
  * Every page renders per request so Next.js can stamp the request's CSP nonce on its scripts
