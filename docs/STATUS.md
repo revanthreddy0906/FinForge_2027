@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-## On branch `claude/project-thread-p5p68n`, not live: counter and clickable timeline
+## Counter and two-part timeline (approved by Revanth, on `main` since 26 Dec 2026)
 
 - Hero counter (`src/components/home/countdown.tsx`): a vault combination lock. It runs from the
   visitor's clock to 00:00 IST on 20 March 2027, then to the next stage with a confirmed time, and
