@@ -1,6 +1,6 @@
 /**
  * Product analytics in the browser: starts PostHog after the page is idle and sends our own
- * registration funnel events. Outside production, or with Do Not Track / Global Privacy Control
+ * registration and engagement events. Outside production, or with Do Not Track / Global Privacy Control
  * on, or on /admin, nothing is downloaded and `track` does nothing.
  *
  * Event properties are counts and fixed codes only. Never pass a name, email, phone number,
@@ -18,7 +18,11 @@ export type FunnelEvent =
   | "registration_payment_shown"
   | "registration_payment_opened"
   | "registration_payment_problem"
-  | "registration_completed";
+  | "registration_completed"
+  | "case_opened"
+  | "case_finished"
+  | "vault_case_checked"
+  | "badge_saved";
 
 export type FunnelProperties = Readonly<Record<string, number | boolean>>;
 
