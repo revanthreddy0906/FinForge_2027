@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "When does registration open?",
-    a: "Registration dates will be announced soon, on this page and on Instagram at @${event.instagram.handle}.",
+    a: `Registration dates will be announced soon, on this page and on Instagram at @${event.instagram.handle}.`,
   },
 ] as const;
 
