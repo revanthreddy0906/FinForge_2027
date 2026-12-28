@@ -53,6 +53,9 @@ reference.
 | `registration_payment_opened`  | Razorpay pop-up opened                     | none                                |
 | `registration_payment_problem` | Pop-up closed unpaid or verify failed      | `failed_in_popup` / `verify_failed` |
 | `registration_completed`       | Team confirmed                             | `paid_now`                          |
+| `vault_digit_won`              | A vault game was solved                    | `game`                              |
+| `vault_opened`                 | All four solved, door opened               | none                                |
+| `vault_shared`                 | "Challenge a friend" used                  | none                                |
 
 ## Setup (one time, in PostHog and Vercel)
 

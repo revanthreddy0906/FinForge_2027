@@ -4,6 +4,7 @@ import { WiredPadlock } from "../brand/padlock";
 import { CountUp } from "../motion/count-up";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
+import { VaultTeaser } from "./vault-teaser";
 
 /**
  * Prize vault: the pool figure in the lock's own lime gradient beside the logo's open padlock and
@@ -53,6 +54,7 @@ export function Prizes() {
           </div>
         </div>
       </div>
+      <VaultTeaser />
     </Section>
   );
 }

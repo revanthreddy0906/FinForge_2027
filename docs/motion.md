@@ -31,3 +31,12 @@ JS sets initial states only after hydration and only when in view below the fold
 
 All durations and easings read the `--duration-*` / `--ease-*` tokens (CSS) or `tokens.motion` (JS), so the
 reduced-motion overrides in `globals.css` apply everywhere.
+
+## Crack the vault (`/vault`, `src/app/vault.css`)
+
+| Moment      | Trigger                    | What moves                        | Reduced motion          |
+| ----------- | -------------------------- | --------------------------------- | ----------------------- |
+| Teaser dial | Scroll (CSS), hover, focus | Dial rotates                      | Still                   |
+| Vault dial  | Digit won                  | One full turn and on to the digit | Changes without turning |
+| PIN digit   | Digit won                  | Drops 60% and fades in            | Appears                 |
+| Vault door  | "Open the vault"           | Door swings on its hinge          | Opens at once           |

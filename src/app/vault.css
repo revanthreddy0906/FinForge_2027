@@ -1,0 +1,59 @@
+/*
+ * Crack the vault (/vault) and its teaser under the prize pool. Tokens come from globals.css.
+ * Animates transform and opacity only.
+ */
+
+@keyframes vault-digit {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+@keyframes vault-teaser-turn {
+  from {
+    transform: rotate(-140deg);
+  }
+}
+
+@layer components {
+  /* The dial spins round to the digit just won. */
+  .vault-turn {
+    transition: transform var(--duration-count) var(--ease-out-expo);
+  }
+
+  /* A digit won drops into its slot. */
+  .vault-digit {
+    animation: vault-digit var(--duration-base) var(--ease-out-quart);
+  }
+
+  .vault-teaser-dial {
+    transition: rotate var(--duration-reveal) var(--ease-out-expo);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Someone is trying the dial: it turns with the scroll, and again on hover or focus. */
+    .vault-teaser:is(:hover, :focus-visible) .vault-teaser-dial {
+      rotate: 72deg;
+    }
+
+    @supports (animation-timeline: view()) {
+      .vault-teaser-dial {
+        animation: vault-teaser-turn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vault-turn,
+    .vault-teaser-dial {
+      transition: none;
+    }
+
+    .vault-digit {
+      animation: none;
+    }
+  }
+}

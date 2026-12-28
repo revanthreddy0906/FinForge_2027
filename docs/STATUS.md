@@ -27,6 +27,18 @@ Last updated: 2026-12-28
 - Open question: the brochure puts teams in panels at random, while `/statements` (ADR-0005) has
   teams rank the statements. The timeline mentions only the random panel.
 
+## Live: Crack the vault (`/vault`, on main since 28 Dec 2026)
+
+- Revanth, 28 Dec 2026: one simple page with one vault and a four-digit PIN, one short game per digit,
+  and a small vault under the prize pool on the home page that leads to it. This replaces the two
+  earlier engagement versions; the menu and the Register page link to it too.
+- Games, answers and digits (2027) are in `src/config/vault.ts`. Everything runs in the browser: no
+  database, no accounts, no personal data. Progress is one value in localStorage. Because the answers
+  ship with the page, don't attach a prize to it.
+- The Register page's scene no longer overlaps between 1152px and 1280px.
+- The earlier versions' tables (`private.vault_cases`, `private.vault_solves`) exist on staging only and
+  nothing here uses them. Drop them once those previews are retired.
+
 ## Team page (built 13 Dec 2026, offline since 28 Dec 2026)
 
 - Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
