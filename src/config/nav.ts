@@ -14,7 +14,6 @@ export const navLinks: readonly NavLink[] = [
   { href: "/#theme", label: "Theme" },
   { href: "/#timeline", label: "Timeline" },
   { href: "/#prizes", label: "Prizes" },
-  { href: "/#sponsors", label: "Sponsors" },
   { href: "/#faq", label: "FAQ" },
   { href: "/team", label: "Team", prefetch: false },
 ];

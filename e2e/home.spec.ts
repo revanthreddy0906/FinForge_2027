@@ -178,3 +178,16 @@ test("home page has no console errors, layout shift, overflow or accessibility i
   expect(axe.violations).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("the footer shows the club email only after a click, and it fits", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await footer.getByRole("button", { name: "Show club email" }).click();
+  await expect(footer.locator('a[href^="mailto:"]')).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    ),
+  ).toBe(0);
+});

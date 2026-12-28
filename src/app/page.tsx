@@ -3,7 +3,6 @@ import { Faq } from "@/components/home/faq";
 import { Footer } from "@/components/home/footer";
 import { Hero } from "@/components/home/hero";
 import { Prizes } from "@/components/home/prizes";
-import { Sponsors } from "@/components/home/sponsors";
 import { Theme } from "@/components/home/theme";
 import { Timeline } from "@/components/home/timeline";
 import { SiteNav } from "@/components/site-nav";
@@ -24,7 +23,6 @@ export default function Home() {
         <Theme />
         <Timeline />
         <Prizes />
-        <Sponsors />
         <Faq />
       </main>
       <Footer />

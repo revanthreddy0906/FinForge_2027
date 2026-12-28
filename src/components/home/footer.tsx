@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { event, eventPlace } from "@/config/event";
 import { navLinks } from "@/config/nav";
+import { ContactEmail } from "../contact-email";
 import { ContactPhones } from "../contact-phones";
 import { Logo } from "../ui/logo";
 
@@ -35,6 +36,9 @@ export function Footer() {
               <p className="text-eyebrow text-text-muted uppercase">Connect</p>
               <ContactPhones />
               <ul className="flex flex-col gap-xs">
+                <li>
+                  <ContactEmail className={linkClass} />
+                </li>
                 <li>
                   <a
                     href={event.instagram.url}

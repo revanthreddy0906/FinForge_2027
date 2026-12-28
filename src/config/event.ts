@@ -124,9 +124,6 @@ export const event = {
   // TODO: tracks and problem statements (to be released; revealed when the timer starts).
   tracks: null as null | readonly { title: string; description: string }[],
 
-  // TODO: sponsors.
-  sponsors: [] as readonly { name: string; url: string }[],
-
   /** Organizer contacts from the event document, in the order they should appear. */
   contacts: [
     {
