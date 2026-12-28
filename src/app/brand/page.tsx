@@ -70,8 +70,8 @@ export default function BrandPreview() {
           <h3 className="font-display text-heading-3 text-text-primary">Prize pool</h3>
           <p className="font-display text-numeral text-text-accent">₹3,00,000</p>
           <p className="max-w-[40rem] text-body-lg text-text-secondary">
-            Inter carries the body copy: a 24-hour hackathon on fraud detection and cybersecurity at
-            JHCC, Hyderabad, 20–21 March 2027.
+            Inter carries the body copy: a 24-hour hackathon on fraud detection and cybersecurity in
+            Hyderabad, 20–21 March 2027.
           </p>
           <p className="text-mono text-text-signal">REG-FF27-0042 · 23:59:41 · TEAM OF 4</p>
           <div className="flex flex-wrap gap-md">

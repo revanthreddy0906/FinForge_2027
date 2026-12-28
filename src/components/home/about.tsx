@@ -1,4 +1,4 @@
-import { event } from "@/config/event";
+import { event, eventAtPlace } from "@/config/event";
 import { formatINR } from "@/lib/format-inr";
 import { NodeDot } from "../brand/node-dot";
 import { SectionHeader } from "../ui/section-header";
@@ -63,7 +63,7 @@ export function About() {
           index="01"
           eyebrow="About"
           title={event.headline}
-          description={`${event.name}, the flagship event of ${event.organiser}, is a two-day innovation festival at ${event.venue.name}, built around a ${String(event.hackathonHours)}-hour AI FinTech hackathon. Student engineers from ${String(event.collegeCount)} of Telangana's leading engineering colleges come together to compete, build and connect.`}
+          description={`${event.name}, the flagship event of ${event.organiser}, is a two-day innovation festival ${eventAtPlace}, built around a ${String(event.hackathonHours)}-hour AI FinTech hackathon. Student engineers from ${String(event.collegeCount)} of Telangana's leading engineering colleges come together to compete, build and connect.`}
         />
         <div className="flex flex-col justify-end gap-lg">
           <p className="text-body text-text-secondary" data-reveal>

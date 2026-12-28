@@ -1,6 +1,6 @@
 "use client";
 
-import { event, venueLabel } from "@/config/event";
+import { event, eventAtPlace } from "@/config/event";
 import { useSecond } from "@/lib/browser/use-second";
 import { indiaDate } from "@/lib/countdown";
 import { SectionHeader } from "../ui/section-header";
@@ -44,7 +44,7 @@ export function TimelineBoard({ serverToday }: { serverToday: string }) {
           index="03"
           eyebrow="Timeline"
           title="The event schedule"
-          description={`${event.dateLabel} at ${venueLabel}. Select a step to see what happens.`}
+          description={`${event.dateLabel} ${eventAtPlace}. Select a step to see what happens.`}
         />
         <EventSchedule nowMs={nowMs} />
       </>

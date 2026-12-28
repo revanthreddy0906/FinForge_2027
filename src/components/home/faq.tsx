@@ -4,6 +4,11 @@ import { FaqItem } from "../ui/faq-item";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
 
+const whereAndWhen =
+  event.venue === null
+    ? `In ${event.city} on ${event.dateLabel} (Saturday and Sunday). We'll announce the venue separately.`
+    : `${event.venue.name}, ${event.venue.address}, on ${event.dateLabel} (Saturday and Sunday).`;
+
 const faqs = [
   {
     q: "Who can take part?",
@@ -19,7 +24,7 @@ const faqs = [
   },
   {
     q: "Where and when is it?",
-    a: `${event.venue.name} (JHCC), ${event.venue.address}, on ${event.dateLabel} (Saturday and Sunday). It's a two-day festival with a ${String(event.hackathonHours)}-hour hackathon at its centre.`,
+    a: `${whereAndWhen} It's a two-day festival with a ${String(event.hackathonHours)}-hour hackathon at its centre.`,
   },
   {
     q: "When do we get the problem statements?",

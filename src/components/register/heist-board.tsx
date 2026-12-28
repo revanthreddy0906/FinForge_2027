@@ -2,7 +2,7 @@ import { BinaryRain } from "../brand/binary-rain";
 import type { CSSProperties, ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
-import { event, teamSizeLabel, venueLabel } from "@/config/event";
+import { event, eventPlace, teamSizeLabel } from "@/config/event";
 import { formatINR } from "@/lib/format-inr";
 import { EyeTracker } from "./eye-tracker";
 import {
@@ -173,7 +173,7 @@ export function HeistBoard() {
           The vault opens <span className="hand-note text-text-accent">soon.</span>
         </h1>
         <p className="mt-md max-w-[36rem] text-body-lg text-text-secondary">
-          {event.name} · {event.dateLabel} · {venueLabel}. Teams of {teamSizeLabel}. Until
+          {event.name} · {event.dateLabel} · {eventPlace}. Teams of {teamSizeLabel}. Until
           registration unlocks, try your luck on the dial.
         </p>
 
