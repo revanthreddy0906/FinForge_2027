@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-28
 
-## Alignment pass (branch `claude/project-thread-mwl6i3`, 28 Dec 2026, waiting for Revanth's OK)
+## Alignment pass (approved by Revanth, on `main` since 29 Dec 2026)
 
 - Two-paragraph text uses `TextColumns`: each column starts on the section's left edge or centre line,
   level with the box rows. Used in About, About CBIT FinFoundry and Judging criteria.
