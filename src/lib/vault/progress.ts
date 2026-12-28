@@ -1,35 +1,21 @@
-import { collegeName } from "@/config/colleges";
+export const PROGRESS_KEY = "finforge:vault";
 
-/** Kept on the visitor's device: which digits they've won, their college and a random player id. */
 export interface VaultProgress {
-  player: string;
-  college: string | null;
-  /** Case number to digit. */
-  digits: Readonly<Record<number, number>>;
+  /** Games solved, in order. */
+  won: number;
+  /** True once the player has opened the door. */
+  open: boolean;
 }
 
-export const PROGRESS_KEY = "finforge-vault";
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+export const freshProgress: VaultProgress = { won: 0, open: false };
 
-/** Reads saved progress, dropping anything that isn't exactly what we wrote. */
-export function parseProgress(raw: string | null): VaultProgress | null {
-  if (raw === null) return null;
-  let value: unknown;
-  try {
-    value = JSON.parse(raw);
-  } catch {
-    return null;
-  }
-  if (typeof value !== "object" || value === null) return null;
-  const { player, college, digits } = value as Record<string, unknown>;
-  if (typeof player !== "string" || !UUID.test(player)) return null;
-  const clean = Object.entries(typeof digits === "object" && digits !== null ? digits : {}).filter(
-    ([no, d]) =>
-      /^[1-9]$/.test(no) && typeof d === "number" && Number.isInteger(d) && d >= 0 && d <= 9,
-  );
-  return {
-    player,
-    college: typeof college === "string" && collegeName(college) ? college : null,
-    digits: Object.fromEntries(clean),
-  };
+/** Reads what the browser saved ("0" to the number of games, or "open"). Anything else starts over. */
+export function parseProgress(saved: string | null, games: number): VaultProgress {
+  if (saved === "open") return { won: games, open: true };
+  const won = saved !== null && /^\d$/.test(saved) ? Number(saved) : 0;
+  return won <= games ? { won, open: false } : freshProgress;
+}
+
+export function serializeProgress({ won, open }: VaultProgress): string {
+  return open ? "open" : String(won);
 }

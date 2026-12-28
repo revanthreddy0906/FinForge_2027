@@ -1,255 +1,149 @@
-import type { CaseFile } from "@/lib/cases/types";
-
-export interface VaultCase {
-  no: number;
+/**
+ * Crack the vault (/vault): four quick games, one PIN digit each. Kept simple on purpose, so it runs
+ * entirely in the browser and saves nothing about the player. The answers ship with the page, so
+ * don't attach a prize to it.
+ *
+ * All names, messages and payments are made up. Nothing here may hint at the problem statements.
+ */
+interface GameBase {
+  /** The PIN digit this game gives. */
+  digit: number;
   title: string;
-  /** The statement once the case is open, otherwise null and the page shows it locked. */
-  file: CaseFile | null;
-  /** When a locked case opens, once decided, e.g. "11 January". */
-  opensLabel: string | null;
+  brief: string;
+  /** Shown once solved: the one thing to remember. */
+  lesson: string;
 }
 
-/**
- * Crack the vault: each case solved gives one digit of the code. The answers and digits are only in
- * the database (docs/adr/0006-crack-the-vault.md), because this repository is public. A case is
- * playable when it has a `file` here AND `is_open` is true in private.vault_cases.
- *
- * TODO: both cases are SAMPLES written for the preview. The club still has to pick who writes and
- * checks the real ones, and nothing here may hint at the hackathon's problem statements.
- * TODO: opening dates for the locked cases (the idea is one about every two weeks until March).
- */
-export const vault = {
-  /** TODO: what solvers win (a reserved team slot, early registration, or a place on the board). */
-  prize: null as string | null,
-  /** While true the page says the cases are samples. */
-  samples: true as boolean,
-} as const;
+export interface ChoiceOption {
+  /** Small line above: a sender, or the time of a payment. */
+  label?: string;
+  text: string;
+  /** Small line below. */
+  detail?: string;
+  amount?: number;
+  /** Shown when picked, on every option except the answer. */
+  hint?: string;
+}
 
-export const vaultCases: readonly VaultCase[] = [
+export interface ChoiceGame extends GameBase {
+  kind: "choice";
+  /** Something to look at above the options: a payment request on a phone. */
+  request?: { from: string; amount: number; note: string };
+  options: readonly ChoiceOption[];
+}
+
+export interface LimitPayment {
+  who: string;
+  detail: string;
+  amount: number;
+  thief?: true;
+}
+
+export interface LimitGame extends GameBase {
+  kind: "limit";
+  max: number;
+  step: number;
+  payments: readonly LimitPayment[];
+}
+
+export type VaultGame = ChoiceGame | LimitGame;
+
+/** The digits spell the year of the event. */
+export const vaultGames: readonly VaultGame[] = [
   {
-    no: 1,
-    title: "The kirana counter",
-    opensLabel: null,
-    file: {
-      title: "The kirana counter",
-      customer: "Ramesh, 51, runs a grocery shop in Kukatpally",
-      facts: [
-        "His soundbox reads out every payment customers make",
-        "Buys rice from the same trader every week",
-        "Pays his bills himself, inside his bill app",
-      ],
-      payments: [
-        {
-          id: 1,
-          time: "8:20 am",
-          payee: "Customer",
-          detail: "Shop QR, soundbox read it out",
-          amount: 186,
-          credit: true,
-        },
-        {
-          id: 2,
-          time: "9:05 am",
-          payee: "Sri Venkateswara Traders",
-          detail: "Rice, same UPI ID for nine months",
-          amount: 14_200,
-        },
-        {
-          id: 3,
-          time: "10:30 am",
-          payee: "Soundbox Service Desk",
-          detail: "Caller asked him to approve a request to renew the device",
-          amount: 2500,
-        },
-        {
-          id: 4,
-          time: "11:15 am",
-          payee: "Customer",
-          detail: "Shop QR, soundbox read it out",
-          amount: 950,
-          credit: true,
-        },
-        {
-          id: 5,
-          time: "12:40 pm",
-          payee: "Refund to a customer",
-          detail: "Customer showed a screenshot of ₹4,000 sent by mistake",
-          amount: 4000,
-        },
-        {
-          id: 6,
-          time: "1:10 pm",
-          payee: "Customer",
-          detail: "Wedding order, soundbox read it out",
-          amount: 4350,
-          credit: true,
-        },
-        {
-          id: 7,
-          time: "2:45 pm",
-          payee: "Merchant Verify",
-          detail: "Scanned a QR code sent on WhatsApp",
-          amount: 1,
-        },
-        {
-          id: 8,
-          time: "2:47 pm",
-          payee: "Merchant Verify",
-          detail: "Scanned the same QR code again",
-          amount: 24_999,
-        },
-        {
-          id: 9,
-          time: "4:00 pm",
-          payee: "Electricity bill",
-          detail: "Paid in his bill app, consumer number matches",
-          amount: 6800,
-        },
-        {
-          id: 10,
-          time: "6:25 pm",
-          payee: "Sri Venkateswara Trader",
-          detail: "New UPI ID, message said the account had changed",
-          amount: 13_150,
-        },
-        {
-          id: 11,
-          time: "7:50 pm",
-          payee: "Lakshmi",
-          detail: "Saved contact, his wife",
-          amount: 500,
-        },
-        {
-          id: 12,
-          time: "9:40 pm",
-          payee: "Customer",
-          detail: "Shop QR, soundbox read it out",
-          amount: 1780,
-          credit: true,
-        },
-      ],
-    },
+    kind: "choice",
+    digit: 2,
+    title: "Which message is the scam?",
+    brief: "Three texts arrived this morning. Tap the fake one.",
+    options: [
+      {
+        label: "Your courier",
+        text: "Your parcel arrives today, 2 to 5 pm. Share the delivery code only once it's in your hands.",
+        hint: "That one is fine. It tells you to keep the code until the parcel arrives.",
+      },
+      {
+        label: "Bank alert",
+        text: "Your account closes TONIGHT. Tap this link and update your KYC to keep it open.",
+      },
+      {
+        label: "Your bank",
+        text: "₹450 spent on your card at a book fair. Not you? Call the number on the back of your card.",
+        hint: "That one is fine. It sends you to a number you already have, not to a link.",
+      },
+    ],
+    lesson: "Hurry plus a link is the oldest trick there is. Banks don't close accounts overnight.",
   },
   {
-    no: 2,
-    title: "The first salary",
-    opensLabel: null,
-    file: {
-      title: "The first salary",
-      customer: "Karthik, 22, two months into his first job",
-      facts: [
-        "Shares a flat in Miyapur with two friends",
-        "Has never taken a loan",
-        "Wants a flat of his own and some extra income",
-      ],
-      payments: [
-        {
-          id: 1,
-          day: "1 Dec",
-          time: "10:00 am",
-          payee: "Salary",
-          detail: "From his employer, same as last month",
-          amount: 32_000,
-          credit: true,
-        },
-        {
-          id: 2,
-          day: "1 Dec",
-          time: "6:20 pm",
-          payee: "Rohit",
-          detail: "Rent share, same as last month",
-          amount: 8000,
-        },
-        {
-          id: 3,
-          day: "2 Dec",
-          time: "9:15 am",
-          payee: "Placement Verification Cell",
-          detail: "Fee to confirm an interview slot",
-          amount: 1499,
-        },
-        {
-          id: 4,
-          day: "2 Dec",
-          time: "8:40 pm",
-          payee: "Movie tickets",
-          detail: "Paid inside the ticket app",
-          amount: 349,
-        },
-        {
-          id: 5,
-          day: "3 Dec",
-          time: "11:05 am",
-          payee: "QuickRupee Loan",
-          detail: "He installed the app but never applied",
-          amount: 3000,
-          credit: true,
-        },
-        {
-          id: 6,
-          day: "3 Dec",
-          time: "11:50 am",
-          payee: "QuickRupee Recovery",
-          detail: "Paid after a call that mentioned his contacts",
-          amount: 5200,
-        },
-        {
-          id: 7,
-          day: "4 Dec",
-          time: "1:30 pm",
-          payee: "Irani Chai",
-          detail: "Shop QR, usual phone",
-          amount: 120,
-        },
-        {
-          id: 8,
-          day: "5 Dec",
-          time: "7:10 pm",
-          payee: "Flat owner, advance",
-          detail: "Owner is abroad, flat seen only in photos",
-          amount: 15_000,
-        },
-        {
-          id: 9,
-          day: "6 Dec",
-          time: "8:45 am",
-          payee: "Rail tickets",
-          detail: "New payee, paid inside the rail app",
-          amount: 2360,
-        },
-        {
-          id: 10,
-          day: "6 Dec",
-          time: "9:30 pm",
-          payee: "Review Task Payout",
-          detail: "Paid for rating three hotels on a chat group",
-          amount: 150,
-          credit: true,
-        },
-        {
-          id: 11,
-          day: "6 Dec",
-          time: "10:55 pm",
-          payee: "Review Task Upgrade",
-          detail: "Deposit to unlock higher-paying tasks",
-          amount: 9000,
-        },
-        {
-          id: 12,
-          day: "7 Dec",
-          time: "10:30 am",
-          payee: "Amma",
-          detail: "Saved contact, more than he usually sends",
-          amount: 10_000,
-        },
-      ],
-    },
+    kind: "choice",
+    digit: 0,
+    title: "Which payment isn't Meera's?",
+    brief: "Meera is a school teacher who sleeps by eleven. Tap the payment a thief made.",
+    options: [
+      {
+        label: "8:05 am",
+        text: "Monthly bus pass",
+        detail: "Same as last month",
+        amount: 1300,
+        hint: "She buys that pass every month. Look for something out of character.",
+      },
+      {
+        label: "7:05 pm",
+        text: "Biryani for two",
+        detail: "Shop QR, her usual phone",
+        amount: 640,
+        hint: "Just dinner, from her own phone. Look for something out of character.",
+      },
+      {
+        label: "9:30 pm",
+        text: "Birthday gift to Nani",
+        detail: "Saved contact",
+        amount: 5000,
+        hint: "A big one, but it went to someone she knows. Look at the time and the phone.",
+      },
+      {
+        label: "2:14 am",
+        text: "Quick Mart",
+        detail: "New phone, first time here",
+        amount: 49_900,
+      },
+    ],
+    lesson: "Odd hour, new phone, huge amount. One clue can be chance. Three together is fraud.",
   },
-  { no: 3, title: "Case 3", opensLabel: null, file: null },
-  { no: 4, title: "Case 4", opensLabel: null, file: null },
-  { no: 5, title: "Case 5", opensLabel: null, file: null },
+  {
+    kind: "choice",
+    digit: 2,
+    title: "Arjun is selling his bicycle. What should he do?",
+    brief: "The buyer says the money is on its way, and this pops up on Arjun's phone.",
+    request: { from: "Bicycle buyer", amount: 8000, note: "Enter your PIN to receive the money" },
+    options: [
+      {
+        text: "Enter his PIN",
+        hint: "That would send ₹8,000 to the buyer. When does an app ask for your PIN?",
+      },
+      { text: "Decline it" },
+      {
+        text: "Ask for a smaller request first",
+        hint: "A small one is still a payment going out. When does an app ask for your PIN?",
+      },
+    ],
+    lesson: "Your PIN only ever sends money. You never need it to receive any.",
+  },
+  {
+    kind: "limit",
+    digit: 7,
+    title: "Set the limit that stops the thief",
+    brief:
+      "Someone has Sunita's phone. Drag the limit so all her own payments go through and the thief's don't.",
+    max: 50_000,
+    step: 1000,
+    payments: [
+      { who: "Sunita", detail: "Vegetables", amount: 340 },
+      { who: "Sunita", detail: "Electricity bill", amount: 2150 },
+      { who: "Sunita", detail: "Money for her mother", amount: 5000 },
+      { who: "Thief", detail: "Gift cards", amount: 18_500, thief: true },
+      { who: "Thief", detail: "New phone", amount: 42_000, thief: true },
+    ],
+    lesson:
+      "Too loose and the thief gets paid. Too tight and Sunita can't pay her bills. Fraud teams balance the two all day.",
+  },
 ];
-
-export const openCaseNumbers: ReadonlySet<number> = new Set(
-  vaultCases.filter((c) => c.file !== null).map((c) => c.no),
-);

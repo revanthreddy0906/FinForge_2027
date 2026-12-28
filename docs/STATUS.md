@@ -19,27 +19,17 @@ Last updated: 2026-12-26
 - Open question: the brochure puts teams in panels at random, while `/statements` (ADR-0005) has
   teams rank the statements. The timeline mentions only the random panel.
 
-## In review: engagement ideas, two versions (neither is on main)
+## In review: Crack the vault (`/vault`, not on main)
 
-- **Version 1** (branch `claude/project-thread-72tw6u`): the interactive pieces sit in the home page's
-  flow, and the vault is at `/vault`.
-- **Version 2** (branch `claude/project-thread-72tw6u-one-page`, this one; Revanth's request, 26 Dec
-  2026): everything interactive is on one page, `/lab` ("Fraud Lab", name not confirmed).
-  - On `/lab`: the cost-of-fraud counter, the 60-second case with the investigator badge, the model
-    tuner, Crack the vault with the college board, and the alarm-to-vault backdrop.
-  - On the home page: one teaser band under the hero (`src/components/home/lab-teaser.tsx`), a menu
-    link and the open sponsor slots. The rest is as on main.
-  - Register page: overlap at 1280px fixed, a switched-off spot for email alerts (`launchAlerts` in
-    `src/config/event.ts`), a button to the lab.
-- Database: migration `20261226090000_vault_cases.sql` is on **staging only**. Production needs
-  Revanth's OK.
-- Placeholders: the vault prize, the case dates, both sample cases, the college list, the sponsor slot
-  offers (internships aren't confirmed), email alerts.
-- Checks of version 2 (26 Dec 2026, local build): 295 unit; all e2e projects that need no staging
-  keys pass, with a stand-in vault database; axe clean; no overflow at 360/1024/1280. Lighthouse
-  mobile: home 96-97, `/lab` 99-100, accessibility and best practices 100 on both. `/lab` gets SEO 92
-  for the relative canonical link (see the team page's known issue). Semgrep couldn't run: its rules
-  host is blocked in that environment.
+- Revanth, 28 Dec 2026: one simple page with one vault and a four-digit PIN, one short game per digit,
+  and a small vault under the prize pool on the home page that leads to it. This replaces the two
+  earlier engagement versions; the menu and the Register page link to it too.
+- Games, answers and digits (2027) are in `src/config/vault.ts`. Everything runs in the browser: no
+  database, no accounts, no personal data. Progress is one value in localStorage. Because the answers
+  ship with the page, don't attach a prize to it.
+- The Register page's scene no longer overlaps between 1152px and 1280px.
+- The earlier versions' tables (`private.vault_cases`, `private.vault_solves`) exist on staging only and
+  nothing here uses them. Drop them once those previews are retired.
 
 ## Live: team page (`/team`, on main since 13 Dec 2026)
 

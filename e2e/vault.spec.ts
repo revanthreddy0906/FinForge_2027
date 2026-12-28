@@ -2,90 +2,101 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-// The database is a stand-in (vault-stub.mjs) with made-up answers: payments 1 and 2 are the scam
-// in case 1, and case 2 answers "locked".
-const NO_DB = "http://localhost:3100";
+const option = (page: Page, name: RegExp) => page.getByRole("button", { name });
+const pin = (page: Page) =>
+  page.getByRole("list", { name: "Vault PIN" }).getByRole("listitem").allInnerTexts();
 
-const caseRow = (page: Page, no: number) =>
-  page
-    .getByRole("listitem")
-    .filter({ has: page.getByRole("heading", { level: 3, name: `Case ${String(no)}` }) });
+const scan = async (page: Page) =>
+  (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id);
 
-async function flag(page: Page, no: number, ...payments: number[]) {
-  const list = caseRow(page, no).getByRole("list", { name: /Press the ones that belong/ });
-  for (const id of payments) {
-    await list
-      .getByRole("listitem")
-      .nth(id - 1)
-      .getByRole("button")
-      .click();
-  }
+const overflow = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+async function winFirstThree(page: Page) {
+  await option(page, /account closes TONIGHT/).click();
+  await page.getByRole("button", { name: "Next game" }).click();
+  await option(page, /Quick Mart/).click();
+  await page.getByRole("button", { name: "Next game" }).click();
+  await option(page, /Decline it/).click();
+  await page.getByRole("button", { name: "Next game" }).click();
 }
 
-test("a wrong answer says how close it was, and the right one wins a digit", async ({ page }) => {
-  await page.goto("/lab");
-  await page.getByLabel("Play for your college").selectOption("cbit");
-  await page.getByRole("button", { name: "Open case" }).first().click();
-  await expect(page.getByRole("button", { name: "Check my flags" })).toBeDisabled();
-  await flag(page, 1, 1, 5);
-  await page.getByRole("button", { name: "Check my flags" }).click();
-  await expect(page.getByText("You found 1 of 2 scam payments and blocked 1")).toBeVisible();
+test("the prize pool leads to the vault", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .locator("#prizes")
+    .getByRole("complementary", { name: "Crack the vault" })
+    .getByRole("link")
+    .click();
+  await expect(page).toHaveURL("/vault");
+  await expect(page.getByRole("heading", { level: 1, name: "Crack the vault" })).toBeVisible();
+});
 
-  await flag(page, 1, 5, 2);
-  await page.getByRole("button", { name: "Check my flags" }).click();
-  await expect(page.getByRole("heading", { name: "Cracked. Digit 1 is 4." })).toBeFocused();
-  await expect(page.getByText("1 of 5 digits found")).toBeVisible();
-  await expect(page.getByRole("table").getByText("CBIT", { exact: true })).toBeVisible();
+test("four games give the PIN and open the vault, by keyboard", async ({ page }) => {
+  await page.goto("/vault");
+  // A wrong pick explains itself and can't be picked again.
+  await option(page, /Your courier/).press("Enter");
+  await expect(page.getByText("That one is fine. It tells you to keep the code")).toBeVisible();
+  await expect(option(page, /Your courier/)).toHaveAttribute("aria-disabled", "true");
 
-  // The digit and the college are still there after a reload.
+  await option(page, /account closes TONIGHT/).press("Enter");
+  await expect(page.getByRole("heading", { name: "Got it. Digit 1 is 2." })).toBeFocused();
+  await page.getByRole("button", { name: "Next game" }).press("Enter");
+  await expect(page.getByRole("heading", { name: "Which payment isn't Meera's?" })).toBeFocused();
+  await option(page, /Quick Mart/).press("Enter");
+  await page.getByRole("button", { name: "Next game" }).press("Enter");
+  await option(page, /Decline it/).press("Enter");
+  await page.getByRole("button", { name: "Next game" }).press("Enter");
+
+  const limit = page.getByRole("slider", { name: /Biggest payment allowed/ });
+  await page.getByRole("button", { name: "Set the limit" }).press("Enter");
+  await expect(page.getByText("The thief still gets ₹60,500. Go lower.")).toBeVisible();
+  await limit.press("Home");
+  await page.getByRole("button", { name: "Set the limit" }).press("Enter");
+  await expect(page.getByText("That also stops Sunita's own")).toBeVisible();
+  for (let i = 0; i < 8; i++) await limit.press("ArrowRight");
+  await page.getByRole("button", { name: "Set the limit" }).press("Enter");
+  await expect(page.getByRole("heading", { name: "Got it. Digit 4 is 7." })).toBeFocused();
+
+  await page.getByRole("button", { name: "Open the vault" }).press("Enter");
+  await expect(page.getByRole("heading", { name: "You cracked it." })).toBeFocused();
+  await expect(page.locator(".vault-door.is-open")).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Register your team" })).toBeVisible();
+  expect((await pin(page)).map((t) => t.replace(/\D*(\d).*/s, "$1"))).toEqual(["2", "0", "2", "7"]);
+
+  await page.getByRole("button", { name: "Play again" }).press("Enter");
+  await expect(page.getByRole("heading", { name: "Which message is the scam?" })).toBeFocused();
+});
+
+test("digits won are still there after a reload", async ({ page }) => {
+  await page.goto("/vault");
+  await winFirstThree(page);
   await page.reload();
-  await expect(page.getByText("1 of 5 digits found")).toBeVisible();
-  await expect(page.getByLabel("Play for your college")).toHaveValue("cbit");
+  await expect(page.getByText("Digit 3 is 2")).toBeAttached();
+  await expect(page.getByRole("heading", { name: /Set the limit/ })).toBeVisible();
 });
 
-test("the fraud stamp never covers a payment's details", async ({ page, isMobile }) => {
-  test.skip(isMobile, "On phones the stamp sits above the amount, clear of the details.");
-  // Measured at rest: the stamp lands from a larger size.
+test("the vault is accessible, fits the screen and runs clean", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/lab");
-  await page.getByRole("button", { name: "Open case" }).first().click();
-  await flag(page, 1, 3, 5, 10);
-  const overlaps = await page.evaluate(() =>
-    [...document.querySelectorAll(".case-stamp")].map((stamp) => {
-      const range = document.createRange();
-      const detail = stamp.previousElementSibling;
-      if (detail) range.selectNodeContents(detail);
-      return stamp.getBoundingClientRect().left < range.getBoundingClientRect().right;
-    }),
-  );
-  expect(overlaps).toEqual([false, false, false]);
-});
-
-test("a case the database hasn't opened is explained", async ({ page }) => {
-  await page.goto("/lab");
-  await caseRow(page, 2).getByRole("button", { name: "Open case" }).click();
-  await flag(page, 2, 1);
-  await page.getByRole("button", { name: "Check my flags" }).click();
-  await expect(page.getByText("This case isn't open yet.")).toBeVisible();
-});
-
-test("the page still works when the database is down", async ({ page }) => {
-  await page.goto(`${NO_DB}/lab`);
-  await expect(page.getByRole("heading", { level: 1, name: "Fraud Lab" })).toBeVisible();
-  await page.getByRole("button", { name: "Open case" }).first().click();
-  await flag(page, 1, 1);
-  await page.getByRole("button", { name: "Check my flags" }).click();
-  await expect(page.getByText("The vault didn't answer.")).toBeVisible();
-});
-
-test("is accessible and fits the screen", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/lab");
-  await page.getByRole("button", { name: "Open case" }).first().click();
-  await flag(page, 1, 1);
-  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBe(0);
+  await page.goto("/vault");
+  await option(page, /Your courier/).click();
+  await page.waitForTimeout(300);
+  expect(await scan(page)).toEqual([]);
+  expect(await overflow(page)).toBe(0);
+  await winFirstThree(page);
+  await page.waitForTimeout(300);
+  expect(await scan(page)).toEqual([]);
+  expect(await overflow(page)).toBe(0);
+  await page.getByRole("slider").fill("10000");
+  await page.getByRole("button", { name: "Set the limit" }).click();
+  await page.getByRole("button", { name: "Open the vault" }).click();
+  await page.waitForTimeout(300);
+  expect(await scan(page)).toEqual([]);
+  expect(await overflow(page)).toBe(0);
+  expect(errors).toEqual([]);
 });

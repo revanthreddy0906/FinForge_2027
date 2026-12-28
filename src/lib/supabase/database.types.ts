@@ -265,22 +265,6 @@ export type Database = {
         Args: { p_reference: string; p_statement: number };
         Returns: undefined;
       };
-      check_vault_case: {
-        Args: {
-          p_case: number;
-          p_college: string;
-          p_flagged: number[];
-          p_player: string;
-        };
-        Returns: {
-          blocked: number;
-          caught: number;
-          cracked: boolean;
-          debrief: string;
-          digit: number;
-          scams: number;
-        }[];
-      };
       current_user_is_admin: { Args: never; Returns: boolean };
       mark_order_paid: {
         Args: {
@@ -350,14 +334,6 @@ export type Database = {
         Returns: {
           outcome: string;
           submitted_at: string;
-        }[];
-      };
-      vault_board: {
-        Args: never;
-        Returns: {
-          college_id: string;
-          investigators: number;
-          solved: number;
         }[];
       };
     };

@@ -61,9 +61,7 @@ export function Reveal({ children, className }: { children: ReactNode; className
           for (const el of [...items, ...rules]) el.style.removeProperty("transform");
         });
       },
-      // Measured against the screen, not the section: 20% of a section taller than five screens
-      // could never be in view, and its content would stay hidden.
-      { rootMargin: "0px 0px -20% 0px" },
+      { threshold: 0.2 },
     );
     observer.observe(root);
     return () => {

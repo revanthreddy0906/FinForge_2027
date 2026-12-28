@@ -32,15 +32,11 @@ JS sets initial states only after hydration and only when in view below the fold
 All durations and easings read the `--duration-*` / `--ease-*` tokens (CSS) or `tokens.motion` (JS), so the
 reduced-motion overrides in `globals.css` apply everywhere.
 
-## Fraud Lab (`/lab`, `src/app/engagement.css`)
+## Crack the vault (`/vault`, `src/app/vault.css`)
 
-| Moment         | Trigger               | What moves                                                             | Reduced motion          |
-| -------------- | --------------------- | ---------------------------------------------------------------------- | ----------------------- |
-| Teaser stamp   | Teaser in view (home) | Scale 1.8 to 1 and fade                                                | Stamp in place          |
-| Alarm to vault | Page scroll (CSS)     | Three fixed backdrops cross-fade: lasers, circuit traces, sealed vault | Circuit traces only     |
-| Padlock closes | Finale in view        | Shackle `translateY`                                                   | Shown closed            |
-| Cost counter   | Every second          | Digit strips roll (`translateY`); can be paused                        | Digits change, no roll  |
-| Fraud stamp    | Payment flagged       | Scale 1.6 to 1 and fade                                                | Stamp appears           |
-| Tuner locks    | Slider moved          | Shackles open and close                                                | Change without moving   |
-| Vault dial     | Digit won             | Dial turns to the digit; the door swings open on the fifth             | Changes without turning |
-| Badge tilt     | Pointer over badge    | 3D tilt, up to 9 degrees                                               | No tilt                 |
+| Moment      | Trigger                    | What moves                        | Reduced motion          |
+| ----------- | -------------------------- | --------------------------------- | ----------------------- |
+| Teaser dial | Scroll (CSS), hover, focus | Dial rotates                      | Still                   |
+| Vault dial  | Digit won                  | One full turn and on to the digit | Changes without turning |
+| PIN digit   | Digit won                  | Drops 60% and fades in            | Appears                 |
+| Vault door  | "Open the vault"           | Door swings on its hinge          | Opens at once           |

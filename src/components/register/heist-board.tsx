@@ -19,7 +19,6 @@ import {
   ShieldArt,
   SparkleArt,
 } from "./heist-doodles";
-import { LaunchAlert } from "./launch-alert";
 import { VaultGame } from "./vault-game";
 import { WideOnly } from "./wide-only";
 
@@ -175,14 +174,13 @@ export function HeistBoard() {
         </h1>
         <p className="mt-md max-w-[36rem] text-body-lg text-text-secondary">
           {event.name} · {event.dateLabel} · {venueLabel}. Teams of {teamSizeLabel}. Until
-          registration unlocks, work the cases to win the code.
+          registration unlocks, try your luck on the dial.
         </p>
 
         <div className="relative mt-[5.5rem] w-full max-w-72 md:mt-[7rem] md:max-w-104 min-[80rem]:mt-2xl">
           <NarrowDoodles />
           <VaultGame dateLabel={event.dateLabel} />
         </div>
-        <LaunchAlert />
 
         <div className="mt-xl flex flex-col items-center gap-sm md:flex-row">
           <a
@@ -194,8 +192,8 @@ export function HeistBoard() {
             <span>Follow @{event.instagram.handle} for the launch date</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <ButtonLink href="/lab" prefetch={false} variant="secondary">
-            Open the Fraud Lab
+          <ButtonLink href="/vault" prefetch={false} variant="secondary">
+            Crack the vault
           </ButtonLink>
         </div>
       </div>

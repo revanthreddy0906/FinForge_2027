@@ -2,7 +2,6 @@ import { About } from "@/components/home/about";
 import { Faq } from "@/components/home/faq";
 import { Footer } from "@/components/home/footer";
 import { Hero } from "@/components/home/hero";
-import { LabTeaser } from "@/components/home/lab-teaser";
 import { Prizes } from "@/components/home/prizes";
 import { Sponsors } from "@/components/home/sponsors";
 import { Theme } from "@/components/home/theme";
@@ -21,7 +20,6 @@ export default function Home() {
       <SiteNav />
       <main id="main" className="flex-1">
         <Hero />
-        <LabTeaser />
         <About />
         <Theme />
         <Timeline />
