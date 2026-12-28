@@ -1,6 +1,14 @@
 # Project status
 
-Last updated: 2026-12-26
+Last updated: 2026-12-28
+
+## Taken off the site until announced (Revanth, 28 Dec 2026)
+
+- **Venue:** the site names only Hyderabad. Set `event.venue` in `src/config/event.ts` to bring it
+  back in the text, and update the two share images and their `.alt.txt` files by hand.
+- **Sponsors:** link and section removed. The club email moved to the footer.
+- **Team page:** `/team` returns 404. Page, details and photos are kept; the steps to bring it back
+  are in `src/config/nav.ts`.
 
 ## Counter and two-part timeline (approved by Revanth, on `main` since 26 Dec 2026)
 
@@ -19,7 +27,7 @@ Last updated: 2026-12-26
 - Open question: the brochure puts teams in panels at random, while `/statements` (ADR-0005) has
   teams rank the statements. The timeline mentions only the random panel.
 
-## Live: team page (`/team`, on main since 13 Dec 2026)
+## Team page (built 13 Dec 2026, offline since 28 Dec 2026)
 
 - Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
   `scripts/team-photo.mjs`. Cards open the full intro in a native dialog, with no server call.

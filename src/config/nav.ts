@@ -6,8 +6,12 @@ interface NavLink {
 }
 
 /**
- * Header and footer links: the home page sections, then the separate pages. Rooted at "/" so they
+ * Header and footer links: the home page sections, then any separate pages. Rooted at "/" so they
  * work from any page.
+ *
+ * The team page is offline until the team is announced. To bring it back: rename src/app/_team to
+ * src/app/team, add { href: "/team", label: "Team", prefetch: false } here, and follow the note in
+ * e2e/team.spec.ts.
  */
 export const navLinks: readonly NavLink[] = [
   { href: "/#about", label: "About" },
@@ -15,5 +19,4 @@ export const navLinks: readonly NavLink[] = [
   { href: "/#timeline", label: "Timeline" },
   { href: "/#prizes", label: "Prizes" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/team", label: "Team", prefetch: false },
 ];
