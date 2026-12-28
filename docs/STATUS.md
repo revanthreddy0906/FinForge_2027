@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-28
 
+## Alignment pass (branch `claude/project-thread-mwl6i3`, 28 Dec 2026, waiting for Revanth's OK)
+
+- Two-paragraph text uses `TextColumns`: each column starts on the section's left edge or centre line,
+  level with the box rows. Used in About, About CBIT FinFoundry and Judging criteria.
+- The nav lines up with the page content; the hero facts are three equal chips while the venue is off.
+- Running text is all sage; cream is for titles and labels only.
+- Fixed the last FAQ answer, which showed raw template code instead of the Instagram handle.
+- `e2e/home.spec.ts` checks the alignment and that no template code reaches the page.
+
 ## Professional wording (approved by Revanth, on `main` since 28 Dec 2026)
 
 - All public copy is formal and plain: no jokes or slang, "organisers" with British spelling, and

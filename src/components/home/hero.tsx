@@ -51,16 +51,19 @@ export async function Hero() {
         </h1>
         <BrandTagline className="hero-rise leading-relaxed max-w-[22rem] text-[0.75rem] tracking-[0.12em] text-balance sm:max-w-none sm:text-body-sm md:text-body-lg md:tracking-[0.16em]" />
         <p
-          className="hero-lift max-w-[40rem] text-body-lg text-pretty text-text-secondary"
+          className="hero-lift max-w-[40rem] text-body-lg text-balance text-text-secondary"
           style={i(3)}
         >
           {event.format}, held over two days around a {String(event.hackathonHours)}-hour hackathon
           on fraud detection and cybersecurity. {String(event.teamCount)} teams will build systems
           that make digital finance safer.
         </p>
-        {/* The facts as three chips; each label starts at a lit node. */}
+        {/*
+         * The facts as three chips; each label starts at a lit node. Equal widths, until a full
+         * venue name needs the middle one to grow.
+         */}
         <dl
-          className="hero-rise relative grid w-full max-w-[46rem] gap-md sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-md"
+          className={`hero-rise relative grid w-full max-w-[46rem] gap-md ${event.venue === null ? "sm:grid-cols-3" : "sm:grid-cols-[auto_minmax(0,1fr)_auto]"}`}
           style={i(4)}
         >
           {facts.map(([k, v]) => (

@@ -2,6 +2,7 @@ import { event, eventAtPlace } from "@/config/event";
 import { formatINR } from "@/lib/format-inr";
 import { NodeDot } from "../brand/node-dot";
 import { SectionHeader } from "../ui/section-header";
+import { TextColumns } from "../ui/text-columns";
 import { Section } from "./section";
 
 /** "Why FinForge", from the official event document and brochure. */
@@ -57,21 +58,21 @@ export function About() {
 
   return (
     <Section id="about" labelledBy="about-title">
-      <div className="grid gap-2xl lg:grid-cols-[1.2fr_1fr] lg:gap-3xl">
-        <SectionHeader
-          id="about-title"
-          index="01"
-          eyebrow="About"
-          title={event.headline}
-          description={`${event.name}, the flagship event of ${event.organiser}, is a two-day innovation festival ${eventAtPlace}, built around a ${String(event.hackathonHours)}-hour AI FinTech hackathon. Student engineers from ${String(event.collegeCount)} of Telangana's leading engineering colleges come together to compete, build and connect.`}
-        />
-        <div className="flex flex-col justify-end gap-lg">
-          <p className="text-body text-text-secondary" data-reveal>
-            FinForge is more than a hackathon. It is a platform where talent, industry and
-            opportunity meet, and where every team is encouraged to{" "}
-            <strong className="font-semibold text-text-primary">aim for excellence.</strong>
+      <div className="flex flex-col gap-md">
+        <SectionHeader id="about-title" index="01" eyebrow="About" title={event.headline} />
+        <TextColumns large>
+          <p data-reveal>
+            {event.name}, the flagship event of {event.organiser}, is a{" "}
+            <span className="whitespace-nowrap">two-day</span> innovation festival {eventAtPlace},
+            built around a {String(event.hackathonHours)}-hour AI FinTech hackathon. Student
+            engineers from {String(event.collegeCount)} of Telangana&apos;s leading engineering
+            colleges come together to compete, build and connect.
           </p>
-        </div>
+          <p data-reveal>
+            FinForge is more than a hackathon. It is a platform where talent, industry and
+            opportunity meet, and where every team is encouraged to aim for excellence.
+          </p>
+        </TextColumns>
       </div>
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border-subtle bg-border-subtle xl:grid-cols-4">
         {stats.map(([value, label]) => (
@@ -118,14 +119,17 @@ export function About() {
                 <NodeDot />
                 {rule.title}
               </p>
-              <p className="text-body text-text-secondary">{rule.body}</p>
+              {/* Lines the text up with the title: the node's width plus the gap after it. */}
+              <p className="pl-[calc(0.5rem+var(--spacing-sm))] text-body text-text-secondary">
+                {rule.body}
+              </p>
             </li>
           ))}
         </ul>
       </div>
       <div className="flex flex-col gap-lg" data-reveal>
         <h3 className="font-display text-heading-3 text-text-display">About {event.organiser}</h3>
-        <div className="grid gap-md text-body text-text-secondary lg:grid-cols-2 lg:gap-3xl">
+        <TextColumns>
           <p>
             Founded in 2025, FinFoundry is a student-led financial literacy and innovation club at
             Chaitanya Bharathi Institute of Technology (CBIT), bringing together finance, technology
@@ -136,7 +140,7 @@ export function About() {
             the club helps students turn curiosity into competence and ideas into impact. Its
             international finance lecture featured Magdalena Partac of Anglia Ruskin University, UK.
           </p>
-        </div>
+        </TextColumns>
       </div>
     </Section>
   );

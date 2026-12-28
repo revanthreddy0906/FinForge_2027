@@ -16,7 +16,7 @@ export function Footer() {
           <div className="flex max-w-[22rem] flex-col gap-md">
             <Logo />
             <p className="text-body-sm text-text-secondary">
-              A {event.organiser} event. {event.tagline}.
+              A {event.organiser} event. <span className="inline-block">{event.tagline}.</span>
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-2xl">

@@ -2,6 +2,7 @@ import { event } from "@/config/event";
 import { NodeDot } from "../brand/node-dot";
 import { Card } from "../ui/card";
 import { SectionHeader } from "../ui/section-header";
+import { TextColumns } from "../ui/text-columns";
 import { Section } from "./section";
 
 /** "The problem in numbers", from the official event document and brochure. */
@@ -66,7 +67,7 @@ export function Theme() {
       </div>
 
       <div
-        className="grid items-center gap-xl rounded-md border border-border-strong bg-bg-deep p-lg sm:p-xl lg:grid-cols-2 lg:gap-3xl lg:p-2xl"
+        className="grid items-start gap-xl rounded-md border border-border-strong bg-bg-deep p-lg sm:p-xl lg:grid-cols-2 lg:gap-3xl lg:p-2xl"
         data-reveal
       >
         <div className="flex flex-col gap-md">
@@ -78,7 +79,7 @@ export function Theme() {
             security that only knows past fraud patterns struggles against attacks on digital
             identities, human trust and real-time payments.
           </p>
-          <p className="text-body-lg text-text-primary">
+          <p className="text-body text-text-secondary">
             Defending against AI-driven fraud requires more capable AI.
           </p>
         </div>
@@ -145,7 +146,7 @@ export function Theme() {
           ))}
         </ul>
         {/* Wording from the event brochure. */}
-        <div className="grid gap-md text-body text-text-secondary lg:grid-cols-2 lg:gap-3xl">
+        <TextColumns>
           <p>
             Each team will be assessed against a clearly defined set of performance parameters,
             ensuring that innovation is measured not merely by the sophistication of an idea, but by
@@ -157,7 +158,7 @@ export function Theme() {
             panel of experts with domain expertise in Artificial Intelligence, Financial Technology,
             and related industry verticals.
           </p>
-        </div>
+        </TextColumns>
       </div>
     </Section>
   );

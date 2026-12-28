@@ -66,13 +66,13 @@ export function SiteNav() {
   return (
     <header
       className={
-        "sticky top-0 z-50 border-b bg-bg-canvas transition-colors duration-(--duration-fast) " +
+        "sticky top-0 z-50 border-b bg-bg-canvas px-gutter transition-colors duration-(--duration-fast) " +
         (scrolled || open ? "border-border-subtle" : "border-transparent")
       }
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-content items-center justify-between gap-lg px-gutter md:h-20"
+        className="mx-auto flex h-16 max-w-content items-center justify-between gap-lg md:h-20"
       >
         <Link href="/" onClick={close}>
           <Logo />

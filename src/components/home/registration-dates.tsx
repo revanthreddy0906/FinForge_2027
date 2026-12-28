@@ -120,10 +120,7 @@ export function RegistrationDates({ today }: { today: string }) {
           status={earlyBird}
         />
       </div>
-      <ul
-        className="grid gap-md text-body text-text-secondary md:grid-cols-3 md:gap-lg"
-        data-reveal
-      >
+      <ul className="flex flex-col gap-sm text-body text-text-secondary" data-reveal>
         {goodToKnow.map((fact) => (
           <li key={fact} className="flex gap-sm">
             <NodeDot kind="solid" className="mt-2" />

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 const digits = async (page: Page) =>
@@ -190,4 +190,42 @@ test("the footer shows the club email only after a click, and it fits", async ({
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     ),
   ).toBe(0);
+});
+
+test("text lines up with the boxes and header around it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const box = async (locator: Locator) => {
+    const found = await locator.boundingBox();
+    if (!found) throw new Error("not visible");
+    return found;
+  };
+  const about = page.locator("#about");
+  const intro = await box(about.getByText("the flagship event of"));
+  const platform = await box(about.getByText("FinForge is more than a hackathon."));
+  const judging = page.locator("#theme");
+  const criteria = await box(judging.getByRole("listitem").filter({ hasText: "Responsible AI" }));
+  const assessed = await box(judging.getByText("Each team will be assessed"));
+  const panels = await box(judging.getByText("To ensure a fair, rigorous"));
+  const logo = await box(page.getByRole("navigation", { name: "Main" }).getByRole("link").first());
+  const near = (a: number, b: number) => {
+    expect(Math.abs(a - b)).toBeLessThanOrEqual(2);
+  };
+
+  near(logo.x, intro.x);
+  near(assessed.x, intro.x);
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    near(platform.y, intro.y);
+    near(platform.x, criteria.x);
+    near(panels.y, assessed.y);
+    near(panels.x, criteria.x);
+  } else {
+    near(platform.x, intro.x);
+    near(panels.x, assessed.x);
+  }
+});
+
+test("no unfilled template text reaches the page", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("main").textContent()).not.toContain("${");
 });

@@ -246,6 +246,14 @@
     line-height: var(--text-body--line-height);
   }
 
+  /* No single word left alone on a paragraph's last line. */
+  p,
+  li,
+  dt,
+  dd {
+    text-wrap: pretty;
+  }
+
   /*
    * Labels, timers and IDs use JetBrains Mono. Tailwind's text-* tokens cannot carry a family, so
    * the two mono type tokens set it here (base layer, so a font-* utility still wins).
