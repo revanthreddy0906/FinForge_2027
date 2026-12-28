@@ -64,9 +64,11 @@ export function About() {
           <p data-reveal>
             {event.name}, the flagship event of {event.organiser}, is a{" "}
             <span className="whitespace-nowrap">two-day</span> innovation festival {eventAtPlace},
-            built around a {String(event.hackathonHours)}-hour AI FinTech hackathon. Student
-            engineers from {String(event.collegeCount)} of Telangana&apos;s leading engineering
-            colleges come together to compete, build and connect.
+            built around a{" "}
+            <span className="whitespace-nowrap">{String(event.hackathonHours)}-hour</span> AI
+            FinTech hackathon. Student engineers from {String(event.collegeCount)} of
+            Telangana&apos;s leading engineering colleges come together to compete, build and
+            connect.
           </p>
           <p data-reveal>
             FinForge is more than a hackathon. It is a platform where talent, industry and
