@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { formatINR } from "@/lib/format-inr";
-import { eligibilityLabel, event, prizePerStatement, teamSizeLabel, venueLabel } from "./event";
+import {
+  eligibilityLabel,
+  event,
+  placeLabel,
+  placePhrase,
+  prizePerStatement,
+  teamSizeLabel,
+} from "./event";
 
 describe("event config", () => {
   it("keeps the agreed facts", () => {
@@ -8,8 +15,19 @@ describe("event config", () => {
     expect(event.team).toEqual({ size: 5 });
     expect(event.teamCount).toBe(75);
     expect(event.collegeCount).toBe(50);
-    expect(venueLabel).toBe("Jubilee Hills Convention Centre, Hyderabad");
     expect(teamSizeLabel).toBe("5 members");
+  });
+
+  it("names only the city until the venue is announced", () => {
+    expect(event.venue).toBeNull();
+    expect(placeLabel(null)).toBe("Hyderabad");
+    expect(placePhrase(null)).toBe("in Hyderabad");
+  });
+
+  it("adds the venue to every place line once it is set", () => {
+    const venue = { name: "Example Hall", address: "1 Example Road, Hyderabad 500001" };
+    expect(placeLabel(venue)).toBe("Example Hall, Hyderabad");
+    expect(placePhrase(venue)).toBe("at Example Hall, Hyderabad");
   });
 
   it("splits the whole prize pool across the problem statements", () => {

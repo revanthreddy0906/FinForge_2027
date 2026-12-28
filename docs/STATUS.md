@@ -1,6 +1,14 @@
 # Project status
 
-Last updated: 2026-12-26
+Last updated: 2026-12-28
+
+## Taken off the site until announced (Revanth, 28 Dec 2026)
+
+- **Venue:** the site names only Hyderabad. Set `event.venue` in `src/config/event.ts` to bring it
+  back in the text, and update the two share images and their `.alt.txt` files by hand.
+- **Sponsors:** link and section removed. The club email moved to the footer.
+- **Team page:** `/team` returns 404. Page, details and photos are kept; the steps to bring it back
+  are in `src/config/nav.ts`.
 
 ## Counter and two-part timeline (approved by Revanth, on `main` since 26 Dec 2026)
 
@@ -31,7 +39,7 @@ Last updated: 2026-12-26
 - The earlier versions' tables (`private.vault_cases`, `private.vault_solves`) exist on staging only and
   nothing here uses them. Drop them once those previews are retired.
 
-## Live: team page (`/team`, on main since 13 Dec 2026)
+## Team page (built 13 Dec 2026, offline since 28 Dec 2026)
 
 - Everyone is listed in `src/config/team.ts`, in the FinFoundry roster's order; photos are made with
   `scripts/team-photo.mjs`. Cards open the full intro in a native dialog, with no server call.
@@ -99,7 +107,7 @@ Last updated: 2026-12-26
   2027 (`startDate`/`endDate` set, ready for JSON-LD in the SEO step), two-day festival with a
   24-hour hackathon, 75 teams, 25 colleges, prize extras, "Why FinForge", theme copy with the
   problem-in-numbers stats and sources, the four "Come prepared" areas, judging criteria, FAQ,
-  club contact email and organizer phone numbers (sponsors section and footer)
+  club contact email and organizer phone numbers (footer)
 
 - **Step 5, Supabase schema** (ADR `docs/adr/0001-registration-database.md`)
   - Tables `teams`, `team_members`, `contact_messages`, view `admin_registrations`; private
@@ -260,7 +268,7 @@ Last updated: 2026-12-26
   Staging e2e flow passes in CI; k6 burst of 75 submits from one IP and 1,000 users on the results
   page passed (see `docs/load-testing.md`). Make the QR code once the production domain is final.
 - Content TODOs: registration window, results date, tracks and problem statements (the document
-  says they are revealed minutes before the timer starts), sponsors, official logo SVG
+  says they are revealed minutes before the timer starts), official logo SVG
 - Eligibility and prizes (Revanth, 13 Dec 2026): engineering colleges only, current students or
   2025 and later graduates; one theme with 4 problem statements, ₹75,000 each (₹50,000 winner,
   ₹25,000 runner-up). Registration does not check eligibility
@@ -269,7 +277,7 @@ Last updated: 2026-12-26
   staging and production (13 Dec 2026)
 - Event brochure content (Revanth, 13 Dec 2026): "biggest" instead of "first" festival, 50
   Telangana colleges instead of 25, 4 judging panels, About CBIT FinFoundry,
-  RBI fraud figures, full venue address. The India fraud panel replaces the Crédit Mutuel Arkéa story. Left out: participant numbers, the Minister session
+  RBI fraud figures. The India fraud panel replaces the Crédit Mutuel Arkéa story. Left out: participant numbers, the Minister session
   (not confirmed) and everything about sponsorship tiers
 - Event document decisions (Revanth, 27 Nov 2026): dates 20–21 March 2027 confirmed; the public
   contact is the club address (click to reveal) plus organizers Pranathi Vemuri and Revanth

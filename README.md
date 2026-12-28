@@ -1,7 +1,7 @@
 # FinForge 2027
 
 Official website for **FinForge 2027**, a Fraud Detection and Cybersecurity hackathon run by the
-FinFoundry club at Jubilee Hills Convention Centre, Hyderabad, in March 2027.
+FinFoundry club in Hyderabad, in March 2027.
 
 ## Stack
 

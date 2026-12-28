@@ -23,6 +23,12 @@ export interface DateWindow {
   readonly to: string | null;
 }
 
+export interface Venue {
+  readonly name: string;
+  /** Full postal address, for the FAQ. */
+  readonly address: string;
+}
+
 export type HackathonPhase = "build" | "pitch" | "awards";
 
 export interface HackathonStage {
@@ -74,11 +80,14 @@ export const event = {
   dateLabel: "20–21 March 2027",
   shortDateLabel: "20–21 Mar 2027",
 
-  venue: {
-    name: "Jubilee Hills Convention Centre",
-    city: "Hyderabad",
-    address: "1031, Rd No. 51, Silent Valley Hills, Jubilee Hills, Hyderabad, Telangana 500033",
-  },
+  city: "Hyderabad",
+  /**
+   * Null until the venue is announced: the site then names only the city. Setting it puts the venue
+   * back everywhere in the text. The share images (src/app/opengraph-image.jpg and
+   * twitter-image.jpg, plus their .alt.txt files) are pictures, so update those by hand.
+   * This repository is public, so don't note the venue here before the announcement.
+   */
+  venue: null as Venue | null,
 
   /** Every team has exactly this many members, leader included. Mirrors the database rule. */
   team: { size: 5 },
@@ -114,9 +123,6 @@ export const event = {
 
   // TODO: tracks and problem statements (to be released; revealed when the timer starts).
   tracks: null as null | readonly { title: string; description: string }[],
-
-  // TODO: sponsors.
-  sponsors: [] as readonly { name: string; url: string }[],
 
   /** Organizer contacts from the event document, in the order they should appear. */
   contacts: [
@@ -220,7 +226,16 @@ export const event = {
   ] satisfies readonly HackathonStage[],
 } as const;
 
-export const venueLabel = `${event.venue.name}, ${event.venue.city}`;
+/** "Hyderabad", or "Venue, Hyderabad" once the venue is announced. */
+export function placeLabel(venue: Venue | null): string {
+  return venue === null ? event.city : `${venue.name}, ${event.city}`;
+}
+/** The same place inside a sentence: "in Hyderabad" or "at Venue, Hyderabad". */
+export function placePhrase(venue: Venue | null): string {
+  return `${venue === null ? "in" : "at"} ${placeLabel(venue)}`;
+}
+export const eventPlace = placeLabel(event.venue);
+export const eventAtPlace = placePhrase(event.venue);
 export const teamSizeLabel = `${String(event.team.size)} members`;
 /** Prize money for one problem statement, in rupees. */
 export const prizePerStatement =

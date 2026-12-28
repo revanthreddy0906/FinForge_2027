@@ -1,6 +1,15 @@
 import { expect, test } from "./fixtures";
 
-test.describe("team page", () => {
+test("the team page is offline and nothing links to it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href*="/team"]')).toHaveCount(0);
+  const response = await page.goto("/team");
+  expect(response?.status()).toBe(404);
+});
+
+// The page is offline until the team is announced (see src/config/nav.ts). When it returns, delete
+// the test above, change describe.skip to describe, and add "/team" to security-headers.spec.ts.
+test.describe.skip("team page", () => {
   test("is reached from the main nav and the footer", async ({ page, isMobile }) => {
     const requested: string[] = [];
     page.on("request", (r) => requested.push(new URL(r.url()).pathname));

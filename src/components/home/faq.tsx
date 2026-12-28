@@ -4,6 +4,11 @@ import { FaqItem } from "../ui/faq-item";
 import { SectionHeader } from "../ui/section-header";
 import { Section } from "./section";
 
+const whereAndWhen =
+  event.venue === null
+    ? `In ${event.city} on ${event.dateLabel} (Saturday and Sunday). We'll announce the venue separately.`
+    : `${event.venue.name}, ${event.venue.address}, on ${event.dateLabel} (Saturday and Sunday).`;
+
 const faqs = [
   {
     q: "Who can take part?",
@@ -19,7 +24,7 @@ const faqs = [
   },
   {
     q: "Where and when is it?",
-    a: `${event.venue.name} (JHCC), ${event.venue.address}, on ${event.dateLabel} (Saturday and Sunday). It's a two-day festival with a ${String(event.hackathonHours)}-hour hackathon at its centre.`,
+    a: `${whereAndWhen} It's a two-day festival with a ${String(event.hackathonHours)}-hour hackathon at its centre.`,
   },
   {
     q: "When do we get the problem statements?",
@@ -41,9 +46,9 @@ const faqs = [
 
 export function Faq() {
   return (
-    <Section id="faq" labelledBy="faq-title" tone="surface">
+    <Section id="faq" labelledBy="faq-title">
       <div className="grid gap-2xl lg:grid-cols-[1fr_1.4fr] lg:gap-3xl">
-        <SectionHeader id="faq-title" index="06" eyebrow="FAQ" title="Questions, answered" />
+        <SectionHeader id="faq-title" index="05" eyebrow="FAQ" title="Questions, answered" />
         <div className="border-t border-border-default" data-reveal>
           {faqs.map((f, i) => (
             <FaqItem key={f.q} question={f.q} defaultOpen={i === 0}>

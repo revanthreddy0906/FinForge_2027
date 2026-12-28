@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { event, teamSizeLabel, venueLabel } from "@/config/event";
+import { event, eventPlace, teamSizeLabel } from "@/config/event";
 import { countdownWindow } from "@/lib/countdown";
 import { todayInIndia } from "@/lib/server/today";
 import { BinaryRain } from "../brand/binary-rain";
@@ -31,7 +31,7 @@ export async function Hero() {
   const badge = statusBadge[event.registration];
   const facts = [
     ["When", event.dateLabel],
-    ["Where", venueLabel],
+    ["Where", eventPlace],
     ["Teams", teamSizeLabel],
   ] as const;
 

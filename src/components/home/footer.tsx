@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { event, venueLabel } from "@/config/event";
+import { event, eventPlace } from "@/config/event";
 import { navLinks } from "@/config/nav";
+import { ContactEmail } from "../contact-email";
 import { ContactPhones } from "../contact-phones";
 import { Logo } from "../ui/logo";
 
@@ -36,6 +37,9 @@ export function Footer() {
               <ContactPhones />
               <ul className="flex flex-col gap-xs">
                 <li>
+                  <ContactEmail className={linkClass} />
+                </li>
+                <li>
                   <a
                     href={event.instagram.url}
                     className={linkClass}
@@ -51,7 +55,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-xs border-t border-border-subtle pt-lg text-body-sm text-text-muted md:flex-row md:justify-between">
           <p>© 2027 {event.organiser}</p>
-          <p>{venueLabel}</p>
+          <p>{eventPlace}</p>
         </div>
       </div>
     </footer>
