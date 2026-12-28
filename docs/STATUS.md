@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-28
 
-## Professional wording (requested by Revanth, 28 Dec 2026)
+## Professional wording (approved by Revanth, on `main` since 28 Dec 2026)
 
 - All public copy is formal and plain: no jokes or slang, "organisers" with British spelling, and
   "challenges" rather than "games" on `/vault`. Layout, games and event facts are unchanged. The
