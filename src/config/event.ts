@@ -157,16 +157,16 @@ export const event = {
   hackathonStages: [
     {
       title: "Event starts",
-      description: "Arrive with your whole team, ready to go.",
+      description: "Please arrive with your full team, ready to begin.",
       phase: "build",
       day: "2027-03-20",
       startsAt: null,
       kind: "moment",
     },
     {
-      title: "Panel",
+      title: "Panel allocation",
       description:
-        "There's no screening round. Your team is placed at random in one of four panels.",
+        "There is no screening round. Each team is assigned at random to one of four panels.",
       phase: "build",
       day: "2027-03-20",
       startsAt: null,
@@ -174,7 +174,7 @@ export const event = {
     },
     {
       title: "Timer starts",
-      description: "Your clock starts the moment your team gets its problem statement.",
+      description: "Each team's time starts when it receives its problem statement.",
       phase: "build",
       day: "2027-03-20",
       startsAt: hackathonStartsAt,
@@ -182,14 +182,14 @@ export const event = {
     },
     {
       title: "Build",
-      description: "Design, code and test your solution through the day and night.",
+      description: "Teams design, develop and test their solutions through the day and night.",
       phase: "build",
       day: "2027-03-20",
       startsAt: hackathonStartsAt,
     },
     {
       title: "Submit",
-      description: "Hand in your project by 7 AM sharp.",
+      description: "Projects must be submitted by 7 AM.",
       phase: "build",
       day: "2027-03-21",
       startsAt: "2027-03-21T07:00:00+05:30",
@@ -197,28 +197,30 @@ export const event = {
     },
     {
       title: "Judges join",
-      description: "The expert judges for your panel arrive to see what you've built.",
+      description: "The expert judges for each panel arrive to review the projects.",
       phase: "pitch",
       day: "2027-03-21",
       startsAt: null,
     },
     {
       title: "Pitch",
-      description: "You get 5 minutes to present, then 5 minutes of questions from the judges.",
+      description:
+        "Each team has 5 minutes to present, followed by 5 minutes of questions from the judges.",
       phase: "pitch",
       day: "2027-03-21",
       startsAt: null,
     },
     {
       title: "Awards",
-      description: "Four winning teams take ₹50,000 each, and four runners-up take ₹25,000 each.",
+      description:
+        "Four winning teams receive ₹50,000 each, and four runners-up receive ₹25,000 each.",
       phase: "awards",
       day: "2027-03-21",
       startsAt: null,
     },
     {
       title: "Networking",
-      description: "Meet people from the industry and talk about what you made.",
+      description: "Participants meet industry professionals and discuss their projects.",
       phase: "awards",
       day: "2027-03-21",
       startsAt: null,

@@ -30,7 +30,7 @@ export function LimitPlay({ game, solved, onSolved }: LimitGameProps) {
     <div className="flex flex-col gap-lg">
       <div className="flex flex-col gap-sm">
         <label htmlFor="vault-limit" className="flex items-baseline justify-between gap-md">
-          <span className="text-label text-text-primary">Biggest payment allowed</span>
+          <span className="text-label text-text-primary">Maximum payment allowed</span>
           <span className="font-display text-heading-2 text-text-accent tabular-nums">
             {formatINR(limit)}
           </span>
@@ -73,7 +73,7 @@ export function LimitPlay({ game, solved, onSolved }: LimitGameProps) {
               <span
                 className={`text-right text-body-sm ${through ? "text-text-accent" : "text-text-secondary"}`}
               >
-                {through ? "Paid" : "Stopped"}
+                {through ? "Allowed" : "Blocked"}
               </span>
             </li>
           );

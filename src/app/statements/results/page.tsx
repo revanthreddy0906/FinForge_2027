@@ -8,7 +8,8 @@ import { publishedResults, selectionStatus, type PublishedResult } from "@/lib/s
 
 export const metadata: Metadata = {
   title: "Problem statement results · FinForge 2027",
-  description: "Which problem statement each FinForge 2027 team will build for, by team reference.",
+  description:
+    "Which problem statement each FinForge 2027 team has been assigned, by team reference.",
   alternates: { canonical: "/statements/results" },
 };
 
@@ -41,8 +42,8 @@ async function Results() {
   if (results.length === 0) {
     return (
       <Notice
-        title="Results aren't out yet"
-        body="The organizers will publish them here once selection closes. Refresh this page to check again."
+        title="Results are not published yet"
+        body="The organisers will publish them here once selection closes. Refresh this page to check again."
       />
     );
   }
@@ -102,7 +103,7 @@ export default function ResultsPage() {
               Problem statement results
             </h1>
             <p className="text-body-lg text-text-secondary">
-              Find your team reference to see which statement your team builds for.
+              Find your team reference to see your assigned problem statement.
             </p>
           </header>
           <Suspense fallback={<p className="text-body text-text-secondary">Loading results…</p>}>

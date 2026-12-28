@@ -43,7 +43,7 @@ test.describe("registration page", () => {
     await page.goto("/register");
     await page.getByRole("button", { name: "Register team" }).click();
     const alert = page.locator("#form-errors");
-    await expect(alert).toContainText("Some details need fixing");
+    await expect(alert).toContainText("Some details need attention");
     await expect(alert.getByRole("link")).toHaveCount(14);
     await expect(page.getByLabel("Team name")).toBeFocused();
     await expect(page.getByLabel("Team name")).toHaveAttribute("aria-invalid", "true");

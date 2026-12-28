@@ -117,7 +117,7 @@ export function VaultPuzzle() {
         >
           <header className="flex flex-col gap-xs">
             <p className="text-body-sm text-text-signal">
-              Game {current + 1} of {vaultGames.length}
+              Challenge {current + 1} of {vaultGames.length}
             </p>
             <h2
               id="game-title"
@@ -141,7 +141,7 @@ export function VaultPuzzle() {
                 tabIndex={-1}
                 className="font-display text-heading-3 text-text-accent outline-none"
               >
-                Got it. Digit {current + 1} is {game.digit}.
+                Correct. Digit {current + 1} is {game.digit}.
               </h3>
               <p className="text-body text-text-primary">{game.lesson}</p>
               {current < last ? (
@@ -153,7 +153,7 @@ export function VaultPuzzle() {
                     showVault();
                   }}
                 >
-                  Next game
+                  Next challenge
                 </Button>
               ) : (
                 <Button

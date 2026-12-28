@@ -25,16 +25,16 @@ const areas = [
     body: "Deepfakes and voice cloning, synthetic identities, KYC bypass, account takeover, mule accounts, and attacks on AI systems themselves.",
   },
   {
-    title: "How it is detected",
-    body: "Rules versus machine learning, anomaly detection, supervised models, graph analytics for fraud rings, behavioral biometrics, and KYC/AML fundamentals.",
+    title: "How fraud is detected",
+    body: "Rules versus machine learning, anomaly detection, supervised models, graph analytics for fraud rings, behavioural biometrics, and KYC/AML fundamentals.",
   },
   {
-    title: "What separates strong solutions",
+    title: "What makes a strong solution",
     body: "Handling class imbalance, metrics beyond accuracy (precision, recall, PR-AUC), weighing missed fraud against blocked customers, real-time constraints, explainability, fairness, privacy, and models that decay as fraudsters adapt.",
   },
   {
     title: "The financial and regulatory context",
-    body: "How fraud hits profit and reputation, how breaches move markets, who bears liability, and how regulators are responding, including in India.",
+    body: "How fraud affects profit and reputation, how breaches influence markets, who bears liability, and how regulators are responding, including in India.",
   },
 ] as const;
 
@@ -46,7 +46,7 @@ export function Theme() {
         index="02"
         eyebrow="Theme"
         title={event.theme}
-        description="Fighting AI-powered financial crime. With AI. Fraud no longer depends on stolen passwords and forged IDs. It runs on deepfakes, cloned voices, synthetic identities and automated attacks. FinForge 2027 challenges you to build the defences."
+        description="AI-powered financial crime calls for AI-powered defence. Fraud no longer depends on stolen passwords and forged IDs. It now relies on deepfakes, cloned voices, synthetic identities and automated attacks. FinForge 2027 challenges teams to build effective countermeasures."
       />
 
       <div className="flex flex-col gap-md">
@@ -71,7 +71,7 @@ export function Theme() {
       >
         <div className="flex flex-col gap-md">
           <h3 className="font-display text-heading-3 text-text-display">
-            Why it&apos;s urgent in India
+            Why this matters in India
           </h3>
           <p className="text-body text-text-secondary">
             Reported digital payment frauds grew more than tenfold in four years. Rule-based
@@ -79,11 +79,11 @@ export function Theme() {
             identities, human trust and real-time payments.
           </p>
           <p className="text-body-lg text-text-primary">
-            We&apos;re in the era of defending smart AI by building smarter AI.
+            Defending against AI-driven fraud requires more capable AI.
           </p>
         </div>
         <div className="flex flex-col gap-lg">
-          <p className="text-eyebrow text-text-signal uppercase">Fraud cases reported a year</p>
+          <p className="text-eyebrow text-text-signal uppercase">Fraud cases reported per year</p>
           <dl className="flex flex-col gap-lg">
             {indiaCases.map((c) => (
               <div
@@ -111,10 +111,10 @@ export function Theme() {
 
       <div className="flex flex-col gap-lg">
         <div className="flex max-w-[45rem] flex-col gap-sm" data-reveal>
-          <h3 className="font-display text-heading-3 text-text-display">Come prepared</h3>
+          <h3 className="font-display text-heading-3 text-text-display">How to prepare</h3>
           <p className="text-body text-text-secondary">
-            The timer starts when your team gets its problem statement. Arrive fluent in these four
-            areas.
+            The timer starts when your team receives its problem statement. We recommend a working
+            knowledge of these four areas before the event.
           </p>
         </div>
         <div className="grid gap-lg md:grid-cols-2">

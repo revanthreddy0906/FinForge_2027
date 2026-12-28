@@ -6,7 +6,7 @@ import { VaultPuzzle } from "@/components/vault/vault-puzzle";
 export const metadata: Metadata = {
   title: "Crack the vault · FinForge 2027",
   description:
-    "Four quick fraud puzzles, one PIN. Spot the scams and open the vault. From FinForge 2027, the fraud detection and cybersecurity hackathon in Hyderabad.",
+    "Solve four short fraud detection challenges to reveal the PIN and open the vault. From FinForge 2027, the fraud detection and cybersecurity hackathon in Hyderabad.",
   alternates: { canonical: "/vault" },
 };
 
@@ -25,7 +25,8 @@ export default function VaultPage() {
           <header className="flex flex-col gap-sm max-lg:items-center max-lg:text-center">
             <h1 className="font-display text-display-lg text-text-display">Crack the vault</h1>
             <p className="max-w-[36rem] text-body-lg text-text-secondary">
-              It has a four-digit PIN. Win each digit in a quick game about spotting fraud.
+              The vault is secured by a four-digit PIN. Complete four short fraud detection
+              challenges to reveal each digit.
             </p>
           </header>
           <VaultPuzzle />

@@ -29,16 +29,17 @@ export interface SubmitDeps {
 }
 
 export const submitCopy = {
-  invalid: "Some details need fixing. Check the highlighted fields.",
+  invalid: "Some details need attention. Check the highlighted fields.",
   networkLimited:
     "Too many attempts from this network right now. Wait a minute, then submit again. Your order is still here.",
-  notOpen: "Problem statement selection hasn't opened yet. Wait for the organizers' announcement.",
+  notOpen:
+    "Problem statement selection hasn't opened yet. Please wait for the organisers' announcement.",
   closed:
-    "Problem statement selection has closed. If your team didn't submit, speak to the organizers' desk.",
+    "Problem statement selection has closed. If your team did not submit, please speak to the organisers' desk.",
   teamNotFound:
     "We can't find a registered team with that reference. Check the reference from your registration and try again.",
   notEligible:
-    "This team can't choose a problem statement because its registration isn't paid or was withdrawn. Speak to the organizers' desk.",
+    "This team can't choose a problem statement because its registration isn't paid or was withdrawn. Please speak to the organisers' desk.",
   unavailable:
     "We couldn't save your choices just now. Nothing was submitted, so please try again in a minute.",
 } as const;

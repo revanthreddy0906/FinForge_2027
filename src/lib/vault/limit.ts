@@ -13,13 +13,16 @@ export function checkLimit(payments: readonly LimitPayment[], limit: number): Li
   const stolen = payments.filter((p) => p.thief && goesThrough(p, limit));
   if (stolen.length > 0) {
     const lost = stolen.reduce((sum, p) => sum + p.amount, 0);
-    return { solved: false, hint: `The thief still gets ${formatINR(lost)}. Go lower.` };
+    return {
+      solved: false,
+      hint: `This limit still allows ${formatINR(lost)} in fraudulent payments. Try a lower limit.`,
+    };
   }
   const blocked = payments.find((p) => !p.thief && !goesThrough(p, limit));
   if (blocked) {
     return {
       solved: false,
-      hint: `That also stops ${blocked.who}'s own ${formatINR(blocked.amount)}. Go higher.`,
+      hint: `This limit also blocks ${blocked.who}'s own payment of ${formatINR(blocked.amount)}. Try a higher limit.`,
     };
   }
   return { solved: true };

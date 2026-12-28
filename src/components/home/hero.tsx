@@ -54,9 +54,9 @@ export async function Hero() {
           className="hero-lift max-w-[40rem] text-body-lg text-pretty text-text-secondary"
           style={i(3)}
         >
-          {event.format}: two days and a {String(event.hackathonHours)}-hour hackathon on fraud
-          detection and cybersecurity. Only {String(event.teamCount)} teams. Build the systems that
-          keep money safe.
+          {event.format}, held over two days around a {String(event.hackathonHours)}-hour hackathon
+          on fraud detection and cybersecurity. {String(event.teamCount)} teams will build systems
+          that make digital finance safer.
         </p>
         {/* The facts as three chips; each label starts at a lit node. */}
         <dl
@@ -98,7 +98,7 @@ export async function Hero() {
             </ButtonLink>
           ) : (
             <ButtonLink href="#timeline" className="whitespace-nowrap">
-              Get the timeline
+              View the timeline
             </ButtonLink>
           )}
           <ButtonLink href="#faq" variant="ghost" className="whitespace-nowrap">

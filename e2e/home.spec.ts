@@ -96,7 +96,7 @@ test.describe("timeline on 20 and 21 March", () => {
     await expect(stage(page, "Event starts")).toHaveAttribute("open");
 
     await stage(page, "Submit").locator("summary").click();
-    await expect(page.getByText("Hand in your project by 7 AM sharp.")).toBeVisible();
+    await expect(page.getByText("Projects must be submitted by 7 AM.")).toBeVisible();
     await expect(stage(page, "Event starts")).not.toHaveAttribute("open");
 
     await page.keyboard.press("Tab");

@@ -14,11 +14,11 @@ const overflow = (page: Page) =>
 
 async function winFirstThree(page: Page) {
   await option(page, /account closes TONIGHT/).click();
-  await page.getByRole("button", { name: "Next game" }).click();
+  await page.getByRole("button", { name: "Next challenge" }).click();
   await option(page, /Quick Mart/).click();
-  await page.getByRole("button", { name: "Next game" }).click();
-  await option(page, /Decline it/).click();
-  await page.getByRole("button", { name: "Next game" }).click();
+  await page.getByRole("button", { name: "Next challenge" }).click();
+  await option(page, /Decline the request/).click();
+  await page.getByRole("button", { name: "Next challenge" }).click();
 }
 
 test("the prize pool leads to the vault", async ({ page }) => {
@@ -36,36 +36,44 @@ test("four games give the PIN and open the vault, by keyboard", async ({ page })
   await page.goto("/vault");
   // A wrong pick explains itself and can't be picked again.
   await option(page, /Your courier/).press("Enter");
-  await expect(page.getByText("That one is fine. It tells you to keep the code")).toBeVisible();
+  await expect(
+    page.getByText("This message is genuine. It asks you to keep the code"),
+  ).toBeVisible();
   await expect(option(page, /Your courier/)).toHaveAttribute("aria-disabled", "true");
 
   await option(page, /account closes TONIGHT/).press("Enter");
-  await expect(page.getByRole("heading", { name: "Got it. Digit 1 is 2." })).toBeFocused();
-  await page.getByRole("button", { name: "Next game" }).press("Enter");
-  await expect(page.getByRole("heading", { name: "Which payment isn't Meera's?" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Correct. Digit 1 is 2." })).toBeFocused();
+  await page.getByRole("button", { name: "Next challenge" }).press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Identify the unauthorised payment" }),
+  ).toBeFocused();
   await option(page, /Quick Mart/).press("Enter");
-  await page.getByRole("button", { name: "Next game" }).press("Enter");
-  await option(page, /Decline it/).press("Enter");
-  await page.getByRole("button", { name: "Next game" }).press("Enter");
+  await page.getByRole("button", { name: "Next challenge" }).press("Enter");
+  await option(page, /Decline the request/).press("Enter");
+  await page.getByRole("button", { name: "Next challenge" }).press("Enter");
 
-  const limit = page.getByRole("slider", { name: /Biggest payment allowed/ });
+  const limit = page.getByRole("slider", { name: /Maximum payment allowed/ });
   await page.getByRole("button", { name: "Set the limit" }).press("Enter");
-  await expect(page.getByText("The thief still gets ₹60,500. Go lower.")).toBeVisible();
+  await expect(
+    page.getByText("This limit still allows ₹60,500 in fraudulent payments. Try a lower limit."),
+  ).toBeVisible();
   await limit.press("Home");
   await page.getByRole("button", { name: "Set the limit" }).press("Enter");
-  await expect(page.getByText("That also stops Sunita's own")).toBeVisible();
+  await expect(page.getByText("This limit also blocks Sunita's own")).toBeVisible();
   for (let i = 0; i < 8; i++) await limit.press("ArrowRight");
   await page.getByRole("button", { name: "Set the limit" }).press("Enter");
-  await expect(page.getByRole("heading", { name: "Got it. Digit 4 is 7." })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Correct. Digit 4 is 7." })).toBeFocused();
 
   await page.getByRole("button", { name: "Open the vault" }).press("Enter");
-  await expect(page.getByRole("heading", { name: "You cracked it." })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "The vault is open." })).toBeFocused();
   await expect(page.locator(".vault-door.is-open")).toBeInViewport();
   await expect(page.getByRole("link", { name: "Register your team" })).toBeVisible();
   expect((await pin(page)).map((t) => t.replace(/\D*(\d).*/s, "$1"))).toEqual(["2", "0", "2", "7"]);
 
-  await page.getByRole("button", { name: "Play again" }).press("Enter");
-  await expect(page.getByRole("heading", { name: "Which message is the scam?" })).toBeFocused();
+  await page.getByRole("button", { name: "Start again" }).press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Identify the fraudulent message" }),
+  ).toBeFocused();
 });
 
 test("digits won are still there after a reload", async ({ page }) => {
@@ -73,7 +81,7 @@ test("digits won are still there after a reload", async ({ page }) => {
   await winFirstThree(page);
   await page.reload();
   await expect(page.getByText("Digit 3 is 2")).toBeAttached();
-  await expect(page.getByRole("heading", { name: /Set the limit/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Set a limit/ })).toBeVisible();
 });
 
 test("the vault is accessible, fits the screen and runs clean", async ({ page }) => {

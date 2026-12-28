@@ -20,10 +20,11 @@ export function VaultTeaser() {
         </span>
         <span className="flex flex-col gap-2xs">
           <span className="font-display text-heading-2 text-balance text-text-display">
-            This vault is locked. Think you can open it?
+            Can you open the vault?
           </span>
           <span className="text-body text-text-secondary">
-            Four quick games. Each one gives you a digit of the PIN.
+            Test your fraud detection skills with four short challenges. Each one reveals a digit of
+            the PIN.
           </span>
         </span>
         <span className="flex flex-col gap-md max-sm:items-center">

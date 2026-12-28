@@ -69,7 +69,7 @@ function ConfirmedView({ reference, teamName }: { reference: string; teamName: s
         tabIndex={-1}
         className="font-display text-heading-2 text-text-display"
       >
-        {teamName} is in.
+        {teamName} is registered.
       </h2>
       <div className="flex flex-col gap-xs">
         <p className="text-body text-text-secondary">Your team reference</p>
@@ -81,9 +81,9 @@ function ConfirmedView({ reference, teamName }: { reference: string; teamName: s
         </p>
       </div>
       <p className="max-w-[40rem] text-body text-text-secondary">
-        Your payment is received. Save this reference or take a screenshot. You&apos;ll need it if
-        you contact us about your registration. We&apos;ll share event updates with the team leader
-        by email.
+        We have received your payment. Please save this reference or take a screenshot, as you will
+        need it if you contact us about your registration. We will share event updates with the team
+        leader by email.
       </p>
       <div>
         <Link href="/" className="text-label text-text-accent underline underline-offset-4">
@@ -250,7 +250,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
     const firstError = orderedPaths(values.members.length).find((p) => errors.has(p));
     if (firstError) {
       track("registration_form_invalid", { field_error_count: errors.size });
-      setSummary("Some details need fixing. Check the highlighted fields.");
+      setSummary("Some details need attention. Check the highlighted fields.");
       requestAnimationFrame(() => document.getElementById(inputId(firstError))?.focus());
       return;
     }
@@ -428,7 +428,7 @@ export function RegistrationForm({ siteKey }: { siteKey: string }) {
                       id={inputId("leaderPhone")}
                       name={fieldName.leaderPhone}
                       label="Mobile number"
-                      hint="Indian mobile number. We'll only call about the event."
+                      hint="Indian mobile number. We will call only about the event."
                       type="tel"
                       inputMode="tel"
                       required

@@ -16,20 +16,20 @@ export function VaultOpened({ titleRef, onRestart }: VaultOpenedProps) {
 
   async function share() {
     const url = `${window.location.origin}/vault`;
-    const text = `I cracked the ${event.name} vault. Can you?`;
+    const text = `I opened the ${event.name} vault by completing four fraud detection challenges. Can you?`;
     try {
       // Phones get their share sheet; everything else gets the link on the clipboard.
       if ("share" in navigator) {
         await navigator.share({ text, url });
       } else {
         await window.navigator.clipboard.writeText(`${text} ${url}`);
-        setStatus("Link copied. Paste it to a friend.");
+        setStatus("Link copied. You can now share it.");
       }
       track("vault_shared");
     } catch (error) {
       // Closing the share sheet isn't a problem to report.
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setStatus(`Couldn't share from here. The link is ${url}`);
+      setStatus(`Sharing is not available here. The link is ${url}`);
     }
   }
 
@@ -41,21 +41,21 @@ export function VaultOpened({ titleRef, onRestart }: VaultOpenedProps) {
         tabIndex={-1}
         className="font-display text-display-lg text-balance text-text-display outline-none"
       >
-        You cracked it.
+        The vault is open.
       </h2>
       <p className="max-w-[36rem] text-body-lg text-text-secondary">
-        You just caught four scams by hand. On {event.dateLabel}, teams at {event.name} build the
-        systems that catch thousands.
+        You have completed all four fraud detection challenges. On {event.dateLabel}, teams at{" "}
+        {event.name} will build systems that detect fraud at scale.
       </p>
       <div className="flex flex-col gap-sm sm:flex-row sm:flex-wrap">
         {event.registration !== "closed" && (
           <ButtonLink href={event.registrationPath}>Register your team</ButtonLink>
         )}
         <Button variant="secondary" onClick={() => void share()}>
-          Challenge a friend
+          Share the challenge
         </Button>
         <Button variant="ghost" onClick={onRestart}>
-          Play again
+          Start again
         </Button>
       </div>
       <p role="status" className="min-h-[1.625rem] text-body text-text-primary">

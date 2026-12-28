@@ -47,14 +47,14 @@ export interface RegisterDeps {
 export const copy = {
   notOpen: {
     "coming-soon": "Registration hasn't opened yet. Check the timeline for when it starts.",
-    closed: "Registration has closed. Thanks for your interest in FinForge 2027.",
+    closed: "Registration has closed. Thank you for your interest in FinForge 2027.",
   },
   rateLimited: "Too many attempts from your network. Please wait a minute, then try again.",
-  invalid: "Some details need fixing. Check the highlighted fields.",
+  invalid: "Some details need attention. Check the highlighted fields.",
   humanCheck: "We couldn't confirm you're human. Complete the check below and submit again.",
   unavailable:
     "We couldn't save your registration just now. Your details are still here, so please try again in a minute.",
-  eventFull: `${event.name} is full, so we can't take more teams. Thanks for your interest.`,
+  eventFull: `${event.name} is full, so we cannot accept more teams. Thank you for your interest.`,
   teamNameTaken: "Another team already has this name. Please choose a different one.",
   emailTaken: "This email is already registered in another team. Each person can join one team.",
   teamNameHeld: `A team with this name is waiting to pay. If that's your team, finish paying in the tab where you started. Otherwise pick another name, or try again after ${String(event.paymentHoldMinutes)} minutes.`,

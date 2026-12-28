@@ -67,7 +67,7 @@ describe("try counter", () => {
 
   it("uses the event's own date label in the crack message", () => {
     expect(crackMessage("20–21 March 2027")).toBe(
-      "That's the hacker spirit. Save it for 20–21 March 2027.",
+      "Vault opened. We look forward to seeing you on 20–21 March 2027.",
     );
   });
 });

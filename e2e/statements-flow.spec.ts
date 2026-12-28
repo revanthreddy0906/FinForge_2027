@@ -192,7 +192,9 @@ test("a team ranks the statements once; organizers close, assign, publish and un
     await expect(team.getByText("can submit only once")).toBeVisible();
     await expectAccessible(team);
     await team.getByRole("button", { name: "Submit our choices" }).click();
-    await expect(team.getByRole("heading", { name: "Your team's choices are in." })).toBeFocused();
+    await expect(
+      team.getByRole("heading", { name: "Your team's choices have been received." }),
+    ).toBeFocused();
     await expect(team.getByTestId("done-reference")).toHaveText(a.reference);
     await expect(team.getByTestId("done-time")).toHaveText(/\d{2}:\d{2}:\d{2}/);
     await expectAccessible(team);
@@ -204,7 +206,7 @@ test("a team ranks the statements once; organizers close, assign, publish and un
     await team.getByRole("button", { name: "Review our choices" }).click();
     await team.getByRole("button", { name: "Submit our choices" }).click();
     await expect(
-      team.getByRole("heading", { name: "Your team already has an entry." }),
+      team.getByRole("heading", { name: "Your team has already submitted an entry." }),
     ).toBeVisible();
   });
 
@@ -227,7 +229,9 @@ test("a team ranks the statements once; organizers close, assign, publish and un
 
   await test.step("results appear only after Publish, and go away on Unpublish", async () => {
     await team.goto("/statements/results");
-    await expect(team.getByRole("heading", { name: "Results aren't out yet" })).toBeVisible();
+    await expect(
+      team.getByRole("heading", { name: "Results are not published yet" }),
+    ).toBeVisible();
 
     await confirmAndPress(page, /Publish every team's statement/, "Publish results");
     await expect(page.getByRole("status")).toContainText("Results are published");
@@ -244,7 +248,9 @@ test("a team ranks the statements once; organizers close, assign, publish and un
     await page.getByRole("button", { name: "Unpublish results" }).click();
     await expect(page.getByRole("status")).toContainText("hidden");
     await team.goto("/statements/results");
-    await expect(team.getByRole("heading", { name: "Results aren't out yet" })).toBeVisible();
+    await expect(
+      team.getByRole("heading", { name: "Results are not published yet" }),
+    ).toBeVisible();
   });
 
   expect(errors).toEqual([]);

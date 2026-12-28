@@ -13,11 +13,11 @@ describe("VaultGame", () => {
   });
 
   it("renders the polite live region with the prompt on the server", () => {
-    expect(html).toMatch(/<p[^>]*aria-live="polite"[^>]*>Go on, try the dial\.<\/p>/);
+    expect(html).toMatch(/<p[^>]*aria-live="polite"[^>]*>Select the dial to try the vault\.<\/p>/);
   });
 
   it("starts with a zero try counter, a ticking dial and the door shut", () => {
-    expect(html).toContain("Break-ins tried");
+    expect(html).toContain("Attempts");
     expect(html).toContain("vault-spin");
     expect(html).not.toContain("is-open");
     expect(html).not.toContain("vault-coin");

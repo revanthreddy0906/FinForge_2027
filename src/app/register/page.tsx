@@ -61,14 +61,14 @@ export default function RegisterPage() {
               <h1 className="font-display text-heading-1 text-text-display">Register your team</h1>
               <p className="text-body-lg text-text-secondary">
                 {event.name}, {event.dateLabel} {eventAtPlace}. Teams of {teamSizeLabel}. The team
-                leader fills this in once for the whole team. {eligibilityLabel}
+                leader completes this form once for the whole team. {eligibilityLabel}
               </p>
             </header>
 
             {state === "closed" && (
               <Closed
                 title="Registration has closed"
-                body={`Thanks for your interest in ${event.name}. Follow us on Instagram for results and future events.`}
+                body={`Thank you for your interest in ${event.name}. Follow us on Instagram for results and future events.`}
               />
             )}
             {state === "open" &&
@@ -77,7 +77,7 @@ export default function RegisterPage() {
               ) : (
                 <Closed
                   title="Registration is temporarily unavailable"
-                  body="We're fixing a problem with the form. Please try again in a little while."
+                  body="We are resolving a technical issue with the form. Please try again shortly."
                 />
               ))}
           </div>

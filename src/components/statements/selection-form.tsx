@@ -45,7 +45,9 @@ function DoneView({
         tabIndex={-1}
         className="font-display text-heading-2 text-text-display"
       >
-        {fresh ? "Your team's choices are in." : "Your team already has an entry."}
+        {fresh
+          ? "Your team's choices have been received."
+          : "Your team has already submitted an entry."}
       </h2>
       <dl className="flex flex-col gap-sm">
         <div>
@@ -68,8 +70,8 @@ function DoneView({
       </dl>
       <p className="max-w-[40rem] text-body text-text-secondary">
         {fresh
-          ? "Statements go to teams in the order their choices arrived. The organizers will publish every team's statement on the results page once selection closes."
-          : "Each team can submit once, so nothing was changed. The organizers will publish every team's statement on the results page once selection closes."}
+          ? "Statements go to teams in the order their choices arrived. The organisers will publish every team's statement on the results page once selection closes."
+          : "Each team can submit once, so nothing was changed. The organisers will publish every team's statement on the results page once selection closes."}
       </p>
       <div>
         <a
@@ -134,7 +136,7 @@ export function SelectionForm({ statements }: { statements: readonly StatementOp
     if (!parsed.success) {
       const found = selectionErrorsFrom(parsed.error);
       setErrors(found);
-      setSummary("Some details need fixing. Check the highlighted fields.");
+      setSummary("Some details need attention. Check the highlighted fields.");
       requestAnimationFrame(() =>
         found.reference
           ? document.getElementById("f-reference")?.focus()
@@ -221,8 +223,8 @@ export function SelectionForm({ statements }: { statements: readonly StatementOp
               Your order
             </legend>
             <p id="ranking-hint" className="text-body text-text-secondary">
-              Put the statement your team wants most at the top. Use the arrows to move a statement
-              up or down.
+              Place your team&apos;s preferred statement at the top. Use the arrows to move a
+              statement up or down.
             </p>
             <ol className="flex flex-col gap-sm" data-testid="ranking">
               {order.map((id, i) => (

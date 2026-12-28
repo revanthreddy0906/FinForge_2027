@@ -92,8 +92,8 @@ function WindowCard({
 }
 
 const goodToKnow = [
-  `One person registers the whole team of ${teamSizeLabel}.`,
-  `Only ${String(event.teamCount)} teams compete.`,
+  `The team leader registers the full team of ${teamSizeLabel}.`,
+  `${String(event.teamCount)} teams will compete.`,
   eligibilityLabel,
 ] as const;
 

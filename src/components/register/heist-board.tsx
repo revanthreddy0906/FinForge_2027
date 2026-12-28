@@ -46,17 +46,17 @@ function Note({
   );
 }
 
-function HouseRules({ className }: { className: string }) {
+function BeforeYouRegister({ className }: { className: string }) {
   return (
     <div
       className={`absolute w-52 bg-bg-accent px-md pt-md pb-lg text-text-on-accent shadow-none ${className}`}
     >
       <div className="absolute inset-x-0 top-0 h-2 bg-[var(--lime-600)]" />
-      <p className="hand-note text-heading-4">House rules</p>
+      <p className="hand-note text-heading-4">Before you register</p>
       <ol className="mt-xs flex flex-col gap-2xs text-body-sm">
-        <li>1. No brute force</li>
-        <li>2. No backdoors</li>
-        <li>3. Bring your team ({teamSizeLabel.replace(" members", "")})</li>
+        <li>1. Form a team of {event.team.size}</li>
+        <li>2. Check your eligibility</li>
+        <li>3. Choose a team leader</li>
       </ol>
     </div>
   );
@@ -72,24 +72,23 @@ function WideDoodles() {
         <CameraArt className="heist-bob absolute top-[4.5rem] left-[1%] w-44" />
         <CameraCone className="absolute top-[9.5rem] left-[11.5%] w-72 opacity-80" />
         <Note className="top-[13rem] left-[1.5%] -rotate-6 text-heading-4 text-text-accent">
-          smile, you&apos;re on camera
+          {" "}
+          Fraud monitoring active
         </Note>
 
         <HookArt className="heist-sway absolute top-0 left-[85%] w-32" style={d(1)} />
         <Note className="top-[19rem] left-[85%] rotate-6 text-heading-4 text-text-accent">
-          not today,
-          <br />
-          phishers
+          Phishing <br /> blocked
         </Note>
 
         <FingerprintArt className="heist-bob absolute top-[26rem] left-[19%] w-14" style={d(2)} />
-        <HouseRules className="heist-bob top-[40rem] left-[8%] -rotate-[5deg]" />
+        <BeforeYouRegister className="heist-bob top-[40rem] left-[8%] -rotate-[5deg]" />
 
         <Note className="top-[25.5rem] left-[73%] text-heading-3 text-text-primary">
           {prize} in prizes
         </Note>
         <Note className="top-[28rem] left-[74%] text-body-lg text-text-secondary">
-          is somewhere in here
+          shared by eight teams{" "}
         </Note>
         <ArrowArt className="absolute top-[29.5rem] left-[66%] w-40" />
 
@@ -121,7 +120,7 @@ function NarrowDoodles() {
     >
       <CameraArt className="heist-bob absolute -top-[21%] -left-[6%] w-[38%] md:-top-[16%] md:-left-[34%] md:w-[30%]" />
       <Note className="-top-[13%] left-[30%] -rotate-[5deg] text-body text-text-accent md:-top-[17%] md:left-[22%] md:text-body-lg">
-        smile, you&apos;re on camera
+        Fraud monitoring active
       </Note>
       <HookArt
         className="heist-sway absolute -top-[30%] -right-[4%] w-[22%] md:-top-[26%] md:-right-[26%] md:w-[18%]"
@@ -133,7 +132,7 @@ function NarrowDoodles() {
         style={d(2)}
       >
         <p className="hand-note text-heading-4">{prize}</p>
-        <p className="leading-tight text-body-sm">in prizes, somewhere in here</p>
+        <p className="leading-tight text-body-sm">total prize pool</p>
       </div>
       <SparkleArt
         className="heist-twinkle absolute top-[22%] -left-[4%] w-4 md:-left-[14%]"
@@ -165,16 +164,16 @@ export function HeistBoard() {
       </WideOnly>
 
       <div className="relative flex flex-col items-center px-gutter pt-2xl pb-[9rem] text-center md:pt-3xl min-[80rem]:min-h-[66rem]">
-        <Badge>Registration opens soon</Badge>
+        <Badge>{event.name}</Badge>
         <h1
           id="heist-heading"
-          className="mt-lg font-display text-display-lg text-text-display md:text-[4.5rem] md:leading-[4.75rem]"
+          className="mt-lg font-display text-display-lg text-text-display md:text-[3.5rem] md:leading-[4rem]"
         >
-          The vault opens <span className="hand-note text-text-accent">soon.</span>
+          Registration opens <span className="hand-note text-text-accent">soon.</span>
         </h1>
         <p className="mt-md max-w-[36rem] text-body-lg text-text-secondary">
-          {event.name} · {event.dateLabel} · {eventPlace}. Teams of {teamSizeLabel}. Until
-          registration unlocks, try your luck on the dial.
+          {event.dateLabel} · {eventPlace} · Teams of {teamSizeLabel}. The opening date will be
+          announced on our Instagram page.
         </p>
 
         <div className="relative mt-[5.5rem] w-full max-w-72 md:mt-[7rem] md:max-w-104 min-[80rem]:mt-2xl">
@@ -189,7 +188,7 @@ export function HeistBoard() {
             rel="noopener noreferrer"
             target="_blank"
           >
-            <span>Follow @{event.instagram.handle} for the launch date</span>
+            <span>Follow @{event.instagram.handle} for updates</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <ButtonLink href="/vault" prefetch={false} variant="secondary">
@@ -205,7 +204,7 @@ export function HeistBoard() {
         <BugTrail className="hidden w-40 md:block" />
         <BugArt className="heist-crawl w-12 shrink-0" />
         <p className="hand-note text-body-sm text-text-muted md:text-body-lg">
-          a bug. our hackers squash these for fun
+          Every vulnerability matters
         </p>
       </div>
       <EyeTracker />

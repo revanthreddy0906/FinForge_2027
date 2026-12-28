@@ -64,7 +64,7 @@ async function Selection() {
       {status.state === "not_open" && (
         <Notice
           title="Selection hasn't opened yet"
-          body="The organizers will announce when it opens. Keep this page handy, then refresh it. Have your team reference ready."
+          body="The organisers will announce when it opens. Please return to this page at that time, with your team reference ready."
         />
       )}
 
@@ -73,8 +73,8 @@ async function Selection() {
           title="Selection has closed"
           body={
             status.resultsPublished
-              ? "Results are out. See which statement your team has on the results page."
-              : "Thanks, every entry is in. The organizers will publish each team's statement on the results page."
+              ? "The results are published. Your team's problem statement is listed on the results page."
+              : "Thank you. All entries have been received. The organisers will publish each team's statement on the results page."
           }
         />
       )}

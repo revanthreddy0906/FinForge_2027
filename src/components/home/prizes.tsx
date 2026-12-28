@@ -14,7 +14,7 @@ import { VaultTeaser } from "./vault-teaser";
 export function Prizes() {
   return (
     <Section id="prizes" labelledBy="prizes-title" tone="surface">
-      <SectionHeader id="prizes-title" index="04" eyebrow="Prizes" title="Worth building for" />
+      <SectionHeader id="prizes-title" index="04" eyebrow="Prizes" title="Prizes and recognition" />
       <div
         className="pcb-dots relative overflow-hidden rounded-md border border-border-strong bg-bg-deep p-lg sm:p-xl md:p-2xl xl:p-3xl"
         data-reveal
@@ -49,8 +49,8 @@ export function Prizes() {
                 </div>
               ))}
             </dl>
-            <p>Plus {event.prizeExtras}.</p>
-            <p>With only {String(event.teamCount)} teams competing, every place matters.</p>
+            <p>Additional prizes include {event.prizeExtras}.</p>
+            <p>{String(event.teamCount)} teams will compete for these prizes.</p>
           </div>
         </div>
       </div>

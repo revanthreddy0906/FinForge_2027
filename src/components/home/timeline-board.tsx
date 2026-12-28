@@ -44,7 +44,7 @@ export function TimelineBoard({ serverToday }: { serverToday: string }) {
           index="03"
           eyebrow="Timeline"
           title="The event schedule"
-          description={`${event.dateLabel} ${eventAtPlace}. Select a step to see what happens.`}
+          description={`${event.dateLabel} ${eventAtPlace}. Select a step for details.`}
         />
         <EventSchedule nowMs={nowMs} />
       </>
@@ -59,8 +59,8 @@ export function TimelineBoard({ serverToday }: { serverToday: string }) {
         title="Registration dates"
         description={
           <>
-            Dates are announced on {instagram}. The full event schedule appears here on {startLabel}
-            .
+            Dates will be announced on {instagram}. The full event schedule will appear here on{" "}
+            {startLabel}.
           </>
         }
       />

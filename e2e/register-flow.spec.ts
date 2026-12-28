@@ -32,7 +32,9 @@ test("registers a team, takes the fee for 5 members and confirms it", async ({ p
   await expect(page.getByTestId("payment-step")).toContainText("5 × ₹699 per member");
 
   await page.getByRole("button", { name: "Pay ₹3,495" }).click();
-  await expect(page.getByRole("heading", { name: `${team.teamName} is in.` })).toBeFocused();
+  await expect(
+    page.getByRole("heading", { name: `${team.teamName} is registered.` }),
+  ).toBeFocused();
   await expect(page.getByTestId("team-reference")).toHaveText(/^FF27-\d{4,}$/);
 });
 
@@ -79,7 +81,7 @@ test("a cancelled or failed payment keeps the team and lets them pay again", asy
 
   await setCheckoutMode(page, "pay");
   await page.getByRole("button", { name: "Pay ₹3,495" }).click();
-  await expect(page.getByRole("heading", { name: `${name} is in.` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `${name} is registered.` })).toBeVisible();
 });
 
 test("an unpaid team holds its name for others", async ({ page }) => {

@@ -1,20 +1,20 @@
 /**
  * Copy and rules for the "coming soon" vault game on /register.
- * Quips are playful, never a real technique, never a date. They cycle in order so the
+ * Quips are light but professional, never a real technique, never a date. They cycle in order so the
  * server and browser render the same text and the same line never shows twice in a row.
  */
 export const vaultQuips = [
-  "Nice try. Even you can't brute-force this one.",
-  "Our fraud model just flagged that tap as suspicious.",
-  "Wrong combination. Hint: it isn't 1234.",
-  "No backdoors here. Just a front door that opens soon.",
-  "Social engineering doesn't work on a dial. We checked.",
-  "Patience is a security feature.",
-  "Access denied. Your team can start planning anyway.",
+  "Access denied. The vault opens when registration begins.",
+  "This attempt has been flagged as unusual activity.",
+  "Incorrect combination. The vault remains secure.",
+  "Access is restricted until registration opens.",
+  "Strong authentication protects every account.",
+  "Effective security takes patience.",
+  "Access denied. Your team can begin preparing now.",
 ] as const;
 
 /** Shown before the first try on this device. */
-export const vaultPrompt = "Go on, try the dial.";
+export const vaultPrompt = "Select the dial to try the vault.";
 
 /** Every this many tries the vault cracks open for a moment. */
 export const CRACK_EVERY = 10;
@@ -48,9 +48,9 @@ export function isCrackAttempt(n: number): boolean {
 }
 
 export function welcomeBack(n: number): string {
-  return `Welcome back. That's ${String(n)} tries so far. Still locked.`;
+  return `Welcome back. Attempts so far: ${String(n)}. The vault is locked.`;
 }
 
 export function crackMessage(dateLabel: string): string {
-  return `That's the hacker spirit. Save it for ${dateLabel}.`;
+  return `Vault opened. We look forward to seeing you on ${dateLabel}.`;
 }

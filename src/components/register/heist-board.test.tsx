@@ -17,7 +17,7 @@ describe("HeistBoard", () => {
 
   it("has one h1 that names the state", () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
-    expect(html).toMatch(/<h1[^>]*>The vault opens/);
+    expect(html).toMatch(/<h1[^>]*>Registration opens/);
   });
 
   it("links to Instagram in a new tab and says so", () => {

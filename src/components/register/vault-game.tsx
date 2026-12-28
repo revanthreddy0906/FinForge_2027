@@ -138,10 +138,10 @@ export function VaultGame({ dateLabel }: { dateLabel: string }) {
       </button>
 
       <p className="mt-lg flex items-center gap-xs text-eyebrow text-text-muted uppercase">
-        <span>Break-ins tried</span>
+        <span>Attempts</span>
         <span className="min-w-[2ch] text-label text-text-danger tabular-nums">{attempts}</span>
         <span aria-hidden="true">·</span>
-        <span>Cracked</span>
+        <span>Opened</span>
         <span className="min-w-[1ch] text-label text-text-danger tabular-nums">{picks}</span>
       </p>
       <p

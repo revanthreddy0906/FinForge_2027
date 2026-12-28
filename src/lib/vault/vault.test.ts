@@ -23,15 +23,15 @@ describe("limit game", () => {
   it("says which way to go", () => {
     expect(check(50_000)).toEqual({
       solved: false,
-      hint: "The thief still gets ₹60,500. Go lower.",
+      hint: "This limit still allows ₹60,500 in fraudulent payments. Try a lower limit.",
     });
     expect(check(19_000)).toEqual({
       solved: false,
-      hint: "The thief still gets ₹18,500. Go lower.",
+      hint: "This limit still allows ₹18,500 in fraudulent payments. Try a lower limit.",
     });
     expect(check(4000)).toEqual({
       solved: false,
-      hint: "That also stops Sunita's own ₹5,000. Go higher.",
+      hint: "This limit also blocks Sunita's own payment of ₹5,000. Try a higher limit.",
     });
   });
 
