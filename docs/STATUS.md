@@ -347,8 +347,10 @@ Last updated: 2026-12-28
 - Registration needs real keys before launch: Supabase secret key, Turnstile secret key, Upstash
   Redis URL and token (see `.env.example`). Turnstile site key: the FinForge widget (hostname
   localhost for now; add the production domain in Cloudflare).
-- Confirmation email is switched off: Resend needs a verified domain, and FinForge has none yet.
-  The on-screen team reference is the proof of registration. See `src/lib/server/confirmation-email.ts`.
+- Confirmation email (30 Dec 2026): built and sent through Resend once a payment is confirmed, to the
+  team leader only. It stays off until `RESEND_API_KEY` and `EMAIL_REPLY_TO` are set for Production in
+  Vercel; without them registration works and the on-screen team reference is the proof. See
+  "Confirmation email" in `docs/deployment.md`.
 - CSP: the real Turnstile script loads on the Vercel preview with no CSP errors. The widget shows
   error 110200 until the deployment hostname is added to the Cloudflare widget. The
   securityheaders.com grade has to be taken on the public production URL (previews are protected).

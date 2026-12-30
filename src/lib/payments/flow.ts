@@ -105,7 +105,11 @@ export interface ConfirmDeps {
   fetchPayment: (paymentId: string) => Promise<PaymentEntity>;
   capturePayment: (paymentId: string, amountPaise: number) => Promise<PaymentEntity>;
   markPaid: (orderId: string, paymentId: string, amountPaise: number) => Promise<MarkResult>;
-  sendConfirmation: (to: string, reference: string, teamName: string) => Promise<void>;
+  /** Starts the leader's confirmation email. Must not throw, and must ignore repeats for a team. */
+  sendConfirmation: (
+    to: string,
+    details: { reference: string; teamName: string; amountPaise: number },
+  ) => void;
   log: (message: string, data?: Record<string, unknown>) => void;
 }
 
@@ -135,11 +139,16 @@ export async function recordTrustedPayment(
   }
   switch (marked.outcome) {
     case "paid":
-      if (marked.leaderEmail) {
-        await deps.sendConfirmation(marked.leaderEmail, marked.reference, marked.teamName);
-      }
-      return { status: "paid", reference: marked.reference, teamName: marked.teamName };
+    // The second report of the same payment (usually the webhook) tries again, in case the first
+    // email failed. The sender drops duplicates.
     case "already_paid":
+      if (marked.leaderEmail) {
+        deps.sendConfirmation(marked.leaderEmail, {
+          reference: marked.reference,
+          teamName: marked.teamName,
+          amountPaise: payment.amount,
+        });
+      }
       return { status: "paid", reference: marked.reference, teamName: marked.teamName };
     case "orphan":
     case "other_payment":

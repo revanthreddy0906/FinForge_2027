@@ -200,7 +200,7 @@ function confirmDeps(mark: MarkResult, payment: PaymentEntity = captured) {
     fetchPayment: vi.fn(() => Promise.resolve(payment)),
     capturePayment: vi.fn(() => Promise.resolve({ ...payment, status: "captured" as const })),
     markPaid: vi.fn(() => Promise.resolve(mark)),
-    sendConfirmation: vi.fn(() => Promise.resolve()),
+    sendConfirmation: vi.fn(),
     log: vi.fn(),
   } satisfies ConfirmDeps;
 }
@@ -214,7 +214,7 @@ const paid = (outcome: "paid" | "already_paid" | "orphan" | "other_payment"): Ma
 });
 
 describe("confirmPayment", () => {
-  it("records a captured payment with Razorpay's amount and emails the leader once", async () => {
+  it("records a captured payment with Razorpay's amount and emails the leader", async () => {
     const deps = confirmDeps(paid("paid"));
     expect(await confirmPayment("order_ABC123", "pay_XYZ789", deps)).toEqual({
       status: "paid",
@@ -222,13 +222,21 @@ describe("confirmPayment", () => {
       teamName: "Ledger Hawks",
     });
     expect(deps.markPaid).toHaveBeenCalledWith("order_ABC123", "pay_XYZ789", 349500);
-    expect(deps.sendConfirmation).toHaveBeenCalledTimes(1);
+    expect(deps.sendConfirmation).toHaveBeenCalledExactlyOnceWith("asha@example.com", {
+      reference: "FF27-0007",
+      teamName: "Ledger Hawks",
+      amountPaise: 349500,
+    });
   });
 
-  it("treats a repeat (webhook after the pop-up) as paid without a second email", async () => {
+  it("treats a repeat (webhook after the pop-up) as paid and retries the same email", async () => {
     const deps = confirmDeps(paid("already_paid"));
     expect((await confirmPayment("order_ABC123", "pay_XYZ789", deps)).status).toBe("paid");
-    expect(deps.sendConfirmation).not.toHaveBeenCalled();
+    expect(deps.sendConfirmation).toHaveBeenCalledExactlyOnceWith("asha@example.com", {
+      reference: "FF27-0007",
+      teamName: "Ledger Hawks",
+      amountPaise: 349500,
+    });
   });
 
   it("captures an authorized payment first", async () => {

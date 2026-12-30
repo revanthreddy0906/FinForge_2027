@@ -58,6 +58,9 @@ const hackathonStartsAt = null as string | null;
 /** The site's one public address. Canonical links, share previews and the sitemap use it. */
 export const siteUrl = "https://finforge.co.in";
 
+/** Who confirmation emails come from. The domain must be verified in Resend. */
+export const emailSender = "FinForge 2027 <registrations@finforge.co.in>";
+
 /**
  * Older addresses that forward to `siteUrl` (next.config.ts). finforge2027.vercel.app is printed
  * in the brochure's QR code, so keep it here for good.

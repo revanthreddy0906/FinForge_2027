@@ -54,6 +54,8 @@ Option 2, with Standard Checkout (Revanth's explicit choice).
 
 - A team is only "in" once paid. Teams saved before this change have `not_required`.
 - Late payments after a hold expires need a manual refund in the Razorpay dashboard.
-- The confirmation email is still a stub until the domain and Resend are set up.
+- The confirmation email goes out through Resend after the response (`after()`), from both
+  confirmation paths. One idempotency key per team makes Resend drop the repeat, so the webhook is a
+  second try if the first email failed. Resend keeps a key for 24 hours.
 - Before going live: live keys, a live webhook, KYC (activation starts Razorpay's 90-day offer),
   and Terms, Privacy, Refund and Contact pages, which Razorpay checks during KYC.

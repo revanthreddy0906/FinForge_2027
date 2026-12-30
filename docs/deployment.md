@@ -116,3 +116,17 @@ deployments built after it, so redeploy afterwards.
   `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` repository secrets (a read-only token is
   enough). A failed run emails the repository owner.
 - Add the final domain to the Turnstile widget and to Vercel, then consider HSTS `preload`.
+
+## Confirmation email (Resend)
+
+- finforge.co.in is a sending domain in Resend (Tokyo region, open and click tracking off). DNS at
+  Hostinger: TXT `resend._domainkey` (DKIM), MX and TXT on `send`, CNAME `rsend`, and TXT `_dmarc`
+  (`p=none`, monitoring only). None of these touch the website's A and `www` records.
+- Sender: `emailSender` in `src/config/event.ts`. That address has no mailbox; replies go to
+  `EMAIL_REPLY_TO`.
+- Variables, **Production only**, so previews never email real people: `RESEND_API_KEY` (a key with
+  sending access only, limited to finforge.co.in) and `EMAIL_REPLY_TO` (the club's inbox).
+- Content: `src/lib/email/confirmation.ts`. Free plan: 100 emails a day, 3,000 a month. Beyond that
+  Resend refuses the email; the registration and payment are unaffected.
+- A failed email is logged as `[email] confirmation not sent` with the team reference. Resend's
+  dashboard lists every email with its delivery status.

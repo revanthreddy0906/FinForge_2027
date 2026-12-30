@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 import { feePerMemberPaise } from "@/lib/payments/amount";
 import type { ConfirmDeps, MarkResult, PaymentDetails, StartDeps } from "@/lib/payments/flow";
 import { sendConfirmationEmail } from "./confirmation-email";
@@ -76,6 +77,9 @@ export const confirmDeps: ConfirmDeps = {
   fetchPayment,
   capturePayment,
   markPaid,
-  sendConfirmation: sendConfirmationEmail,
+  // After the response, so neither the payer nor Razorpay's webhook waits for the email.
+  sendConfirmation: (to, details) => {
+    after(() => sendConfirmationEmail(to, details));
+  },
   log,
 };
