@@ -20,7 +20,7 @@ describe("buildConfirmationEmail", () => {
       teamName: `<img src=x onerror="a">&'`,
     });
     expect(html).not.toContain("<img");
-    expect(html).toContain("&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;");
+    expect(html).toContain("&#60;img src=x onerror=&#34;a&#34;&#62;&#38;&#39;");
   });
 
   it("is identical for the same input, so repeats are recognised as duplicates", () => {

@@ -15,12 +15,7 @@ export interface EmailContent {
 
 /** Team names are typed by the public, so they are escaped before going into the HTML version. */
 export function escapeHtml(text: string): string {
-  return text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+  return text.replace(/[&<>"']/g, (char) => `&#${String(char.charCodeAt(0))};`);
 }
 
 // Email apps ignore CSS variables, so the brand colours are repeated here (see globals.css).
