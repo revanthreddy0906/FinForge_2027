@@ -303,10 +303,9 @@ Last updated: 2026-12-28
 - PostHog: turn on cookieless mode in the PostHog project, add `NEXT_PUBLIC_POSTHOG_KEY` to Vercel
   Production, then check live events after the next production deploy. Decide later whether to drop
   Vercel Web Analytics, since pageviews are counted twice.
-- Domain `finforge.co.in` (30 Dec 2026): attached in Vercel with DNS records set at Hostinger; the
-  code for canonical links, sitemap and old-address forwarding is on `claude/project-thread-58sewk`.
-  Merge it only once the domain opens over HTTPS, because it forwards the old address there. Then
-  check HTTPS, `www`, headers and share previews, and add the domain to the Turnstile widget.
+- Domain `finforge.co.in`: live over HTTPS since 30 Dec 2026, `www` and the old vercel.app addresses
+  forward to it. Left: test the Turnstile check on the domain just before registration opens, and
+  take the securityheaders.com grade.
 - Before launch (production): delete `NEXT_PUBLIC_REGISTRATION_STATE` (set to `coming-soon` now),
   put the live Razorpay keys and live webhook secret in Production (webhook URL on
   `finforge.co.in`), remove `finforge2027-prodtest.vercel.app` from the Turnstile widget, add Sentry uptime monitors, take the securityheaders.com grade.
