@@ -55,6 +55,15 @@ export interface HackathonStage {
  */
 const hackathonStartsAt = null as string | null;
 
+/** The site's one public address. Canonical links, share previews and the sitemap use it. */
+export const siteUrl = "https://finforge.co.in";
+
+/**
+ * Older addresses that forward to `siteUrl` (next.config.ts). finforge2027.vercel.app is printed
+ * in the brochure's QR code, so keep it here for good.
+ */
+export const retiredHosts = ["finforge2027.vercel.app", "finforge-2027.vercel.app"] as const;
+
 export const event = {
   name: "FinForge 2027",
   organiser: "CBIT FinFoundry",

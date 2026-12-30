@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/home/about";
 import { Faq } from "@/components/home/faq";
 import { Footer } from "@/components/home/footer";
@@ -6,6 +7,8 @@ import { Prizes } from "@/components/home/prizes";
 import { Theme } from "@/components/home/theme";
 import { Timeline } from "@/components/home/timeline";
 import { SiteNav } from "@/components/site-nav";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

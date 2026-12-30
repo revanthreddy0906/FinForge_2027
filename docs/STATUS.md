@@ -68,8 +68,7 @@ Last updated: 2026-12-28
 - One plain grid on purpose: the order is for the organizers, so no headings, levels or lines.
 - Checks (13 Dec 2026, local build): 62/62 e2e, axe clean. Lighthouse mobile performance 89–90
   (home measured 92 earlier that day, target 95), accessibility and best practices 100, SEO 92.
-- Known issue, site-wide: `metadataBase` is not set, so canonical links are relative (`/team`,
-  `/register`), which is what costs the SEO points. Fix in the SEO step.
+- `metadataBase` (30 Dec 2026) makes canonical links absolute, which had cost SEO points.
 
 ## Live: rebrand to the final logo (merged to main)
 
@@ -304,13 +303,13 @@ Last updated: 2026-12-28
 - PostHog: turn on cookieless mode in the PostHog project, add `NEXT_PUBLIC_POSTHOG_KEY` to Vercel
   Production, then check live events after the next production deploy. Decide later whether to drop
   Vercel Web Analytics, since pageviews are counted twice.
-- Local Lighthouse flags `/register` canonical as relative (`/register`) when no site URL is set;
-  check it on the production build.
+- Domain `finforge.co.in` (30 Dec 2026): attached in Vercel with DNS records set at Hostinger; the
+  code for canonical links, sitemap and old-address forwarding is on `claude/project-thread-58sewk`.
+  Merge it only once the domain opens over HTTPS, because it forwards the old address there. Then
+  check HTTPS, `www`, headers and share previews, and add the domain to the Turnstile widget.
 - Before launch (production): delete `NEXT_PUBLIC_REGISTRATION_STATE` (set to `coming-soon` now),
-  put the live Razorpay keys and live webhook secret in Production, remove
-  `finforge2027-prodtest.vercel.app` from `TURNSTILE_HOSTNAMES` and the Turnstile widget, set
-  Vercel Authentication back to "all except custom domains" once `finforge.co.in` is attached,
-  remove the Ignored Build Step, add Sentry uptime monitors, take the securityheaders.com grade.
+  put the live Razorpay keys and live webhook secret in Production (webhook URL on
+  `finforge.co.in`), remove `finforge2027-prodtest.vercel.app` from the Turnstile widget, add Sentry uptime monitors, take the securityheaders.com grade.
   Regenerate the Razorpay test key (it was shared in chat)
 
 ## Verification (26 Nov 2026, production build, local)

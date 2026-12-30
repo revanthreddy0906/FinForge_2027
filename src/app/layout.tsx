@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { event, siteUrl } from "@/config/event";
 import { inter, jetbrainsMono, orbitron } from "./fonts";
 import "./globals.css";
 import "./vault.css";
@@ -14,6 +15,9 @@ import "./vault.css";
 export const instant = false;
 
 export const metadata: Metadata = {
+  // Makes canonical links and share images absolute, on whichever address the page is opened.
+  metadataBase: new URL(siteUrl),
+  openGraph: { type: "website", siteName: event.name, locale: "en_IN" },
   title: "FinForge 2027",
   description:
     "FinForge 2027 by CBIT FinFoundry: Hyderabad's biggest AI x FinTech innovation festival, with a 24-hour fraud detection and cybersecurity hackathon on 20–21 March 2027.",

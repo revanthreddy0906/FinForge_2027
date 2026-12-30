@@ -48,13 +48,13 @@ export default defineConfig({
     {
       name: "desktop",
       testMatch:
-        /(register-form|security-headers|admin-login|statements-page|team|home|vault)\.spec\.ts/,
+        /(register-form|security-headers|admin-login|statements-page|team|home|vault|site-address)\.spec\.ts/,
       use: { ...desktop, baseURL: `http://localhost:${String(NO_DB_PORT)}` },
     },
     {
       name: "mobile",
       testMatch:
-        /(register-form|security-headers|admin-login|statements-page|team|home|vault)\.spec\.ts/,
+        /(register-form|security-headers|admin-login|statements-page|team|home|vault|site-address)\.spec\.ts/,
       use: { ...mobile, baseURL: `http://localhost:${String(NO_DB_PORT)}` },
     },
     ...(hasStaging

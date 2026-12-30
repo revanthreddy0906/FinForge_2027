@@ -4,7 +4,14 @@
 
 - Vercel project `finforge-2027` (Hobby plan), linked to `revanthreddy0906/FinForge_2027`.
 - Framework Next.js, Node 24.x, Vercel Functions in `bom1` (Mumbai, next to Supabase `ap-south-1`).
-- Domains: `finforge2027.vercel.app` (production) and `finforge2027-staging.vercel.app` (staging,
+- **Public address: `https://finforge.co.in`** (registered at Hostinger, expires 29 Dec 2027). DNS
+  stays at Hostinger: `A @ 216.198.79.1` and `CNAME www d403123876b084d9.vercel-dns-017.com`.
+  `www` redirects to the bare domain (308, set in Vercel). `siteUrl` in `src/config/event.ts` feeds
+  canonical links, share previews, `robots.txt` and the sitemap.
+- `finforge2027.vercel.app` is printed in the brochure's QR code, so it must stay on the project. It
+  and `finforge-2027.vercel.app` forward to the domain (`redirects()` in `next.config.ts`, except
+  `/api`). If the domain ever fails, empty `retiredHosts` and redeploy to serve the site there again.
+- Other addresses: `finforge2027.vercel.app` (production) and `finforge2027-staging.vercel.app` (staging,
   pinned to the branch `claude/project-thread-gm74rs`). Both must be in the Turnstile widget's
   hostname list.
 - Every push to a branch other than `main` builds a **preview** (staging). Previews are behind
@@ -38,20 +45,20 @@
 
 ## Environment variables
 
-| Variable                         | Production                  | Preview + Development               | Type                         |
-| -------------------------------- | --------------------------- | ----------------------------------- | ---------------------------- |
-| `SUPABASE_URL`                   | `FinForge_2027` project URL | `FinForge_2027_staging` project URL | plain                        |
-| `SUPABASE_PUBLISHABLE_KEY`       | production publishable key  | staging publishable key             | plain                        |
-| `SUPABASE_SECRET_KEY`            | production secret key       | staging secret key                  | **sensitive**, added by hand |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | FinForge widget             | same                                | plain                        |
-| `TURNSTILE_SECRET_KEY`           | FinForge widget secret      | same                                | **sensitive**, added by hand |
-| `UPSTASH_REDIS_REST_URL`         | Upstash database URL        | same                                | plain                        |
-| `UPSTASH_REDIS_REST_TOKEN`       | Upstash token               | same                                | **sensitive**, added by hand |
-| `TURNSTILE_HOSTNAMES`            | `finforge2027.vercel.app`   | `finforge2027-staging.vercel.app`   | plain                        |
-| `NEXT_PUBLIC_REGISTRATION_STATE` | never set                   | `open` (preview only)               | plain                        |
-| `RAZORPAY_KEY_ID`                | live key ID (`rzp_live_…`)  | test key ID (preview only)          | plain                        |
-| `RAZORPAY_KEY_SECRET`            | live key secret             | test key secret (preview only)      | **sensitive**, added by hand |
-| `RAZORPAY_WEBHOOK_SECRET`        | live webhook secret         | test webhook secret (preview only)  | **sensitive**, added by hand |
+| Variable                         | Production                               | Preview + Development               | Type                         |
+| -------------------------------- | ---------------------------------------- | ----------------------------------- | ---------------------------- |
+| `SUPABASE_URL`                   | `FinForge_2027` project URL              | `FinForge_2027_staging` project URL | plain                        |
+| `SUPABASE_PUBLISHABLE_KEY`       | production publishable key               | staging publishable key             | plain                        |
+| `SUPABASE_SECRET_KEY`            | production secret key                    | staging secret key                  | **sensitive**, added by hand |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | FinForge widget                          | same                                | plain                        |
+| `TURNSTILE_SECRET_KEY`           | FinForge widget secret                   | same                                | **sensitive**, added by hand |
+| `UPSTASH_REDIS_REST_URL`         | Upstash database URL                     | same                                | plain                        |
+| `UPSTASH_REDIS_REST_TOKEN`       | Upstash token                            | same                                | **sensitive**, added by hand |
+| `TURNSTILE_HOSTNAMES`            | `finforge.co.in,finforge2027.vercel.app` | `finforge2027-staging.vercel.app`   | plain                        |
+| `NEXT_PUBLIC_REGISTRATION_STATE` | never set                                | `open` (preview only)               | plain                        |
+| `RAZORPAY_KEY_ID`                | live key ID (`rzp_live_…`)               | test key ID (preview only)          | plain                        |
+| `RAZORPAY_KEY_SECRET`            | live key secret                          | test key secret (preview only)      | **sensitive**, added by hand |
+| `RAZORPAY_WEBHOOK_SECRET`        | live webhook secret                      | test webhook secret (preview only)  | **sensitive**, added by hand |
 
 The branch `claude/project-thread-0e0o8b` also has branch-only overrides for Cloudflare's
 always-pass Turnstile test keys (its preview URL is not on the widget's hostname list). Delete

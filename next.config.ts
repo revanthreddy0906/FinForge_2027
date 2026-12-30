@@ -1,5 +1,6 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
+import { retiredHosts, siteUrl } from "./src/config/event";
 import {
   POSTHOG_INGEST_ORIGIN,
   POSTHOG_KEY,
@@ -14,6 +15,19 @@ const nextConfig: NextConfig = {
   // PostHog's ingest paths end in a slash (/e/, /i/v0/e/), which Next would otherwise redirect
   // before the /ingest rewrite runs. src/proxy.ts keeps the slash redirect for every page.
   skipTrailingSlashRedirect: true,
+  // Old addresses forward to the real one. Temporary (307) on purpose: browsers remember a permanent
+  // redirect, and the printed QR code must stay recoverable if the domain ever has a problem.
+  // /api is left out because payment webhooks don't follow redirects.
+  redirects() {
+    return Promise.resolve(
+      retiredHosts.map((host) => ({
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host" as const, value: host }],
+        destination: `${siteUrl}/:path`,
+        permanent: false,
+      })),
+    );
+  },
   // Analytics events go to our own origin and on to PostHog US, so the CSP's connect-src stays
   // 'self' and ad blockers that block PostHog's domain don't skew the numbers.
   rewrites() {
